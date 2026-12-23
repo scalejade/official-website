@@ -73,6 +73,11 @@ export default async function CaseStudyPage({
     ].filter((item): item is { label: string; value: string } => Boolean(item.value));
 
     const hasOutcomes = study.outcomes.length > 0;
+    // A real metric is a short value with a label ("99.95% | uptime"). Anything
+    // else (a sentence typed without the "|") reads as prose, not a headline number.
+    const isMetric = (o: { value: string; label: string }) => o.label.trim() !== '' && o.value.length <= 24;
+    const metrics = study.outcomes.filter(isMetric);
+    const notes = study.outcomes.filter((o) => !isMetric(o));
 
     return (
         <div className="min-h-screen bg-canvas pt-20 pb-32" role="main">
@@ -164,14 +169,33 @@ export default async function CaseStudyPage({
                             {hasOutcomes ? t('outcomes') : t('metrics_header')}
                         </h2>
                         {hasOutcomes ? (
-                            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-                                {study.outcomes.map((o) => (
-                                    <div key={o.label}>
-                                        <dd className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-2">{o.value}</dd>
-                                        <dt className="text-sm text-scalejade-100/85 leading-relaxed">{o.label}</dt>
-                                    </div>
-                                ))}
-                            </dl>
+                            <>
+                                {metrics.length > 0 && (
+                                    <dl className={`grid grid-cols-1 gap-8 ${metrics.length === 1 ? '' : metrics.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
+                                        {metrics.map((o) => (
+                                            <div key={`${o.value}-${o.label}`} className="min-w-0">
+                                                <dd
+                                                    className={`font-semibold text-white tracking-tight break-words text-balance ${
+                                                        /\d/.test(o.value) ? 'text-3xl md:text-4xl mb-2' : 'text-xl md:text-2xl mb-3'
+                                                    }`}
+                                                >
+                                                    {o.value}
+                                                </dd>
+                                                <dt className="text-sm text-scalejade-100/85 leading-relaxed">{o.label}</dt>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                )}
+                                {notes.length > 0 && (
+                                    <ul className={`space-y-3 ${metrics.length > 0 ? 'mt-8 pt-8 border-t border-white/10' : ''}`}>
+                                        {notes.map((o) => (
+                                            <li key={o.value} className="text-lg md:text-xl font-medium text-white leading-relaxed max-w-[65ch]">
+                                                {o.value}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </>
                         ) : (
                             <ul className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                 {study.highlights.map((m) => (
