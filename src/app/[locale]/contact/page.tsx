@@ -134,7 +134,7 @@ export default function DemoPage() {
 
                         {/* Form HTML Standar. 
                 Action mailto: akan membuka aplikasi email pengguna (Outlook/Gmail) 
-                dan otomatis mengisi connect@scalejade.com 
+                dan otomatis mengisi teams@scalejade.com 
             */}
                         <form action={`mailto:${CONTACT_EMAIL}`} method="post" encType="text/plain" className="space-y-6">
 

@@ -6,4 +6,4 @@ export const LEGAL_ENTITIES = {
     id: 'PT Skala Kecerdasan Nusantara',
 } as const;
 
-export const CONTACT_EMAIL = 'connect@scalejade.com';
+export const CONTACT_EMAIL = 'teams@scalejade.com';

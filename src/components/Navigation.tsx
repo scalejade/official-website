@@ -248,10 +248,10 @@ export function Navigation({ locale }: { locale: string }) {
                         </Link>
                         <LanguageToggle pathname={pathname} label={t('language')} tone="dark" />
                         <a
-                            href="mailto:connect@scalejade.com"
+                            href="mailto:teams@scalejade.com"
                             className="block text-xs text-scalejade-400"
                         >
-                            connect@scalejade.com
+                            teams@scalejade.com
                         </a>
                     </div>
                 </div>
