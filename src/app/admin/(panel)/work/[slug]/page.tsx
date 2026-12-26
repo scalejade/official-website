@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin/session';
 import { serializeOutcomes } from '@/lib/admin/text';
 import { getProjectsForAdmin, SECTORS } from '@/data/projects';
+import { hasIndonesian, isPublic, publicationIssues, type Attribution } from '@/data/publication';
 import { deleteProject, saveProject } from '../../../actions';
 import { ActionForm } from '../../../_components/ActionForm';
 import { ConfirmButton } from '../../../_components/ConfirmButton';
@@ -11,6 +12,13 @@ import { SECTOR_LABELS } from '../sectors';
 import { ProjectImages } from './ProjectImages';
 
 const ONE_PER_LINE = 'One per line.';
+
+const ATTRIBUTION_LABELS: Record<Attribution, string> = {
+    unreviewed: 'Not reviewed yet',
+    corporate: 'ScaleJade, under its own agreement',
+    individual: 'A team member, in another job or role',
+    research: 'Independent or university research',
+};
 
 export default async function ProjectEditor({
     params,
@@ -25,6 +33,7 @@ export default async function ProjectEditor({
     const isNew = slug === 'new';
     const project = isNew ? null : (await getProjectsForAdmin(slug))[0];
     if (!isNew && !project) notFound();
+    const issues = project ? publicationIssues(project) : [];
 
     return (
         <>
@@ -34,7 +43,7 @@ export default async function ProjectEditor({
                 actions={
                     project && (
                         <>
-                            {project.isPublished && (
+                            {isPublic(project) && (
                                 <a href={`/portfolio/${project.slug}`} target="_blank" rel="noreferrer" className="text-sm text-slate-500 hover:text-slate-900">
                                     View live ↗
                                 </a>
@@ -78,7 +87,7 @@ export default async function ProjectEditor({
                         defaultChecked={project?.isConfidential ?? true}
                     />
                     <div className="grid gap-5 sm:grid-cols-2">
-                        <Field label="Client name" htmlFor="clientName" hint="Hidden on the site while the project is confidential.">
+                        <Field label="Client name" htmlFor="clientName" hint="Hidden on the site while the project is confidential or the client has not approved it.">
                             <input id="clientName" name="clientName" defaultValue={project?.clientName ?? ''} className={inputClass} />
                         </Field>
                         <Field label="Client description" htmlFor="clientClassification" hint="Always shown. For example: a regional bank in Indonesia.">
@@ -129,7 +138,7 @@ export default async function ProjectEditor({
                         <textarea id="quoteText" name="quoteText" rows={3} defaultValue={project?.quote?.text ?? ''} className={inputClass} />
                     </Field>
                     <div className="grid gap-5 sm:grid-cols-2">
-                        <Field label="Name" htmlFor="quoteName" hint="Hidden while the project is confidential.">
+                        <Field label="Name" htmlFor="quoteName" hint="Hidden while the project is confidential. The whole quote needs the client’s approval.">
                             <input id="quoteName" name="quoteName" defaultValue={project?.quote?.name ?? ''} className={inputClass} />
                         </Field>
                         <Field label="Role" htmlFor="quoteRole">
@@ -138,13 +147,36 @@ export default async function ProjectEditor({
                     </div>
                 </Section>
 
+                <Section title="Review before publishing">
+                    {project && issues.length > 0 && (
+                        <div className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                            <p className="font-medium">Not shown on the site, even when published:</p>
+                            <ul className="mt-1 list-disc space-y-1 pl-5">{issues.map((issue) => <li key={issue}>{issue}</li>)}</ul>
+                        </div>
+                    )}
+                    <Field label="Who delivered this work?" htmlFor="attribution" hint="Only work ScaleJade delivered appears under Work. Leaving out the client name does not turn earlier or personal work into a ScaleJade project." className="max-w-md">
+                        <select id="attribution" name="attribution" defaultValue={project?.attribution ?? 'unreviewed'} className={inputClass}>
+                            {Object.entries(ATTRIBUTION_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                        </select>
+                    </Field>
+                    <Checkbox name="evidenceCleared" label="I checked the scope, results, text and every image, and we have permission to publish them" defaultChecked={project?.evidenceCleared ?? false} />
+                    <Checkbox name="clientCleared" label="The client approved its name, logo and quote in writing" defaultChecked={project?.clientCleared ?? false} />
+                    {project && (
+                        <p className="text-sm text-slate-600">
+                            {hasIndonesian(project)
+                                ? 'Indonesian version: complete.'
+                                : 'Indonesian version: missing or incomplete. The Indonesian site links to the English page. Add one with PATCH /api/projects (translations).'}
+                        </p>
+                    )}
+                </Section>
+
                 <Section title="Visibility">
                     <div className="flex flex-wrap gap-6">
-                        <Checkbox name="isPublished" label="Published (visible on the site)" defaultChecked={project?.isPublished ?? false} />
+                        <Checkbox name="isPublished" label="Published (visible once the review above is complete)" defaultChecked={project?.isPublished ?? false} />
                         <Checkbox name="isFeatured" label="Featured on the home page" defaultChecked={project?.isFeatured ?? false} />
                     </div>
                     <p className="text-sm text-slate-600">
-                        Feature a project only once the client has approved its description, results and any name or logo. With nothing featured, the home page shows a fictional example.
+                        A featured project also needs the review above. With nothing featured, the home page leaves this section out.
                     </p>
                     <Field label="Sort order" htmlFor="sortOrder" hint="Lower numbers come first on /portfolio." className="max-w-40">
                         <input id="sortOrder" name="sortOrder" type="number" step={1} defaultValue={project?.sortOrder ?? 0} className={inputClass} />

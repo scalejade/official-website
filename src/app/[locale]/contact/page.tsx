@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Metadata } from 'next';
 
+import { Offices } from '@/components/Offices';
 import { getServices } from '@/data/services';
 import { CONTACT_EMAIL, SCHEDULING_URL } from '@/lib/company';
 import { readReceiverConfig } from '@/lib/enquiry/receiver';
@@ -33,6 +34,33 @@ export default async function ContactPage({ params, searchParams }: Props) {
     const canReceive = readReceiverConfig(serverEnv) !== null;
     const suffix = intent === 'partner' ? '_partner' : '';
 
+    const email = (
+        <section aria-labelledby="email-heading">
+            <h2 id="email-heading" className="text-2xl font-semibold tracking-tight">{t('email_label')}</h2>
+            <p className="mt-4">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-xl font-medium text-scalejade-800 underline underline-offset-4 hover:text-scalejade-600 md:text-2xl">{CONTACT_EMAIL}</a>
+            </p>
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-ink-700">{t('email_body')}</p>
+        </section>
+    );
+    const call = (
+        <>
+            <h2 id="call-heading" className="text-2xl font-semibold tracking-tight">{t('call_title')}</h2>
+            <p className="mt-3 max-w-[52ch] leading-relaxed text-ink-700">{t('call_body')}</p>
+            <p className="mt-3">
+                <a href={SCHEDULING_URL} target="_blank" rel="noreferrer" className="font-medium text-scalejade-800 underline underline-offset-4 hover:text-scalejade-600">{t('call_link')}</a>
+            </p>
+        </>
+    );
+    const calendar = (
+        <iframe
+            src={SCHEDULING_URL}
+            title={t('call_iframe')}
+            loading="lazy"
+            className="mt-6 h-[640px] w-full rounded-lg border border-line"
+        />
+    );
+
     return (
         <div className="bg-canvas text-ink-950">
             <script
@@ -57,7 +85,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
             </section>
 
             <div className="border-t border-line px-6 py-14 md:py-20">
-                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-20">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
                     {canReceive && (
                         <EnquiryForm
                             labels={t.raw('form') as FormLabels}
@@ -76,29 +104,26 @@ export default async function ContactPage({ params, searchParams }: Props) {
                         />
                     )}
 
-                    <section aria-labelledby="email-heading" className={canReceive ? 'lg:order-last lg:col-span-2 lg:border-t lg:border-line lg:pt-12' : ''}>
-                        <h2 id="email-heading" className="text-2xl font-semibold tracking-tight">{t('email_label')}</h2>
-                        <p className="mt-4">
-                            <a href={`mailto:${CONTACT_EMAIL}`} className="text-xl font-medium text-scalejade-800 underline underline-offset-4 hover:text-scalejade-600 md:text-2xl">{CONTACT_EMAIL}</a>
-                        </p>
-                        <p className="mt-4 max-w-[52ch] leading-relaxed text-ink-700">{t('email_body')}</p>
-                    </section>
-
-                    <section aria-labelledby="call-heading">
-                        <h2 id="call-heading" className="text-2xl font-semibold tracking-tight">{t('call_title')}</h2>
-                        <p className="mt-3 max-w-[52ch] leading-relaxed text-ink-700">{t('call_body')}</p>
-                        <p className="mt-3">
-                            <a href={SCHEDULING_URL} target="_blank" rel="noreferrer" className="font-medium text-scalejade-800 underline underline-offset-4 hover:text-scalejade-600">{t('call_link')}</a>
-                        </p>
-                        <iframe
-                            src={SCHEDULING_URL}
-                            title={t('call_iframe')}
-                            loading="lazy"
-                            className="mt-6 h-[640px] w-full rounded-lg border border-line"
-                        />
-                    </section>
+                    {canReceive ? (
+                        <div className="space-y-14">
+                            {email}
+                            <section aria-labelledby="call-heading">
+                                {call}
+                                {calendar}
+                            </section>
+                        </div>
+                    ) : (
+                        <>
+                            {email}
+                            <section aria-labelledby="call-heading">{call}</section>
+                        </>
+                    )}
                 </div>
+                {/* Without the form the calendar has the full width to itself. */}
+                {!canReceive && <div className="mx-auto mt-4 max-w-7xl md:mt-8">{calendar}</div>}
             </div>
+
+            <Offices title={t('offices_title')} locale={toLocale(locale)} />
         </div>
     );
 }

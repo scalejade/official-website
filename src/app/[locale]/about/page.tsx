@@ -3,13 +3,13 @@ import { Metadata } from 'next';
 
 import { ArrowLink, ButtonLink } from '@/components/ButtonLink';
 import { getAllPapers } from '@/data/papers';
-import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/company';
+import { CONTACT_EMAIL, LEGAL_ENTITY, OFFICES_ANCHOR } from '@/lib/company';
 import { contactHref } from '@/lib/contact-link';
 import { SITE_URL as BASE, localePath, localizedUrl } from '@/lib/locale-url';
 import { pageMetadata } from '@/lib/metadata';
 
-// Founder bios, headcount, founding year, registration numbers and street
-// addresses are left out until the owner approves them for publication.
+// Founder bios, founding year and registration numbers are left out until the
+// owner approves them for publication. Office addresses live on /contact.
 
 type Item = { title: string; text: string };
 
@@ -76,9 +76,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     <h2 id="where-heading" className="text-2xl font-semibold tracking-tight md:text-4xl">{t('where_title')}</h2>
                     <div className="max-w-[58ch] text-lg leading-relaxed text-ink-700">
                         <p>{t('where_text')}</p>
-                        <p className="mt-5">
+                        <p className="mb-6 mt-5">
                             <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-scalejade-800 underline underline-offset-4 hover:text-scalejade-600">{CONTACT_EMAIL}</a>
                         </p>
+                        <ArrowLink href={localePath(locale, `/contact#${OFFICES_ANCHOR}`)}>{t('where_cta')}</ArrowLink>
                     </div>
                 </div>
             </section>

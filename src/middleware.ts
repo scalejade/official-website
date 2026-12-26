@@ -1,24 +1,17 @@
 import createMiddleware from 'next-intl/middleware';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 
 const intlMiddleware = createMiddleware({
   locales: ['en', 'id'],
   defaultLocale: 'en',
   localePrefix: 'as-needed',
-  localeDetection: false
+  localeDetection: false,
+  // The library would send a Link header claiming that every page exists in both
+  // languages. Each page states its own languages in its metadata instead.
+  alternateLinks: false
 });
 
 export default function middleware(request: NextRequest) {
-  // Detect country from Vercel Edge headers
-  const country = request.headers.get('x-vercel-ip-country');
-  
-  // If the user hits the root domain and is in Indonesia, route to /id
-  // if (country === 'ID' && request.nextUrl.pathname === '/') {
-  //   const url = request.nextUrl.clone();
-  //   url.pathname = '/id';
-  //   return NextResponse.redirect(url);
-  // }
-
   return intlMiddleware(request);
 }
 

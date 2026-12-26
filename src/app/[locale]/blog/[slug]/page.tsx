@@ -8,7 +8,8 @@ import { ArrowRight, ChevronRight, Share2, Mail } from 'lucide-react';
 import { Metadata } from 'next';
 import { getAllPosts, getPostBySlug, getCoverImage } from '@/data/blog';
 import { contactHref } from '@/lib/contact-link';
-import { SITE_URL as BASE, localizedUrl } from '@/lib/locale-url';
+import { ENGLISH_ONLY, SITE_URL as BASE, localeAlternates, localePath, localizedUrl } from '@/lib/locale-url';
+import { EnglishOriginal } from '@/components/EnglishOriginal';
 
 // Posts arrive through /api/posts at any time (the daily agent), so this page
 // renders per request. Pre-building a list here made every post created after
@@ -30,7 +31,7 @@ export async function generateMetadata({
 }: {
     params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
-    const { slug } = await params;
+    const { slug, locale } = await params;
     const post = await getPostBySlug(slug);
     if (!post) return {};
 
@@ -40,13 +41,13 @@ export async function generateMetadata({
 
     return {
         metadataBase: new URL(BASE),
-        title,
+        // The headline alone: most are long enough to be cut off in results already.
+        title: { absolute: title },
         description: post.excerpt,
         authors: [{ name: post.author, url: BASE }],
         category: post.category,
         alternates: {
-            canonical,
-            languages: { en: canonical, 'x-default': canonical },
+            ...localeAlternates(locale, `/blog/${slug}`, ENGLISH_ONLY),
             types: { 'application/rss+xml': [{ url: `${BASE}/feed.xml`, title: 'ScaleJade Insights' }] },
         },
         openGraph: {
@@ -57,10 +58,9 @@ export async function generateMetadata({
             siteName: 'ScaleJade',
             locale: 'en_US',
             publishedTime: new Date(post.date).toISOString(),
-            modifiedTime: new Date(post.date).toISOString(),
             authors: [post.author],
             section: post.category,
-            images: [{ url: cover, width: 1600, height: 900, alt: post.title }],
+            images: [{ url: cover, width: 1600, height: 900 }],
         },
         twitter: { card: 'summary_large_image', title, description: post.excerpt, images: [cover] },
     };
@@ -102,12 +102,11 @@ export default async function BlogPostPage({
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": "NewsArticle",
+        "@type": "BlogPosting",
         "headline": post.title,
         "description": post.excerpt,
         "image": [cover],
         "datePublished": new Date(post.date).toISOString(),
-        "dateModified": new Date(post.date).toISOString(),
         "url": url,
         "inLanguage": "en",
         "isAccessibleForFree": true,
@@ -115,12 +114,8 @@ export default async function BlogPostPage({
         "wordCount": wordCount,
         ...(citations.length ? { "citation": citations } : {}),
         "author": { "@type": "Organization", "name": post.author, "url": BASE },
-        "publisher": {
-            "@type": "Organization",
-            "name": "ScaleJade",
-            "url": BASE,
-            "logo": { "@type": "ImageObject", "url": `${BASE}/scalejade-green-withtext.svg` },
-        },
+        "publisher": { "@id": `${BASE}/#organization` },
+        "isPartOf": { "@id": `${BASE}/#website` },
         "mainEntityOfPage": { "@type": "WebPage", "@id": url },
     };
 
@@ -135,7 +130,8 @@ export default async function BlogPostPage({
     };
 
     return (
-        <div className="min-h-screen bg-canvas">
+        <div lang="en" className="min-h-screen bg-canvas">
+            <EnglishOriginal show={locale === 'id'} path={`/blog/${slug}`} />
 
             <script
                 type="application/ld+json"
@@ -150,7 +146,7 @@ export default async function BlogPostPage({
             <header className="bg-white">
                 <div className="max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20 pt-8 md:pt-10">
                     <nav className="flex items-center flex-wrap gap-1.5 text-xs text-slate-400 mb-6 font-medium tracking-wide" aria-label="Breadcrumb">
-                        <Link href={`/${locale}`} className="hover:text-scalejade-600 transition-colors">Home</Link>
+                        <Link href={localePath(locale)} className="hover:text-scalejade-600 transition-colors">Home</Link>
                         <ChevronRight className="w-3 h-3 shrink-0" />
                         <Link href={`${locale === 'en' ? '' : `/${locale}`}/blog`} className="hover:text-scalejade-600 transition-colors">Insights</Link>
                         <ChevronRight className="w-3 h-3 shrink-0" />
@@ -162,7 +158,7 @@ export default async function BlogPostPage({
                         <div className="relative w-full aspect-[16/9] md:aspect-[21/8] overflow-hidden rounded-lg bg-slate-100">
                             <Image
                                 src={getCoverImage(post)}
-                                alt={post.title}
+                                alt=""
                                 fill
                                 priority
                                 unoptimized={!isOptimizable(getCoverImage(post))}
@@ -281,7 +277,7 @@ export default async function BlogPostPage({
             </div>
 
             {/* CTA */}
-            <section className="py-16 md:py-24 px-4 sm:px-6 bg-scalejade-900">
+            <section lang={locale} className="py-16 md:py-24 px-4 sm:px-6 bg-scalejade-900">
                 <div className="max-w-3xl mx-auto flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                     <p className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight max-w-xl">
                         {locale === 'id' ? 'Punya proyek yang perlu dibangun dengan benar?' : 'Have something that needs to be built properly?'}
@@ -300,14 +296,15 @@ export default async function BlogPostPage({
             {related.length > 0 && (
                 <section className="py-16 md:py-20 px-4 sm:px-6 border-t border-slate-100 bg-canvas">
                     <div className="max-w-6xl mx-auto">
-                        <h2 className="text-sm font-bold text-scalejade-600 mb-2">
+                        <h2 lang={locale} className="text-sm font-bold text-scalejade-600 mb-2">
                             {locale === 'id' ? 'Artikel Lainnya' : 'More Insights'}
                         </h2>
                         <div className="divide-y divide-slate-200 border-t-2 border-slate-900 mt-6">
                             {related.map((rel) => (
                                 <Link
                                     key={rel.slug}
-                                    href={`${locale === 'en' ? '' : `/${locale}`}/blog/${rel.slug}`}
+                                    href={`/blog/${rel.slug}`}
+                                    hrefLang="en"
                                     className="group grid md:grid-cols-[200px_1fr_auto] gap-3 md:gap-12 items-baseline py-8 md:py-10"
                                 >
                                     <div className="flex md:flex-col gap-3 md:gap-3">

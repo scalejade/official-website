@@ -70,6 +70,20 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                 </ul>
             </section>
 
+            <section className="border-t border-line px-6 py-16 md:py-24" aria-labelledby="start-heading">
+                <div className="mx-auto max-w-7xl">
+                    <h2 id="start-heading" className="max-w-[24ch] text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-4xl">{t('start_title')}</h2>
+                    <dl className="mt-10 grid grid-cols-1 gap-x-12 md:grid-cols-3">
+                        {(t.raw('start') as { title: string; body: string }[]).map((item) => (
+                            <div key={item.title} className="border-t border-ink-950/15 py-6">
+                                <dt className="text-lg font-semibold tracking-tight">{item.title}</dt>
+                                <dd className="mt-2 leading-relaxed text-ink-700">{item.body}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            </section>
+
             <section className="border-t border-line bg-paper px-6 py-16 md:py-20" aria-labelledby="supporting-heading">
                 <div className="mx-auto max-w-7xl">
                     <h2 id="supporting-heading" className="text-2xl font-semibold tracking-tight">{t('supporting_title')}</h2>

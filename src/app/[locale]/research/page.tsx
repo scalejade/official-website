@@ -1,49 +1,31 @@
 import * as motion from 'framer-motion/client';
 import { Metadata } from 'next';
-import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
+import { ENGLISH_ONLY, SITE_URL as BASE, localizedUrl } from '@/lib/locale-url';
+import { listPath, pageMetadata } from '@/lib/metadata';
 import { getAllPapers, topicsOf } from '@/data/papers';
 import { PapersIndex } from '@/components/PapersIndex';
 import { Pagination, PAGE_SIZE, paginate } from '@/components/Pagination';
 
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ topic?: string; page?: string }> };
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
     const { locale } = await params;
+    const { topic, page } = await searchParams;
     const isId = locale === 'id';
-    const canonical = localizedUrl(locale, '/research');
-
-    const title = isId ? 'Riset & Publikasi | ScaleJade' : 'Research & Papers | ScaleJade';
-    const description = isId
-        ? 'Publikasi riset terapan ScaleJade di bidang AI, sistem terdistribusi, dan keamanan, lengkap dengan metode dan batasannya.'
-        : 'Applied research papers from ScaleJade on AI, distributed systems and security, with the method and limits of each result.';
-
-    return {
-        metadataBase: new URL(BASE),
-        title: { absolute: title },
-        description,
-        alternates: localeAlternates(locale, '/research'),
-        openGraph: {
-            type: 'website',
-            url: canonical,
-            title,
-            description,
-            siteName: 'ScaleJade',
-            locale: isId ? 'id_ID' : 'en_US',
-            images: [{ url: `${BASE}/opengraph-image`, width: 1200, height: 630, alt: 'ScaleJade Research' }],
-        },
-        twitter: { card: 'summary_large_image', title, description, images: [`${BASE}/opengraph-image`] },
-    };
+    const papers = await getAllPapers();
+    return pageMetadata({
+        locale,
+        path: topic ? '/research' : listPath('/research', page, paginate(papers, undefined, PAGE_SIZE.papers).totalPages),
+        title: isId ? 'Riset & Publikasi | ScaleJade' : 'Research & Papers | ScaleJade',
+        description: isId
+            ? 'Publikasi riset terapan ScaleJade di bidang AI, sistem terdistribusi, dan keamanan, lengkap dengan metode dan batasannya.'
+            : 'Applied research papers from ScaleJade on AI, distributed systems and security, with the method and limits of each result.',
+        languages: ENGLISH_ONLY,
+        index: papers.length > 0,
+    });
 }
 
-export default async function ResearchPage({
-    params,
-    searchParams,
-}: {
-    params: Promise<{ locale: string }>;
-    searchParams: Promise<{ topic?: string; page?: string }>;
-}) {
+export default async function ResearchPage({ params, searchParams }: Props) {
     const { locale } = await params;
     const { topic, page } = await searchParams;
     const isId = locale === 'id';
@@ -71,7 +53,7 @@ export default async function ResearchPage({
     const allLabel = isId ? 'Semua' : 'All';
 
     return (
-        <div className="min-h-screen bg-canvas pt-24 pb-32" role="main">
+        <div className="min-h-screen bg-canvas pt-24 pb-32">
             {/* Structured Data — research collection */}
             <script
                 type="application/ld+json"
@@ -82,15 +64,15 @@ export default async function ResearchPage({
                         name: 'ScaleJade Research',
                         description:
                             'Applied research papers from ScaleJade across AI, blockchain, distributed systems, and security.',
-                        url: 'https://www.scalejade.com/research',
-                        isPartOf: { '@id': 'https://www.scalejade.com/#website' },
+                        url: localizedUrl('en', '/research'),
+                        isPartOf: { '@id': `${BASE}/#website` },
                         hasPart: papers.map((p) => ({
                             '@type': 'ScholarlyArticle',
                             headline: p.title,
                             abstract: p.summary,
                             datePublished: new Date(p.date).toISOString(),
                             author: p.authors.map((name) => ({ '@type': 'Person', name })),
-                            url: `https://www.scalejade.com/research/${p.slug}`,
+                            url: localizedUrl('en', `/research/${p.slug}`),
                         })),
                     }),
                 }}

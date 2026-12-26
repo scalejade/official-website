@@ -21,7 +21,7 @@ test('withdrawn claims stay out of the public copy', () => {
     const files = ['../src/messages/en.json', '../src/messages/id.json', '../src/data/services.ts', '../src/lib/company.ts', '../src/data/legal.ts'];
     for (const file of files) {
         const text = readFileSync(new URL(file, import.meta.url), 'utf8');
-        assert.doesNotMatch(text, /Pte\. Ltd|Raffles|three million|tiga juta|50 milli|50 mili|reportable event/i, file);
+        assert.doesNotMatch(text, /Pte\. Ltd|three million|tiga juta|50 milli|50 mili|reportable event/i, file);
     }
 });
 

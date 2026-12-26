@@ -4,55 +4,32 @@ import { ArrowRight } from 'lucide-react';
 import { Pagination, PAGE_SIZE, paginate } from '@/components/Pagination';
 import { Metadata } from 'next';
 import { getAllPosts } from '@/data/blog';
-import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
+import { ENGLISH_ONLY, SITE_URL as BASE, localizedUrl } from '@/lib/locale-url';
+import { listPath, pageMetadata } from '@/lib/metadata';
+import { EnglishLabel } from '@/components/EnglishOriginal';
 
-export async function generateMetadata({
-    params,
-    searchParams,
-}: {
-    params: Promise<{ locale: string }>;
-    searchParams: Promise<{ page?: string }>;
-}): Promise<Metadata> {
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ page?: string }> };
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
     const { locale } = await params;
     const { page } = await searchParams;
     const isId = locale === 'id';
+    const posts = await getAllPosts();
 
-    const pageNum = Math.max(1, Number(page) || 1);
-    const suffix = pageNum > 1 ? `?page=${pageNum}` : '';
-    const pageLabel = pageNum > 1 ? (isId ? ` — Halaman ${pageNum}` : ` — Page ${pageNum}`) : '';
-
-    const alternates = localeAlternates(locale, '/blog');
-    const canonical = alternates.canonical + suffix;
-    if (suffix) {
-        alternates.canonical = canonical;
-        alternates.languages = {
-            en: alternates.languages.en + suffix,
-            id: alternates.languages.id + suffix,
-            'x-default': alternates.languages['x-default'] + suffix,
-        };
-    }
-
-    const title = (isId ? 'Wawasan' : 'Insights') + pageLabel;
-    const description = isId
-        ? 'Pemikiran dari tim ScaleJade tentang software, AI, data, cloud, dan blockchain untuk perusahaan dan institusi.'
-        : 'Perspectives from the ScaleJade team on software, AI, data, cloud, and blockchain for enterprises and institutions.';
-
-    return {
-        metadataBase: new URL(BASE),
-        title,
-        description,
-        alternates: { ...alternates, types: { 'application/rss+xml': [{ url: `${BASE}/feed.xml`, title: 'ScaleJade Insights' }] } },
-        openGraph: {
-            type: 'website',
-            url: canonical,
-            title,
-            description,
-            siteName: 'ScaleJade',
-            locale: isId ? 'id_ID' : 'en_US',
-            images: [{ url: `${BASE}/opengraph-image`, width: 1200, height: 630, alt: 'ScaleJade Insights' }],
-        },
-        twitter: { card: 'summary_large_image', title, description, images: [`${BASE}/opengraph-image`] },
-    };
+    const path = listPath('/blog', page, Math.ceil(posts.length / PAGE_SIZE.posts));
+    const pageLabel = path === '/blog' ? '' : `, ${isId ? 'halaman' : 'page'} ${page}`;
+    const metadata = pageMetadata({
+        locale,
+        path,
+        title: `${isId ? 'Blog: Sistem Perusahaan, AI & Data' : 'Blog: Enterprise Systems, AI & Data'}${pageLabel} | ScaleJade`,
+        description: isId
+            ? 'Tulisan tim ScaleJade tentang sistem perusahaan, AI, data, cloud, dan blockchain untuk perusahaan dan institusi.'
+            : 'Articles from the ScaleJade team on enterprise systems, AI, data, cloud and blockchain for enterprises and institutions.',
+        // Posts are written in English, so the English list is the one to index.
+        languages: ENGLISH_ONLY,
+        index: posts.length > 0,
+    });
+    return { ...metadata, alternates: { ...metadata.alternates, types: { 'application/rss+xml': [{ url: `${BASE}/feed.xml`, title: 'ScaleJade Insights' }] } } };
 }
 
 function formatDate(iso: string, locale: string) {
@@ -64,13 +41,7 @@ function formatDate(iso: string, locale: string) {
 }
 
 
-export default async function BlogPage({
-    params,
-    searchParams,
-}: {
-    params: Promise<{ locale: string }>;
-    searchParams: Promise<{ page?: string }>;
-}) {
+export default async function BlogPage({ params, searchParams }: Props) {
     const { locale } = await params;
     const { page } = await searchParams;
 
@@ -80,30 +51,17 @@ export default async function BlogPage({
         "@context": "https://schema.org",
         "@type": "Blog",
         "name": "ScaleJade Insights",
-        "url": localizedUrl(locale, '/blog'),
-        "publisher": {
-            "@type": "Organization",
-            "name": "ScaleJade",
-            "url": BASE,
-            "logo": `${BASE}/scalejade-green-withtext.svg`,
-        },
+        "url": localizedUrl('en', '/blog'),
+        "publisher": { "@id": `${BASE}/#organization` },
+        "inLanguage": "en",
         "blogPost": blogPosts.map((post) => ({
             "@type": "BlogPosting",
             "headline": post.title,
             "description": post.excerpt,
             "datePublished": new Date(post.date).toISOString(),
             "author": { "@type": "Organization", "name": post.author },
-            "url": localizedUrl(locale, `/blog/${post.slug}`),
+            "url": localizedUrl('en', `/blog/${post.slug}`),
         })),
-    };
-
-    const breadcrumbJsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": localizedUrl(locale, '') },
-            { "@type": "ListItem", "position": 2, "name": "Insights", "item": localizedUrl(locale, '/blog') },
-        ],
     };
 
     // 10 posts per page in total; on page 1 the first one is the featured lead.
@@ -121,10 +79,6 @@ export default async function BlogPage({
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
             />
 
             {/* Hero — editorial, left-aligned (Citadel) */}
@@ -179,7 +133,8 @@ export default async function BlogPage({
                     className="border-t-2 border-slate-900 pt-8 md:pt-10"
                 >
                     <Link
-                        href={`${prefix}/blog/${featured.slug}`}
+                        href={`/blog/${featured.slug}`}
+                        hrefLang="en"
                         className="group grid md:grid-cols-[200px_1fr] gap-6 md:gap-12"
                     >
                         <div className="flex md:flex-col gap-3 md:gap-4">
@@ -192,9 +147,10 @@ export default async function BlogPage({
                         </div>
                         <div className="max-w-3xl">
                             <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-5 group-hover:text-scalejade-700 transition-colors">
-                                {featured.title}
+                                <span lang="en">{featured.title}</span>
+                                <EnglishLabel show={locale === 'id'} />
                             </h2>
-                            <p className="text-lg text-slate-500 font-light leading-relaxed mb-6 max-w-2xl">
+                            <p lang="en" className="text-lg text-slate-500 font-light leading-relaxed mb-6 max-w-2xl">
                                 {featured.excerpt}
                             </p>
                             <span className="inline-flex items-center gap-2 text-scalejade-700 font-semibold text-sm">
@@ -219,7 +175,8 @@ export default async function BlogPage({
                             transition={{ delay: idx * 0.08 }}
                         >
                             <Link
-                                href={`${prefix}/blog/${post.slug}`}
+                                href={`/blog/${post.slug}`}
+                                hrefLang="en"
                                 className="group grid md:grid-cols-[200px_1fr_auto] gap-3 md:gap-12 items-baseline py-8 md:py-10"
                             >
                                 <div className="flex md:flex-col gap-3 md:gap-3">
@@ -232,9 +189,10 @@ export default async function BlogPage({
                                 </div>
                                 <div className="max-w-2xl">
                                     <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight leading-snug mb-3 group-hover:text-scalejade-700 transition-colors">
-                                        {post.title}
+                                        <span lang="en">{post.title}</span>
+                                        <EnglishLabel show={locale === 'id'} />
                                     </h3>
-                                    <p className="text-slate-500 leading-relaxed font-light">
+                                    <p lang="en" className="text-slate-500 leading-relaxed font-light">
                                         {post.excerpt}
                                     </p>
                                     <span className="mt-3 inline-block text-sm text-slate-500 font-medium md:hidden">

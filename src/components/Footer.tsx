@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import { getServices } from '@/data/services';
-import { CONTACT_EMAIL, LEGAL_ENTITY, LINKEDIN_URL, SCHEDULING_URL, X_URL } from '@/lib/company';
+import { CONTACT_EMAIL, LEGAL_ENTITY, LINKEDIN_URL, OFFICES, OFFICES_ANCHOR, SCHEDULING_URL } from '@/lib/company';
 import { localePath, toLocale } from '@/lib/locale-url';
 
 const LINK = 'underline-offset-4 transition-colors hover:text-white hover:underline';
@@ -39,6 +39,14 @@ export function Footer({ locale }: { locale: string }) {
                 <div className="max-w-sm">
                     <Image src="/scalejade-white-withtext.svg" alt="ScaleJade" width={180} height={33} />
                     <p className="mt-6 text-sm leading-relaxed">{t('tagline')}</p>
+                    <h2 className="mt-8 text-sm font-semibold text-white">{t('offices')}</h2>
+                    <ul className="mt-2 flex gap-6">
+                        {OFFICES.map((office) => (
+                            <li key={office.id}>
+                                <Link href={to(`/contact#${OFFICES_ANCHOR}`)} className={`inline-block py-2 text-sm ${LINK}`}>{office.city[toLocale(locale)]}</Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
 
                 <div className="grid grid-cols-1 gap-10 min-[420px]:grid-cols-2 md:grid-cols-4">
@@ -61,7 +69,6 @@ export function Footer({ locale }: { locale: string }) {
                             <li><Link href={to('/contact')} className={LINK}>{t('link_contact')}</Link></li>
                             <li><a href={SCHEDULING_URL} className={LINK}>{t('book_call')}</a></li>
                             <li><a href={LINKEDIN_URL} aria-label={t('follow_linkedin')} className={LINK}>LinkedIn</a></li>
-                            <li><a href={X_URL} aria-label={t('follow_x')} className={LINK}>X</a></li>
                         </ul>
                     </div>
                 </div>

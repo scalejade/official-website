@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 
 import { ButtonLink } from '@/components/ButtonLink';
+import { ScopeLists } from '@/components/ScopeLists';
 import { contactHref } from '@/lib/contact-link';
 import { SITE_URL as BASE, localizedUrl } from '@/lib/locale-url';
 import { pageMetadata } from '@/lib/metadata';
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PartnersPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Partners' });
+    const s = await getTranslations({ locale, namespace: 'ServicePages' });
     const contact = contactHref(locale, { intent: 'partner', service: 'engineering_partnerships', from: '/partners' });
     const rows = t.raw('sample.rows') as Row[];
 
@@ -33,7 +35,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
                         '@context': 'https://schema.org',
                         '@type': 'Service',
                         name: t('label'),
-                        description: t('meta_description'),
+                        description: t('intro'),
                         url: localizedUrl(locale, '/partners'),
                         provider: { '@id': `${BASE}/#organization` },
                     }),
@@ -46,6 +48,20 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
                     <h1 className="mt-5 max-w-[20ch] text-4xl font-semibold leading-[1.06] tracking-tight text-balance md:text-6xl">{t('title')}</h1>
                     <p className="mb-9 mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-700 md:text-xl">{t('intro')}</p>
                     <ButtonLink href={contact}>{t('cta')}</ButtonLink>
+                </div>
+            </section>
+
+            <section className="border-t border-line px-6 py-16 md:py-24" aria-labelledby="handover-heading">
+                <div className="mx-auto max-w-7xl">
+                    <h2 id="handover-heading" className="text-2xl font-semibold tracking-tight md:text-4xl">{t('handover_title')}</h2>
+                    <dl className="mt-10 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+                        {(t.raw('handover') as Item[]).map((item) => (
+                            <div key={item.title} className="border-t border-line py-7">
+                                <dt className="text-lg font-semibold">{item.title}</dt>
+                                <dd className="mt-2 max-w-[54ch] leading-relaxed text-ink-700">{item.body}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 </div>
             </section>
 
@@ -115,6 +131,12 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
                     </dl>
                 </div>
             </section>
+
+            <ScopeLists
+                limits={{ title: t('limits_title'), items: t.raw('limits') as string[] }}
+                estimate={{ title: t('estimate_title'), items: t.raw('estimate') as string[] }}
+                note={s('estimate_note')}
+            />
 
             <section className="bg-jade-deep px-6 py-16 text-white md:py-24">
                 <div className="mx-auto max-w-7xl">

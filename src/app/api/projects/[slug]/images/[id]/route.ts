@@ -41,6 +41,12 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     if (findErr) return json({ error: findErr.message }, 500);
     if (!image) return json({ error: 'Not found' }, 404);
 
+    // Changed alt text, captions or visibility need a new review.
+    if (Object.keys(parsed.row).some((column) => column !== 'sort_order')) {
+        const { error: reviewErr } = await supabaseAdmin().from('projects').update({ evidence_cleared: false }).eq('id', image.project_id);
+        if (reviewErr) return json({ error: reviewErr.message }, 500);
+    }
+
     const { data, error } = await supabaseAdmin()
         .from('project_images')
         .update(parsed.row)

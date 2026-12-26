@@ -162,7 +162,7 @@ const spec = {
             path: '/api/projects',
             auth: false,
             description:
-                'List published projects in display order. Confidential projects are redacted: clientName, clientLogoUrl and quote.name are null, and images flagged isConfidential are omitted. With the token and ?all=true: every project, unredacted, including unpublished.',
+                'List published projects that passed review (attribution "corporate" and evidenceCleared), in display order. Unless the client is cleared and the project is not confidential, clientName, clientLogoUrl and quote.name are null and images flagged isConfidential are omitted. A quote appears only with clientCleared. With the token and ?all=true: every project, unredacted, including unpublished.',
             response: {
                 projects: [
                     {
@@ -201,7 +201,11 @@ const spec = {
                 role: 'string', team: 'string', duration: 'string',
                 highlights: 'string[]', outcomes: '{ value: string, label: string }[]', techStack: 'string[]',
                 quote: '{ text, name, role } | null',
-                isPublished: 'boolean (default true)', isFeatured: 'boolean (home-page highlight)', sortOrder: 'integer (ascending)',
+                attribution: 'unreviewed (default) | corporate | individual | research. Only corporate work is public',
+                evidenceCleared: 'boolean (default false): scope, results, images and permission were checked',
+                clientCleared: 'boolean (default false): the client approved its name, logo and quote',
+                translations: '{ id: { title, summary, clientClassification, challenge, role, team, duration, built, constraints, highlights, outcomes, quote? } } | null. Used only when every filled field is translated',
+                isPublished: 'boolean (default true). Not visible until reviewed', isFeatured: 'boolean (home-page highlight)', sortOrder: 'integer (ascending)',
                 images: 'Array<{ url | path, alt?, caption?, kind?: field | product | architecture | team | other, isConfidential?, sortOrder? }>',
             },
             responses: { '201': '{ project } (unredacted)', '400': 'Validation error', '401': 'Unauthorized', '409': 'Slug taken' },
@@ -214,9 +218,8 @@ const spec = {
     "clientName": "Example Bank",
     "clientClassification": "Indonesian private bank",
     "isConfidential": true,
-    "summary": "Screening inside the payment path, under 50 ms at p99.",
-    "constraints": ["APU-PPT", "BI-FAST"],
-    "outcomes": [{ "value": "< 50 ms", "label": "p99 screening latency in production" }],
+    "summary": "Fictional example. Screening results open at the record they came from.",
+    "outcomes": [{ "value": "Traceable results", "label": "Reviewers see the source of every match" }],
     "techStack": ["Go", "Kafka", "PostgreSQL"],
     "images": [{ "url": "https://…/dashboard.jpg", "alt": "Screening dashboard", "kind": "product" }]
   }'`,
@@ -226,7 +229,7 @@ const spec = {
             method: 'PATCH',
             path: '/api/projects/{slug}',
             auth: true,
-            description: 'Update any subset of fields (same names as POST, except images). E.g. { "isConfidential": false } once the client approves being named.',
+            description: 'Update any subset of fields (same names as POST, except images). Changing content clears evidenceCleared (and clientCleared for client fields) unless the same request sets it, so the project is hidden until it is reviewed again.',
         },
         {
             method: 'DELETE',
@@ -239,7 +242,7 @@ const spec = {
             path: '/api/projects/{slug}/images',
             auth: true,
             description:
-                'Add a gallery image. kind: field (implementation on site) | product (the live app) | architecture | team | other. isConfidential: hide this image while the project is confidential (e.g. it shows the client\'s branding).',
+                'Add a gallery image. kind: field (implementation on site) | product (the live app) | architecture | team | other. isConfidential: hide this image while the project is confidential (e.g. it shows the client\'s branding). Hides the project until it is reviewed again.',
             body: {
                 'multipart/form-data': 'file (≤4 MB), alt, caption, kind, isConfidential ("true"/"false"), sortOrder',
                 'application/json': '{ path } from POST /api/media, or { url } for an external image; plus alt, caption, kind, isConfidential, sortOrder',

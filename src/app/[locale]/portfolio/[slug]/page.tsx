@@ -6,14 +6,20 @@ import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Metadata } from 'next';
 
 import { contactHref } from '@/lib/contact-link';
-import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
+import { SITE_URL as BASE, localizedUrl, localeAlternates, toLocale } from '@/lib/locale-url';
+import { EnglishOriginal } from '@/components/EnglishOriginal';
 import { getProject } from '@/data/projects';
 import { CORE_SECTORS } from '@/data/sectors';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { isOptimizable } from '@/lib/images';
 
 // Everything on this page comes from `getProject()`, which has already applied
-// the confidentiality rules (src/data/projects.ts). Do not fetch the raw row here.
+// the review and confidentiality rules (src/data/projects.ts): a project that is
+// not cleared is not found. Do not fetch the raw row here.
+//
+// A project without a complete Indonesian version keeps its /id address, so old
+// links work, but shows the English text, says so and names the English page as
+// the original.
 
 export async function generateMetadata({
     params,
@@ -21,25 +27,25 @@ export async function generateMetadata({
     params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
     const { slug, locale } = await params;
-    const study = await getProject(slug);
+    const study = await getProject(slug, toLocale(locale));
     if (!study) return {};
 
     const title = `${study.title} | ScaleJade`;
-    const canonical = localizedUrl(locale, `/portfolio/${slug}`);
+    const canonical = localizedUrl(study.language, `/portfolio/${slug}`);
     const image = study.images[0]?.url ?? `${BASE}/opengraph-image`;
 
     return {
         metadataBase: new URL(BASE),
         title: { absolute: title },
         description: study.summary,
-        alternates: localeAlternates(locale, `/portfolio/${slug}`),
+        alternates: localeAlternates(locale, `/portfolio/${slug}`, study.languages),
         openGraph: {
             type: 'article',
             url: canonical,
             title,
             description: study.summary,
             siteName: 'ScaleJade',
-            locale: locale === 'id' ? 'id_ID' : 'en_US',
+            locale: study.language === 'id' ? 'id_ID' : 'en_US',
             images: [{ url: image, alt: study.images[0]?.alt ?? study.title }],
         },
         twitter: { card: 'summary_large_image', title, description: study.summary, images: [image] },
@@ -56,7 +62,7 @@ export default async function CaseStudyPage({
     params: Promise<{ slug: string; locale: string }>;
 }) {
     const { slug, locale } = await params;
-    const study = await getProject(slug);
+    const study = await getProject(slug, toLocale(locale));
     if (!study) notFound();
 
     const prefix = locale === 'en' ? '' : `/${locale}`;
@@ -81,7 +87,8 @@ export default async function CaseStudyPage({
     const notes = study.outcomes.filter((o) => !isMetric(o));
 
     return (
-        <div className="min-h-screen bg-canvas pt-20 pb-32" role="main">
+        <div className="min-h-screen bg-canvas pb-32">
+            <EnglishOriginal show={study.language !== locale} path={`/portfolio/${slug}`} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -90,7 +97,8 @@ export default async function CaseStudyPage({
                         '@type': 'Article',
                         headline: study.title,
                         description: study.summary,
-                        url: localizedUrl(locale, `/portfolio/${slug}`),
+                        url: localizedUrl(study.language, `/portfolio/${slug}`),
+                        inLanguage: study.language,
                         image: study.images.map((img) => img.url),
                         about: sectorName,
                         keywords: study.techStack.join(', '),
@@ -103,7 +111,7 @@ export default async function CaseStudyPage({
             />
 
             {/* 1. Header */}
-            <header className="px-6 max-w-5xl mx-auto mb-14">
+            <header className="px-6 max-w-5xl mx-auto mb-14 pt-20">
                 <Link
                     href={`${prefix}/portfolio`}
                     className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
@@ -114,12 +122,12 @@ export default async function CaseStudyPage({
                 <p className="text-sm font-medium leading-relaxed mb-5">
                     <span className="text-scalejade-600">{sectorName}</span>
                     <span className="text-slate-400"> · </span>
-                    <span className="text-slate-500">{study.clientClassification}</span>
+                    <span lang={study.language} className="text-slate-500">{study.clientClassification}</span>
                 </p>
-                <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-slate-900 leading-[1.05] mb-6 max-w-[20ch]">
+                <h1 lang={study.language} className="text-4xl md:text-6xl font-semibold tracking-tight text-slate-900 leading-[1.05] mb-6 max-w-[20ch]">
                     {study.title}
                 </h1>
-                <p className="text-lg md:text-xl text-slate-700 leading-relaxed max-w-[62ch]">{study.summary}</p>
+                <p lang={study.language} className="text-lg md:text-xl text-slate-700 leading-relaxed max-w-[62ch]">{study.summary}</p>
 
                 {named ? (
                     <div className="mt-8 flex items-center gap-4">
@@ -172,7 +180,7 @@ export default async function CaseStudyPage({
                         {hasOutcomes ? (
                             <>
                                 {metrics.length > 0 && (
-                                    <dl className={`grid grid-cols-1 gap-8 ${metrics.length === 1 ? '' : metrics.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
+                                    <dl lang={study.language} className={`grid grid-cols-1 gap-8 ${metrics.length === 1 ? '' : metrics.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
                                         {metrics.map((o) => (
                                             <div key={`${o.value}-${o.label}`} className="min-w-0">
                                                 <dd
@@ -188,7 +196,7 @@ export default async function CaseStudyPage({
                                     </dl>
                                 )}
                                 {notes.length > 0 && (
-                                    <ul className={`space-y-3 ${metrics.length > 0 ? 'mt-8 pt-8 border-t border-white/10' : ''}`}>
+                                    <ul lang={study.language} className={`space-y-3 ${metrics.length > 0 ? 'mt-8 pt-8 border-t border-white/10' : ''}`}>
                                         {notes.map((o) => (
                                             <li key={o.value} className="text-lg md:text-xl font-medium text-white leading-relaxed max-w-[65ch]">
                                                 {o.value}
@@ -198,7 +206,7 @@ export default async function CaseStudyPage({
                                 )}
                             </>
                         ) : (
-                            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <ul lang={study.language} className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                 {study.highlights.map((m) => (
                                     <li key={m} className="text-lg font-medium text-white leading-snug">{m}</li>
                                 ))}
@@ -214,14 +222,14 @@ export default async function CaseStudyPage({
                     {study.challenge && (
                         <section>
                             <SectionLabel>{t('challenge')}</SectionLabel>
-                            <p className="text-lg text-slate-700 leading-relaxed max-w-[65ch]">{study.challenge}</p>
+                            <p lang={study.language} className="text-lg text-slate-700 leading-relaxed max-w-[65ch]">{study.challenge}</p>
                         </section>
                     )}
 
                     {study.built.length > 0 && (
                         <section>
                             <SectionLabel>{t('built')}</SectionLabel>
-                            <ul className="border-t border-slate-200">
+                            <ul lang={study.language} className="border-t border-slate-200">
                                 {study.built.map((item) => (
                                     <li key={item} className="border-b border-slate-200 py-4 text-slate-700 leading-relaxed">
                                         {item}
@@ -234,7 +242,7 @@ export default async function CaseStudyPage({
                     {hasOutcomes && study.highlights.length > 0 && (
                         <section>
                             <SectionLabel>{t('metrics_header')}</SectionLabel>
-                            <ul className="space-y-2">
+                            <ul lang={study.language} className="space-y-2">
                                 {study.highlights.map((m) => (
                                     <li key={m} className="text-slate-800 flex items-start gap-2">
                                         <span className="text-scalejade-600" aria-hidden="true">▪</span> {m}
@@ -245,7 +253,7 @@ export default async function CaseStudyPage({
                     )}
 
                     {study.quote && (
-                        <figure className="border-l-2 border-scalejade-600 pl-6">
+                        <figure lang={study.language} className="border-l-2 border-scalejade-600 pl-6">
                             <blockquote className="text-2xl font-medium text-slate-900 leading-snug tracking-tight mb-4">
                                 “{study.quote.text}”
                             </blockquote>
@@ -269,7 +277,7 @@ export default async function CaseStudyPage({
                                 {engagement.map((item) => (
                                     <div key={item.label}>
                                         <dt className="text-slate-500 mb-1">{item.label}</dt>
-                                        <dd className="text-slate-900 font-medium">{item.value}</dd>
+                                        <dd lang={study.language} className="text-slate-900 font-medium">{item.value}</dd>
                                     </div>
                                 ))}
                             </dl>

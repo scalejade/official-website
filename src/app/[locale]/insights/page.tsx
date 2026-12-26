@@ -1,13 +1,16 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
 
-import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
+import { ENGLISH_ONLY, SITE_URL as BASE, localizedUrl } from '@/lib/locale-url';
+import { listPath, pageMetadata } from '@/lib/metadata';
+import { EnglishLabel } from '@/components/EnglishOriginal';
 import { getAllPosts } from '@/data/blog';
 import { getAllPapers } from '@/data/papers';
 import { Pagination, PAGE_SIZE, paginate } from '@/components/Pagination';
 
 // One reverse-chronological stream of everything ScaleJade publishes. /blog and
 // /research stay live as filtered views, so existing links and canonicals survive.
+// Entries are written in English, so the English page is the one to index.
 type Entry = {
     kind: 'article' | 'paper';
     slug: string;
@@ -20,45 +23,27 @@ type Entry = {
 const FILTERS = ['all', 'article', 'paper'] as const;
 type Filter = (typeof FILTERS)[number];
 
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ type?: string; page?: string }> };
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
     const { locale } = await params;
+    const { type, page } = await searchParams;
     const isId = locale === 'id';
-    const canonical = localizedUrl(locale, '/insights');
-
-    const title = isId ? 'Wawasan | ScaleJade' : 'Insights | ScaleJade';
-    const description = isId
-        ? 'Tulisan teknik dan riset terapan dari tim ScaleJade tentang sistem perusahaan, AI terapan, dan integrasi data.'
-        : 'Engineering writing and applied research from the ScaleJade team on enterprise systems, applied AI and data integration.';
-
-    return {
-        metadataBase: new URL(BASE),
-        title: { absolute: title },
-        description,
-        alternates: localeAlternates(locale, '/insights'),
-        openGraph: {
-            type: 'website',
-            url: canonical,
-            title,
-            description,
-            siteName: 'ScaleJade',
-            locale: isId ? 'id_ID' : 'en_US',
-            images: [{ url: `${BASE}/opengraph-image`, width: 1200, height: 630, alt: 'ScaleJade Insights' }],
-        },
-        twitter: { card: 'summary_large_image', title, description, images: [`${BASE}/opengraph-image`] },
-    };
+    const [posts, papers] = await Promise.all([getAllPosts(), getAllPapers()]);
+    const total = posts.length + papers.length;
+    return pageMetadata({
+        locale,
+        path: type ? '/insights' : listPath('/insights', page, Math.ceil(total / PAGE_SIZE.posts)),
+        title: isId ? 'Wawasan Rekayasa & Riset Terapan | ScaleJade' : 'Engineering Insights & Applied Research | ScaleJade',
+        description: isId
+            ? 'Tulisan teknik dan riset terapan dari tim ScaleJade tentang sistem perusahaan, AI terapan, dan integrasi data.'
+            : 'Engineering writing and applied research from the ScaleJade team on enterprise systems, applied AI and data integration.',
+        languages: ENGLISH_ONLY,
+        index: total > 0,
+    });
 }
 
-export default async function InsightsPage({
-    params,
-    searchParams,
-}: {
-    params: Promise<{ locale: string }>;
-    searchParams: Promise<{ type?: string; page?: string }>;
-}) {
+export default async function InsightsPage({ params, searchParams }: Props) {
     const { locale } = await params;
     const { type, page } = await searchParams;
     const isId = locale === 'id';
@@ -71,7 +56,7 @@ export default async function InsightsPage({
     const entries: Entry[] = [
         ...posts.map((post): Entry => ({
             kind: 'article',
-            slug: `${prefix}/blog/${post.slug}`,
+            slug: `/blog/${post.slug}`,
             title: post.title,
             summary: post.excerpt,
             date: post.date,
@@ -79,7 +64,7 @@ export default async function InsightsPage({
         })),
         ...papers.map((paper): Entry => ({
             kind: 'paper',
-            slug: `${prefix}/research/${paper.slug}`,
+            slug: `/research/${paper.slug}`,
             title: paper.title,
             summary: paper.summary,
             date: paper.date,
@@ -105,7 +90,7 @@ export default async function InsightsPage({
     const kindLabel = { article: label.article, paper: label.paper };
 
     return (
-        <div className="min-h-screen bg-canvas" role="main">
+        <div className="min-h-screen bg-canvas">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -114,7 +99,7 @@ export default async function InsightsPage({
                         '@type': 'CollectionPage',
                         name: 'ScaleJade Insights',
                         description: 'Engineering writing and applied research from ScaleJade.',
-                        url: localizedUrl(locale, '/insights'),
+                        url: localizedUrl('en', '/insights'),
                         isPartOf: { '@id': `${BASE}/#website` },
                     }),
                 }}
@@ -163,7 +148,7 @@ export default async function InsightsPage({
                         <ul className="divide-y divide-slate-100 border-t border-slate-200">
                             {shown.map((entry) => (
                                 <li key={entry.slug}>
-                                    <Link href={entry.slug} className="group block py-8">
+                                    <Link href={entry.slug} hrefLang="en" className="group block py-8">
                                         <div className="flex flex-wrap items-center gap-3 mb-3 text-sm font-medium">
                                             <span
                                                 className={
@@ -184,9 +169,10 @@ export default async function InsightsPage({
                                             </time>
                                         </div>
                                         <h2 className="text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight leading-snug mb-3 transition-colors group-hover:text-scalejade-700">
-                                            {entry.title}
+                                            <span lang="en">{entry.title}</span>
+                                            <EnglishLabel show={isId} />
                                         </h2>
-                                        <p className="text-slate-700 leading-relaxed max-w-[70ch]">{entry.summary}</p>
+                                        <p lang="en" className="text-slate-700 leading-relaxed max-w-[70ch]">{entry.summary}</p>
                                     </Link>
                                 </li>
                             ))}

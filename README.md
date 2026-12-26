@@ -16,12 +16,26 @@ Checks: `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build`.
 
 | To change | Edit |
 |---|---|
-| Company name, contact email, tagline | `src/lib/company.ts` |
+| Company name, office addresses, contact email, tagline, short description | `src/lib/company.ts` |
+| The three facts under the homepage hero | `src/data/company-facts.ts`, with labels in the message catalogs |
 | Service names, links and page copy, both languages | `src/data/services.ts` |
 | All other page copy | `src/messages/en.json` and `src/messages/id.json` (same keys in both) |
 | Privacy policy and terms | `src/data/legal.ts` |
-| Client names and logos | `src/data/clients.json`: a client appears only when `cleared` is `true` |
-| Homepage case study | `/admin`: "Featured on the home page". With none featured, the homepage shows a labelled fictional example |
+| Client names and logos | `src/data/clients.json`: a client appears only when `cleared` is `true`. Only logos of cleared clients belong in `public/logos/` |
+| Page titles in search results | `searchTitle` in `src/data/services.ts`; `meta_title` in the message catalogs |
+| Homepage case study | `/admin`: "Featured on the home page". With none featured, the homepage leaves the section out |
+
+## Projects: review before publication
+
+"Published" is not enough. A project is public only when its review in `/admin/work` says that ScaleJade delivered it and that its scope, results, images and permission were checked (`src/data/publication.ts`). The client's name, logo and quote need a separate permission. Work from an earlier job and independent research are recorded as such and stay off the site. The same rule covers pages, the sitemap, `/llms.txt`, structured data and the public API. A content change through the API withdraws the review.
+
+Run `supabase/upgrades/001-project-review.sql` before deploying a version that has this rule. Until a project is reviewed, its page returns 404. Nothing is deleted.
+
+Uploaded images live in a public storage bucket. Hiding a project does not switch off the address of an image: delete the image to do that.
+
+## Languages and search
+
+Pages exist in both languages, except posts and papers (English only) and projects without a complete Indonesian text (`projects.translations`). An English-only page opened under `/id` shows the English text with a notice and names the English address as the original. The sitemap lists only the languages that exist, and only real content dates. Empty lists are `noindex` until they have something in them. `tests/seo.test.ts` checks these rules.
 
 ## Enquiry form
 

@@ -6,7 +6,7 @@ import { ArrowLink, ButtonLink } from '@/components/ButtonLink';
 import { CORE_SECTORS } from '@/data/sectors';
 import { getAllProjects } from '@/data/projects';
 import { contactHref } from '@/lib/contact-link';
-import { SITE_URL as BASE, localePath, localizedUrl } from '@/lib/locale-url';
+import { SITE_URL as BASE, localePath, localizedUrl, toLocale } from '@/lib/locale-url';
 import { pageMetadata } from '@/lib/metadata';
 
 type Also = { title: string; body: string; href?: string };
@@ -22,7 +22,7 @@ export default async function SectorsPage({ params }: { params: Promise<{ locale
     const t = await getTranslations({ locale, namespace: 'SectorDetails' });
     const s = await getTranslations({ locale, namespace: 'Sectors' });
     const p = await getTranslations({ locale, namespace: 'SectorPages' });
-    const projects = await getAllProjects();
+    const projects = await getAllProjects(toLocale(locale));
 
     return (
         <div className="bg-canvas text-ink-950">

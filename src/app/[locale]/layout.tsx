@@ -9,7 +9,7 @@ import { Metadata, Viewport } from 'next';
 
 import { CORE_SECTORS, SECTOR_NAMES_EN } from '@/data/sectors';
 import { getServices } from '@/data/services';
-import { CONTACT_EMAIL, LEGAL_ENTITY, LINKEDIN_URL, TAGLINE, X_URL } from '@/lib/company';
+import { CONTACT_EMAIL, DESCRIPTION, LEGAL_ENTITY, LINKEDIN_URL, OFFICES, TAGLINE } from '@/lib/company';
 import { SITE_URL as BASE, localizedUrl, toLocale } from '@/lib/locale-url';
 
 const dmSans = DM_Sans({
@@ -23,9 +23,7 @@ const locales = ['en', 'id'];
 // Add to this list when a client component starts calling useTranslations.
 const CLIENT_NAMESPACES = ['Nav'] as const;
 
-const DEFAULT_TITLE = 'ScaleJade | Enterprise Systems, Applied AI and Integration';
-const DESCRIPTION =
-  'ScaleJade is an independent engineering firm based in Southeast Asia. We build enterprise systems, apply AI to document review and connect data across platforms.';
+const DEFAULT_TITLE = 'Enterprise Systems, AI & API Integration | ScaleJade';
 
 export const viewport: Viewport = {
   themeColor: [
@@ -42,7 +40,7 @@ export const metadata: Metadata = {
     default: DEFAULT_TITLE,
     template: '%s | ScaleJade',
   },
-  description: DESCRIPTION,
+  description: DESCRIPTION.en,
   authors: [{ name: 'ScaleJade', url: BASE }],
   creator: 'ScaleJade',
   publisher: 'ScaleJade',
@@ -64,7 +62,7 @@ export const metadata: Metadata = {
     url: BASE,
     siteName: 'ScaleJade',
     title: DEFAULT_TITLE,
-    description: DESCRIPTION,
+    description: DESCRIPTION.en,
     images: [
       {
         url: `${BASE}/opengraph-image`,
@@ -77,10 +75,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@ScaleJade',
-    creator: '@ScaleJade',
     title: DEFAULT_TITLE,
-    description: DESCRIPTION,
+    description: DESCRIPTION.en,
     images: [`${BASE}/opengraph-image`],
   },
   // Canonical + hreflang are set per-page via generateMetadata (localeAlternates),
@@ -128,9 +124,15 @@ export default async function RootLayout({
                   legalName: LEGAL_ENTITY,
                   url: BASE,
                   logo: `${BASE}/scalejade-green-withtext.svg`,
-                  description: DESCRIPTION,
+                  description: DESCRIPTION[lang],
                   slogan: TAGLINE[lang],
-                  address: { '@type': 'PostalAddress', addressCountry: 'ID' },
+                  // Two places of one organization. `address` is left out: it reads
+                  // as the registered address, which these are not claimed to be.
+                  location: OFFICES.map((office) => ({
+                    '@type': 'Place',
+                    name: `ScaleJade ${office.city[lang]}`,
+                    address: { '@type': 'PostalAddress', ...office.postal },
+                  })),
                   knowsAbout: [
                     'Enterprise systems',
                     'Applied AI for document review',
@@ -152,7 +154,7 @@ export default async function RootLayout({
                       },
                     })),
                   },
-                  sameAs: [LINKEDIN_URL, X_URL],
+                  sameAs: [LINKEDIN_URL],
                   contactPoint: {
                     '@type': 'ContactPoint',
                     contactType: 'sales',

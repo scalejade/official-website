@@ -10,7 +10,9 @@ import { clearedClients, getCoreSector } from '@/data/sectors';
 import { getPaperBySlug } from '@/data/papers';
 import { getAllProjects } from '@/data/projects';
 import { contactHref } from '@/lib/contact-link';
-import { SITE_URL as BASE, localePath, localizedUrl } from '@/lib/locale-url';
+import { getServices } from '@/data/services';
+import { SITE_URL as BASE, contentPath, localePath, localizedUrl, toLocale } from '@/lib/locale-url';
+import { EnglishLabel } from '@/components/EnglishOriginal';
 import { pageMetadata } from '@/lib/metadata';
 
 type Block = { title: string; desc: string };
@@ -22,9 +24,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { slug, locale } = await params;
     const sector = getCoreSector(slug);
     if (!sector) return {};
-    const s = await getTranslations({ locale, namespace: 'Sectors' });
     const p = await getTranslations({ locale, namespace: 'SectorPages' });
-    return pageMetadata({ locale, path: `/sectors/${slug}`, title: `${s(sector.messageKey)} | ScaleJade`, description: p(`${slug}.claim`) });
+    return pageMetadata({ locale, path: `/sectors/${slug}`, title: p(`${slug}.meta_title`), description: p(`${slug}.claim`) });
 }
 
 export default async function SectorDetailPage({ params }: Params) {
@@ -43,7 +44,7 @@ export default async function SectorDetailPage({ params }: Params) {
     // Only what is published for this industry. With nothing to show, the
     // section is left out; it never borrows from another industry.
     const clients = clearedClients(sector);
-    const work = (await getAllProjects()).filter((entry) => entry.sector === sector.messageKey);
+    const work = (await getAllProjects(toLocale(locale))).filter((entry) => entry.sector === sector.messageKey);
     const papers = (await Promise.all(sector.paperSlugs.map((paperSlug) => getPaperBySlug(paperSlug)))).filter((paper) => paper !== undefined);
     const hasProof = clients.length > 0 || work.length > 0 || papers.length > 0;
 
@@ -105,6 +106,17 @@ export default async function SectorDetailPage({ params }: Params) {
                 </div>
             </section>
 
+            <nav className="border-t border-line px-6 py-10" aria-label={c('services')}>
+                <div className="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-8 gap-y-3">
+                    <p className="text-sm font-semibold text-ink-500">{c('services')}</p>
+                    {getServices(toLocale(locale)).map((item) => (
+                        <Link key={item.slug} href={localePath(locale, item.href)} className="font-medium text-scalejade-800 underline-offset-4 hover:underline">
+                            {item.name}
+                        </Link>
+                    ))}
+                </div>
+            </nav>
+
             {hasProof && (
                 <section className="border-t border-line bg-paper px-6 py-16 md:py-24" aria-labelledby="proof-heading">
                     <div className="mx-auto max-w-7xl space-y-14">
@@ -129,10 +141,11 @@ export default async function SectorDetailPage({ params }: Params) {
                                 <ul className="mb-6 divide-y divide-ink-950/15 border-b border-ink-950/15">
                                     {work.map((entry) => (
                                         <li key={entry.slug} className="py-6">
-                                            <Link href={localePath(locale, `/portfolio/${entry.slug}`)} className="text-lg font-semibold underline-offset-4 hover:text-scalejade-700 hover:underline">
+                                            <Link href={contentPath(locale, `/portfolio/${entry.slug}`, entry.languages)} hrefLang={entry.language} lang={entry.language} className="text-lg font-semibold underline-offset-4 hover:text-scalejade-700 hover:underline">
                                                 {entry.title}
                                             </Link>
-                                            <p className="mt-1 text-sm text-ink-700">{entry.clientClassification}</p>
+                                            <EnglishLabel show={entry.language !== locale} />
+                                            <p lang={entry.language} className="mt-1 text-sm text-ink-700">{entry.clientClassification}</p>
                                         </li>
                                     ))}
                                 </ul>
@@ -146,9 +159,9 @@ export default async function SectorDetailPage({ params }: Params) {
                                 <ul className="divide-y divide-ink-950/15">
                                     {papers.map((paper) => (
                                         <li key={paper.slug} className="py-6">
-                                            <h4 className="text-lg font-semibold">{paper.title}</h4>
-                                            <p className="mb-3 mt-2 max-w-[70ch] leading-relaxed text-ink-700">{paper.summary}</p>
-                                            <ArrowLink href={localePath(locale, `/research/${paper.slug}`)}>{c('read_paper')}</ArrowLink>
+                                            <h4 className="text-lg font-semibold"><span lang="en">{paper.title}</span><EnglishLabel show={locale === 'id'} /></h4>
+                                            <p lang="en" className="mb-3 mt-2 max-w-[70ch] leading-relaxed text-ink-700">{paper.summary}</p>
+                                            <ArrowLink href={`/research/${paper.slug}`}>{c('read_paper')}</ArrowLink>
                                         </li>
                                     ))}
                                 </ul>

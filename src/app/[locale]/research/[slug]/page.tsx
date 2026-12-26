@@ -4,7 +4,8 @@ import * as motion from 'framer-motion/client';
 import { ArrowLeft, FileText, ExternalLink, Code2, Database } from 'lucide-react';
 import { Metadata } from 'next';
 import { getPaperBySlug } from '@/data/papers';
-import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
+import { ENGLISH_ONLY, SITE_URL as BASE, localeAlternates, localePath, localizedUrl } from '@/lib/locale-url';
+import { EnglishOriginal } from '@/components/EnglishOriginal';
 
 // Papers arrive through /api/papers at any time, so this page renders per
 // request rather than from a list built at deploy time.
@@ -18,21 +19,22 @@ export async function generateMetadata({
     const paper = await getPaperBySlug(slug);
     if (!paper) return {};
 
-    const canonical = localizedUrl(locale, `/research/${slug}`);
+    // Papers are written in English only.
+    const canonical = localizedUrl('en', `/research/${slug}`);
 
     return {
         metadataBase: new URL(BASE),
         title: paper.title,
         description: paper.summary,
         authors: paper.authors.map((name) => ({ name })),
-        alternates: localeAlternates(locale, `/research/${slug}`),
+        alternates: localeAlternates(locale, `/research/${slug}`, ENGLISH_ONLY),
         openGraph: {
             type: 'article',
             url: canonical,
             title: paper.title,
             description: paper.summary,
             siteName: 'ScaleJade',
-            locale: locale === 'id' ? 'id_ID' : 'en_US',
+            locale: 'en_US',
             publishedTime: new Date(paper.date).toISOString(),
             authors: paper.authors,
             images: [{ url: `${BASE}/opengraph-image`, width: 1200, height: 630, alt: paper.title }],
@@ -69,7 +71,9 @@ export default async function PaperDetailPage({
     const links = Object.entries(paper.links ?? {}).filter(([, href]) => Boolean(href));
 
     return (
-        <article className="min-h-screen bg-canvas pt-24 pb-32" role="main">
+        <div lang="en">
+        <EnglishOriginal show={isId} path={`/research/${slug}`} />
+        <article className="min-h-screen bg-canvas pt-24 pb-32">
             {/* Structured Data — ScholarlyArticle */}
             <script
                 type="application/ld+json"
@@ -81,17 +85,19 @@ export default async function PaperDetailPage({
                         abstract: paper.abstract,
                         datePublished: new Date(paper.date).toISOString(),
                         author: paper.authors.map((name) => ({ '@type': 'Person', name })),
-                        publisher: { '@id': 'https://www.scalejade.com/#organization' },
-                        isPartOf: { '@id': 'https://www.scalejade.com/#website' },
+                        publisher: { '@id': `${BASE}/#organization` },
+                        isPartOf: { '@id': `${BASE}/#website` },
+                        inLanguage: 'en',
                         keywords: paper.topics.join(', '),
-                        url: `https://www.scalejade.com/research/${paper.slug}`,
+                        url: localizedUrl('en', `/research/${paper.slug}`),
                     }),
                 }}
             />
 
             <div className="px-6 max-w-3xl mx-auto">
                 <Link
-                    href={`/${locale}/research`}
+                    href={localePath(locale, '/research')}
+                    lang={locale}
                     className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-scalejade-700"
                 >
                     <ArrowLeft className="h-4 w-4" />
@@ -173,5 +179,6 @@ export default async function PaperDetailPage({
                 )}
             </div>
         </article>
+        </div>
     );
 }

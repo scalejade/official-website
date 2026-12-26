@@ -15,14 +15,24 @@ import type { Locale } from '@/lib/locale-url';
 
 export type ServiceCopy = {
     name: string;
+    /** One line for the homepage: one clear deliverable. Primary services only. */
+    offer?: string;
     /** What a client receives, in one or two sentences. */
     summary: string;
     description: string;
+    /** Page title in search results: the words a buyer types. The visible name stays. */
+    searchTitle?: string;
+    /** First paragraph of the page: who it is for, what they receive, the intended result. */
+    opening?: string;
     problem: { title: string; body: string };
     example: { title: string; steps: string[] };
     delivers: { title: string; body: string }[];
     /** What stays with the client or the reviewer. */
     boundary: string;
+    /** When to choose this, when not to, and what to send for an estimate. */
+    fit?: string[];
+    limits?: string[];
+    estimate?: string[];
     cta: string;
 };
 
@@ -37,10 +47,14 @@ const SERVICE_PAGES: Entry[] = [
         copy: {
             en: {
                 name: 'Enterprise Systems',
+                offer: 'Bring approvals, records and reporting into one internal platform.',
                 summary:
                     'An internal platform that connects records, approvals and reporting. Your team can see who acts next and trace any change.',
                 description:
                     'Internal platforms that connect records, approvals and reporting, so a team can see who acts next and trace any change.',
+                searchTitle: 'Internal Platforms & Approval Workflows',
+                opening:
+                    'For operations, finance and compliance teams that run a process across spreadsheets, email and chat. We build one internal platform with clear ownership, approval steps and reports, so anyone can see who decided what and why.',
                 problem: {
                     title: 'The record is in one place and the decision is in another.',
                     body: 'A request starts in a spreadsheet, gets approved in a message thread and ends up in a monthly report. When someone asks who approved the change and on what basis, the team has to reconstruct it by hand.',
@@ -61,14 +75,34 @@ const SERVICE_PAGES: Entry[] = [
                     { title: 'Tests and documentation', body: 'Acceptance tests your team can run again, with setup and operating notes.' },
                 ],
                 boundary: 'Approval rules and access rights are your decisions. We build them so they can be read, tested and changed.',
+                fit: [
+                    'Requests pass between two or more people before they count.',
+                    'You have to explain past decisions to an auditor, a regulator or management.',
+                    'An off-the-shelf product fits most of the process, but the exceptions are handled by hand.',
+                ],
+                limits: [
+                    'A standard product already covers the process. Configuring it costs less than building.',
+                    'The approval rules are still being decided. Settle them first, or ask us for a short scoping task.',
+                    'You need round-the-clock support staff. We do not run an operations desk.',
+                ],
+                estimate: [
+                    'The steps as they happen today, and who is responsible for each one.',
+                    'The roles involved, and what each may see, change and approve.',
+                    'One sample record and one sample report, with made-up data.',
+                    'The systems it has to connect to, and any fixed date.',
+                ],
                 cta: 'Discuss an internal platform',
             },
             id: {
                 name: 'Sistem Perusahaan',
+                offer: 'Satukan persetujuan, data, dan pelaporan dalam satu platform internal.',
                 summary:
                     'Platform internal yang menghubungkan data, persetujuan, dan pelaporan. Tim Anda dapat melihat siapa yang harus bertindak berikutnya dan menelusuri setiap perubahan.',
                 description:
                     'Platform internal yang menghubungkan data, persetujuan, dan pelaporan, sehingga tim tahu siapa yang bertindak berikutnya dan dapat menelusuri setiap perubahan.',
+                searchTitle: 'Sistem Persetujuan & Platform Internal',
+                opening:
+                    'Untuk tim operasional, keuangan, dan kepatuhan yang menjalankan satu proses lewat spreadsheet, email, dan chat. Kami membangun satu platform internal dengan penanggung jawab, tahap persetujuan, dan laporan yang jelas, sehingga siapa pun dapat melihat siapa yang memutuskan apa dan alasannya.',
                 problem: {
                     title: 'Datanya di satu tempat, keputusannya di tempat lain.',
                     body: 'Permintaan dimulai di spreadsheet, disetujui lewat percakapan, lalu muncul di laporan bulanan. Ketika ada yang bertanya siapa yang menyetujui perubahan itu dan apa dasarnya, tim harus menyusun ulang ceritanya secara manual.',
@@ -89,6 +123,22 @@ const SERVICE_PAGES: Entry[] = [
                     { title: 'Pengujian dan dokumentasi', body: 'Uji penerimaan yang dapat dijalankan ulang oleh tim Anda, lengkap dengan catatan pemasangan dan pengoperasian.' },
                 ],
                 boundary: 'Aturan persetujuan dan hak akses tetap menjadi keputusan Anda. Kami membangunnya agar dapat dibaca, diuji, dan diubah.',
+                fit: [
+                    'Permintaan harus melewati dua orang atau lebih sebelum berlaku.',
+                    'Anda harus menjelaskan keputusan terdahulu kepada auditor, regulator, atau manajemen.',
+                    'Produk yang sudah jadi cocok untuk sebagian besar proses, tetapi pengecualiannya masih ditangani secara manual.',
+                ],
+                limits: [
+                    'Produk standar sudah mencakup prosesnya. Mengonfigurasinya lebih hemat daripada membangun baru.',
+                    'Aturan persetujuannya masih dibahas. Tetapkan dahulu, atau minta kami mengerjakan tugas penyusunan lingkup yang singkat.',
+                    'Anda memerlukan petugas dukungan 24 jam. Kami tidak menyediakan tim operasional.',
+                ],
+                estimate: [
+                    'Langkah-langkah yang berjalan saat ini dan penanggung jawab setiap langkah.',
+                    'Peran yang terlibat, serta apa yang boleh dilihat, diubah, dan disetujui oleh masing-masing.',
+                    'Satu contoh catatan dan satu contoh laporan dengan data fiktif.',
+                    'Sistem yang harus terhubung, dan tenggat yang sudah pasti bila ada.',
+                ],
                 cta: 'Diskusikan platform internal',
             },
         },
@@ -100,10 +150,14 @@ const SERVICE_PAGES: Entry[] = [
         copy: {
             en: {
                 name: 'Applied AI & Automation',
+                offer: 'Extract key details from documents and flag exceptions for human review.',
                 summary:
                     'Document extraction and review with source references, flags where the result is uncertain, and a person making the decision.',
                 description:
                     'Document extraction and review with source references, uncertainty flags and human decisions.',
+                searchTitle: 'AI Document Review & Data Extraction',
+                opening:
+                    'For legal, compliance and operations teams that read long documents for a handful of facts. We build a review step that extracts the values, links each one to its source and sends doubtful cases to a person, so checking takes less rereading.',
                 problem: {
                     title: 'A finding is only useful if the reviewer can check it.',
                     body: 'Reading long documents for a handful of facts is slow. An AI summary is faster, but if it cannot show where an answer came from, the reviewer has to read the document again to trust it.',
@@ -124,14 +178,35 @@ const SERVICE_PAGES: Entry[] = [
                     { title: 'An evaluation set', body: 'Sample documents with expected answers, so you can measure the result before and after each change.' },
                 ],
                 boundary: 'The system prepares the finding. A person decides what it means and what happens next.',
+                fit: [
+                    'The same kinds of documents arrive again and again.',
+                    'Reviewers look for known facts, clauses or differences.',
+                    'You can provide sample documents together with the answers you expect.',
+                ],
+                limits: [
+                    'The decision itself would be automated. We keep a person in charge of it.',
+                    'Only a few documents arrive each month. Reading them by hand costs less.',
+                    'Nobody can say yet what a correct answer looks like. An evaluation set comes first.',
+                    'You need an accuracy figure before any testing. Ours comes from your own evaluation set.',
+                ],
+                estimate: [
+                    'The document types, their languages and the monthly volume.',
+                    'Five to ten samples with sensitive details removed.',
+                    'The facts or clauses to find, and what counts as correct.',
+                    'Where the documents may be processed and stored.',
+                ],
                 cta: 'Discuss a document review',
             },
             id: {
                 name: 'AI Terapan dan Otomasi',
+                offer: 'Ambil rincian penting dari dokumen dan tandai pengecualian untuk diperiksa oleh tim Anda.',
                 summary:
                     'Ekstraksi dan penelaahan dokumen dengan rujukan sumber, penanda saat hasilnya belum pasti, dan keputusan yang tetap diambil manusia.',
                 description:
                     'Ekstraksi dan penelaahan dokumen dengan rujukan sumber, penanda ketidakpastian, dan keputusan di tangan manusia.',
+                searchTitle: 'AI untuk Penelaahan & Ekstraksi Dokumen',
+                opening:
+                    'Untuk tim hukum, kepatuhan, dan operasional yang membaca dokumen panjang demi beberapa informasi saja. Kami membangun tahap penelaahan yang mengambil nilainya, menautkannya ke sumber, dan meneruskan kasus yang meragukan kepada manusia, sehingga pemeriksaan tidak perlu banyak membaca ulang.',
                 problem: {
                     title: 'Temuan baru berguna bila penelaah dapat memeriksanya.',
                     body: 'Membaca dokumen panjang untuk mencari beberapa fakta memakan waktu. Ringkasan AI memang lebih cepat, tetapi bila sumber jawabannya tidak terlihat, penelaah harus membaca ulang dokumennya agar yakin.',
@@ -152,6 +227,23 @@ const SERVICE_PAGES: Entry[] = [
                     { title: 'Kumpulan data evaluasi', body: 'Contoh dokumen dengan jawaban yang diharapkan, sehingga hasil dapat diukur sebelum dan sesudah perubahan.' },
                 ],
                 boundary: 'Sistem menyiapkan temuan. Manusia yang memutuskan artinya dan langkah selanjutnya.',
+                fit: [
+                    'Jenis dokumen yang sama datang berulang kali.',
+                    'Penelaah mencari informasi, klausul, atau perbedaan yang sudah diketahui.',
+                    'Anda dapat menyediakan contoh dokumen beserta jawaban yang diharapkan.',
+                ],
+                limits: [
+                    'Keputusannya sendiri akan diotomatisasi. Kami tetap menempatkan manusia sebagai penentu.',
+                    'Hanya ada beberapa dokumen setiap bulan. Membacanya secara manual lebih hemat.',
+                    'Belum ada yang dapat menentukan seperti apa jawaban yang benar. Kumpulan data evaluasi harus dibuat dahulu.',
+                    'Anda memerlukan angka akurasi sebelum ada pengujian. Angka kami berasal dari data evaluasi Anda sendiri.',
+                ],
+                estimate: [
+                    'Jenis dokumen, bahasanya, dan jumlahnya setiap bulan.',
+                    'Lima sampai sepuluh contoh yang informasi sensitifnya sudah dihapus.',
+                    'Informasi atau klausul yang dicari, dan apa yang dianggap benar.',
+                    'Tempat dokumen boleh diproses dan disimpan.',
+                ],
                 cta: 'Diskusikan penelaahan dokumen',
             },
         },
@@ -163,10 +255,14 @@ const SERVICE_PAGES: Entry[] = [
         copy: {
             en: {
                 name: 'Data & Systems Integration',
+                offer: 'Connect APIs, reconcile records and make discrepancies easy to trace.',
                 summary:
                     'APIs, data pipelines and reconciliation, with exceptions handled in the open, tests you can repeat and data you can export.',
                 description:
                     'APIs, data pipelines and reconciliation with exception handling, repeatable tests and export.',
+                searchTitle: 'API Integration, Data Migration & Reconciliation',
+                opening:
+                    'For operations, finance and delivery teams that need two systems to agree. We build the API connection, import or migration, list every row that fails and reconcile the totals before handover. One connection is enough for a first assignment.',
                 problem: {
                     title: 'Two systems disagree, and nobody owns the difference.',
                     body: 'Data moves between platforms through exports, scripts and manual uploads. Most rows arrive. The missing, duplicated and mismatched ones surface weeks later, in a report someone has already sent.',
@@ -182,19 +278,39 @@ const SERVICE_PAGES: Entry[] = [
                 },
                 delivers: [
                     { title: 'A working connection', body: 'An API, pipeline or import between the systems you name, with documented fields and formats.' },
-                    { title: 'Exception handling', body: 'Rules for missing, duplicate and conflicting records, agreed before the first line of code.' },
+                    { title: 'Exception handling', body: 'Rules for missing, duplicate and conflicting records, agreed in advance. Rejected rows come back with the row number and the field to fix.' },
                     { title: 'Repeatable tests', body: 'Sample records with expected results that both teams can run again after handover.' },
                     { title: 'Export and monitoring notes', body: 'Your data in an open format, and a description of what to watch and what to do when a run fails.' },
                 ],
                 boundary: 'You decide which system holds the correct value. The integration makes the disagreement visible.',
+                fit: [
+                    'Data is copied by hand, or by a script that nobody owns.',
+                    'You need to know which rows failed, and why.',
+                    'You can start with one connection or one table.',
+                ],
+                limits: [
+                    'The source has no export, API or database access.',
+                    'Both systems are about to be replaced.',
+                    'Nobody can decide which system holds the correct value.',
+                ],
+                estimate: [
+                    'The two systems, with their API documentation or export format.',
+                    'Ten to twenty made-up sample rows, including some that should fail.',
+                    'The volume, the frequency, and whether data moves one way or both.',
+                    'How to get test access, and who approves it.',
+                ],
                 cta: 'Discuss an integration',
             },
             id: {
                 name: 'Integrasi Data dan Sistem',
+                offer: 'Hubungkan API, cocokkan data, dan buat setiap selisih mudah ditelusuri.',
                 summary:
                     'API, alur data, dan rekonsiliasi dengan penanganan pengecualian yang jelas, pengujian yang dapat diulang, dan data yang dapat diekspor.',
                 description:
                     'API, alur data, dan rekonsiliasi dengan penanganan pengecualian, pengujian yang dapat diulang, dan ekspor data.',
+                searchTitle: 'Integrasi API, Migrasi & Rekonsiliasi Data',
+                opening:
+                    'Untuk tim operasional, keuangan, dan pelaksana proyek yang datanya harus sama di dua sistem. Kami membangun penghubung API, impor, atau migrasi, mencatat setiap baris yang gagal, dan mencocokkan angka totalnya sebelum serah terima. Satu penghubung sudah cukup untuk penugasan pertama.',
                 problem: {
                     title: 'Dua sistem berbeda angka, dan tidak ada yang menangani selisihnya.',
                     body: 'Data berpindah antarplatform melalui ekspor, skrip, dan unggahan manual. Sebagian besar baris sampai. Data yang hilang, ganda, atau tidak cocok baru terlihat beberapa minggu kemudian, di laporan yang sudah terkirim.',
@@ -210,11 +326,27 @@ const SERVICE_PAGES: Entry[] = [
                 },
                 delivers: [
                     { title: 'Koneksi yang berfungsi', body: 'API, alur data, atau impor antara sistem yang Anda tentukan, dengan dokumentasi kolom dan format.' },
-                    { title: 'Penanganan pengecualian', body: 'Aturan untuk data yang hilang, ganda, dan bertentangan, disepakati sebelum pengembangan dimulai.' },
+                    { title: 'Penanganan pengecualian', body: 'Aturan untuk data yang hilang, ganda, dan bertentangan, disepakati di awal. Baris yang ditolak dikembalikan dengan nomor baris dan kolom yang perlu diperbaiki.' },
                     { title: 'Pengujian yang dapat diulang', body: 'Contoh data dengan hasil yang diharapkan, dapat dijalankan kembali oleh kedua tim setelah serah terima.' },
                     { title: 'Ekspor dan catatan pemantauan', body: 'Data Anda dalam format terbuka, serta penjelasan tentang hal yang perlu dipantau dan langkah saat proses gagal.' },
                 ],
                 boundary: 'Anda menentukan sistem mana yang menyimpan nilai yang benar. Integrasi membuat perbedaannya terlihat.',
+                fit: [
+                    'Data disalin secara manual, atau oleh skrip yang tidak ada penanggung jawabnya.',
+                    'Anda perlu tahu baris mana yang gagal dan penyebabnya.',
+                    'Anda dapat memulai dengan satu penghubung atau satu tabel.',
+                ],
+                limits: [
+                    'Sumber datanya tidak memiliki ekspor, API, atau akses basis data.',
+                    'Kedua sistem akan segera diganti.',
+                    'Tidak ada yang dapat menentukan sistem mana yang menyimpan nilai yang benar.',
+                ],
+                estimate: [
+                    'Kedua sistem beserta dokumentasi API atau format ekspornya.',
+                    'Sepuluh sampai dua puluh baris contoh fiktif, termasuk beberapa yang seharusnya gagal.',
+                    'Jumlah data, frekuensinya, dan apakah alirannya satu arah atau dua arah.',
+                    'Cara mendapatkan akses uji dan siapa yang menyetujuinya.',
+                ],
                 cta: 'Diskusikan integrasi',
             },
         },
@@ -229,11 +361,13 @@ const PARTNERSHIPS = {
     copy: {
         en: {
             name: 'Engineering Partnerships',
+            offer: 'Deliver a defined module with tests, documentation and handover to your team.',
             summary:
                 'A defined deliverable within a larger project, coordinated with your delivery lead and handed over with tests and documentation.',
         },
         id: {
             name: 'Kemitraan Teknologi',
+            offer: 'Kerjakan satu modul yang jelas, lengkap dengan pengujian, dokumentasi, dan serah terima ke tim Anda.',
             summary:
                 'Satu bagian yang jelas dari proyek yang lebih besar, dikoordinasikan dengan pemimpin proyek Anda dan diserahkan bersama hasil pengujian serta dokumentasi.',
         },
@@ -363,13 +497,14 @@ const SUPPORTING_PAGES: Entry[] = [
     },
 ];
 
-export type ServiceLink = { key?: ServiceKey; slug: string; href: string; name: string; summary: string };
+export type ServiceLink = { key?: ServiceKey; slug: string; href: string; name: string; offer?: string; summary: string };
 
-const toLink = (locale: Locale) => (entry: { key?: ServiceKey; slug: string; href: string; copy: Record<Locale, { name: string; summary: string }> }): ServiceLink => ({
+const toLink = (locale: Locale) => (entry: { key?: ServiceKey; slug: string; href: string; copy: Record<Locale, { name: string; offer?: string; summary: string }> }): ServiceLink => ({
     key: entry.key,
     slug: entry.slug,
     href: entry.href,
     name: entry.copy[locale].name,
+    offer: entry.copy[locale].offer,
     summary: entry.copy[locale].summary,
 });
 

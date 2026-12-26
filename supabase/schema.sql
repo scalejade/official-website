@@ -113,8 +113,8 @@ create table if not exists public.projects (
     title                  text not null,
     summary                text not null default '',
 
-    -- client_name / client_logo_url are shown only when is_confidential = false;
-    -- client_classification is always shown.
+    -- client_name / client_logo_url are shown only when is_confidential = false
+    -- and client_cleared = true; client_classification is always shown.
     client_name            text,
     client_classification  text not null default '',
     client_logo_url        text,
@@ -143,6 +143,16 @@ create table if not exists public.projects (
     updated_at             timestamptz not null default now()
 );
 
+-- Review before publication (src/data/publication.ts). A project is public only
+-- when is_published, attribution = 'corporate' and evidence_cleared. Existing
+-- databases get these from supabase/upgrades/001-project-review.sql.
+alter table public.projects
+    add column if not exists attribution      text    not null default 'unreviewed'
+        check (attribution in ('unreviewed', 'corporate', 'individual', 'research')),
+    add column if not exists evidence_cleared boolean not null default false,
+    add column if not exists client_cleared   boolean not null default false,
+    add column if not exists translations     jsonb;   -- { "id": { title, summary, … } } | null
+
 create index if not exists projects_sector_idx on public.projects (sector);
 create index if not exists projects_order_idx  on public.projects (sort_order, created_at desc);
 
@@ -161,7 +171,7 @@ create table if not exists public.project_images (
     kind             text not null default 'other'
         check (kind in ('field', 'product', 'architecture', 'team', 'other')),
     -- Hidden while the project is confidential (e.g. it shows the client's
-    -- branding). Shown when the project is public.
+    -- branding). Shown when the client may be named.
     is_confidential  boolean not null default false,
     sort_order       integer not null default 0,
     created_at       timestamptz not null default now()

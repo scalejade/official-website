@@ -2,6 +2,7 @@ import Link from 'next/link';
 import * as motion from 'framer-motion/client';
 import { ArrowUpRight } from 'lucide-react';
 import type { Paper } from '@/data/papers';
+import { EnglishLabel } from '@/components/EnglishOriginal';
 
 function formatDate(iso: string, locale: string) {
     return new Date(iso).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
@@ -55,7 +56,9 @@ export function PapersIndex({
                         transition={{ delay: Math.min(idx * 0.05, 0.3) }}
                     >
                         <Link
-                            href={`${locale === 'en' ? '' : `/${locale}`}/research/${paper.slug}`}
+                            href={`/research/${paper.slug}`}
+                            hrefLang="en"
+                            lang="en"
                             className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-surface p-8 transition-all hover:border-scalejade-600/50 hover:shadow-lg hover:shadow-scalejade-900/5"
                         >
                             <div className="mb-4 flex items-center gap-2 text-xs font-medium text-scalejade-700">
@@ -68,6 +71,7 @@ export function PapersIndex({
 
                             <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-900 group-hover:text-scalejade-800 md:text-2xl">
                                 {paper.title}
+                                <EnglishLabel show={locale === 'id'} />
                             </h2>
 
                             <p className="mb-6 flex-grow text-slate-600 leading-relaxed">{paper.summary}</p>

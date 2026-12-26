@@ -1,14 +1,26 @@
 import 'server-only';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { slugify } from '@/lib/api';
+import type { Locale } from '@/lib/locale-url';
+import {
+    ATTRIBUTIONS,
+    hasIndonesian,
+    hidesClient,
+    inIndonesian,
+    isPublic,
+    type Attribution,
+    type ProjectTranslation,
+} from '@/data/publication';
 
 // Projects (case studies) live in Supabase — see supabase/schema.sql, section 4.
 //
 // CONFIDENTIALITY. A row is fetched in full on the server and passed through
 // `toPublic()` before it reaches a page or a public API response:
-//   - confidential project → client name, client logo and the quote's name are
-//     removed, and images flagged `is_confidential` are dropped;
-//   - public project       → everything is shown.
+//   - the project must pass the review in src/data/publication.ts, or it is not
+//     public at all: no page, list, API entry, sitemap entry or metadata;
+//   - confidential, or client not cleared → client name, logo and the quote's
+//     name are removed, and images flagged `is_confidential` are dropped;
+//   - client not cleared → the quote is removed as well.
 // Never send a `ProjectRow` / `Project` to the browser; send `PublicProject`.
 
 export const SECTORS = [
@@ -64,10 +76,21 @@ export type Project = {
     sortOrder: number;
     images: ProjectImage[];
     updatedAt: string;
+    /** The review that decides whether the project is public. See publication.ts. */
+    attribution: Attribution;
+    evidenceCleared: boolean;
+    clientCleared: boolean;
+    translations: { id?: ProjectTranslation } | null;
 };
 
 /** What a visitor or public API caller may see. */
-export type PublicProject = Omit<Project, 'clientName' | 'clientLogoUrl' | 'quote' | 'images' | 'isPublished'> & {
+export type PublicProject = Omit<
+    Project,
+    'clientName' | 'clientLogoUrl' | 'quote' | 'images' | 'isPublished' | 'attribution' | 'evidenceCleared' | 'clientCleared' | 'translations'
+> & {
+    /** Language of the text below, and every language the project exists in. */
+    language: Locale;
+    languages: Locale[];
     clientName: string | null;
     clientLogoUrl: string | null;
     quote: { text: string; name: string | null; role: string } | null;
@@ -110,6 +133,11 @@ export type ProjectRow = {
     is_featured: boolean;
     sort_order: number;
     updated_at: string;
+    // Absent until supabase/upgrades/001-project-review.sql has run.
+    attribution?: string;
+    evidence_cleared?: boolean;
+    client_cleared?: boolean;
+    translations?: { id?: ProjectTranslation } | null;
     project_images?: ProjectImageRow[];
 };
 
@@ -153,19 +181,33 @@ export function mapProject(row: ProjectRow): Project {
         sortOrder: row.sort_order,
         images: (row.project_images ?? []).map(mapImage).sort((a, b) => a.sortOrder - b.sortOrder),
         updatedAt: row.updated_at,
+        attribution: ATTRIBUTIONS.find((value) => value === row.attribution) ?? 'unreviewed',
+        evidenceCleared: row.evidence_cleared === true,
+        clientCleared: row.client_cleared === true,
+        translations: row.translations ?? null,
     };
 }
 
-/** The one place confidentiality is enforced. */
-export function toPublic(project: Project): PublicProject {
-    const hidden = project.isConfidential;
+/**
+ * The one place confidentiality is enforced. Undefined for a project that may
+ * not be shown. In Indonesian only where a complete translation exists.
+ */
+export function toPublic(source: Project, locale: Locale = 'en'): PublicProject | undefined {
+    if (!isPublic(source)) return undefined;
+    const hidden = hidesClient(source);
+    const translated = hasIndonesian(source);
+    const language = translated && locale === 'id' ? 'id' : 'en';
+    const project = language === 'id' ? inIndonesian(source) : source;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { isPublished, ...rest } = project;
+    const { isPublished, attribution, evidenceCleared, clientCleared, translations, ...rest } = project;
     return {
         ...rest,
+        language,
+        languages: translated ? ['en', 'id'] : ['en'],
+        isConfidential: hidden,
         clientName: hidden ? null : project.clientName,
         clientLogoUrl: hidden ? null : project.clientLogoUrl,
-        quote: project.quote
+        quote: project.quote && project.clientCleared
             ? { text: project.quote.text, role: project.quote.role, name: hidden ? null : project.quote.name }
             : null,
         images: project.images
@@ -194,20 +236,24 @@ async function query(filter?: { slug?: string; includeUnpublished?: boolean }): 
     return (data as ProjectRow[]).map(mapProject);
 }
 
-/** Published projects, redacted, in display order. */
-export async function getAllProjects(): Promise<PublicProject[]> {
+/** The public view of a list: reviewed projects only, redacted. */
+export const publicProjects = (projects: Project[], locale: Locale = 'en'): PublicProject[] =>
+    projects.map((project) => toPublic(project, locale)).filter((project) => project !== undefined);
+
+/** Published and reviewed projects, redacted, in display order. */
+export async function getAllProjects(locale: Locale = 'en'): Promise<PublicProject[]> {
     try {
-        return (await query()).map(toPublic);
+        return publicProjects(await query(), locale);
     } catch (e) {
         console.error((e as Error).message);
         return [];
     }
 }
 
-export async function getProject(slug: string): Promise<PublicProject | undefined> {
+export async function getProject(slug: string, locale: Locale = 'en'): Promise<PublicProject | undefined> {
     try {
         const [project] = await query({ slug });
-        return project ? toPublic(project) : undefined;
+        return project && toPublic(project, locale);
     } catch (e) {
         console.error((e as Error).message);
         return undefined;
@@ -215,12 +261,12 @@ export async function getProject(slug: string): Promise<PublicProject | undefine
 }
 
 /**
- * The home-page highlight. Only a project someone deliberately marked as
- * featured: that tick states the client has cleared the name, description and
- * results for publication. Without one, the homepage shows its fictional example.
+ * The home-page highlight: a reviewed project that someone deliberately marked
+ * as featured. The tick alone clears nothing. Without one, the homepage leaves the section out;
+ * nothing is promoted in its place.
  */
-export async function getFeaturedProject(): Promise<PublicProject | undefined> {
-    return (await getAllProjects()).find((p) => p.isFeatured);
+export async function getFeaturedProject(locale: Locale = 'en'): Promise<PublicProject | undefined> {
+    return (await getAllProjects(locale)).find((p) => p.isFeatured);
 }
 
 /** Unredacted reads for authenticated API callers only. */
@@ -252,6 +298,10 @@ export type ProjectPayload = {
     isPublished?: boolean;
     isFeatured?: boolean;
     sortOrder?: number;
+    attribution?: string;
+    evidenceCleared?: boolean;
+    clientCleared?: boolean;
+    translations?: { id?: ProjectTranslation } | null;
 };
 
 const isStr = (v: unknown) => typeof v === 'string';
@@ -282,8 +332,24 @@ export function payloadToRow(
     for (const k of ['constraints', 'built', 'highlights', 'techStack'] as const) {
         if (p[k] !== undefined && !isStrArr(p[k])) return { error: `\`${k}\` must be an array of strings` };
     }
-    for (const k of ['isConfidential', 'isPublished', 'isFeatured'] as const) {
+    for (const k of ['isConfidential', 'isPublished', 'isFeatured', 'evidenceCleared', 'clientCleared'] as const) {
         if (p[k] !== undefined && typeof p[k] !== 'boolean') return { error: `\`${k}\` must be a boolean` };
+    }
+    if (p.attribution !== undefined && !ATTRIBUTIONS.includes(p.attribution as Attribution)) {
+        return { error: `\`attribution\` must be one of ${ATTRIBUTIONS.join(', ')}` };
+    }
+    if (p.translations !== undefined && p.translations !== null) {
+        const id = p.translations.id;
+        if (typeof p.translations !== 'object' || (id !== undefined && (id === null || typeof id !== 'object'))) {
+            return { error: '`translations` must be { id: { title, summary, … } } or null' };
+        }
+        for (const [k, v] of Object.entries((id ?? {}) as Record<string, unknown>)) {
+            const ok = k === 'quote' ? isStr((v as Quote | null)?.text) && isStr((v as Quote | null)?.role)
+                : k === 'outcomes' ? Array.isArray(v) && v.every((o) => o && isStr(o.value) && isStr(o.label))
+                : ['built', 'constraints', 'highlights'].includes(k) ? isStrArr(v)
+                : ['title', 'summary', 'clientClassification', 'challenge', 'role', 'team', 'duration'].includes(k) && isStr(v);
+            if (!ok) return { error: `\`translations.id.${k}\` is not a translatable field or has the wrong type` };
+        }
     }
     if (p.sortOrder !== undefined && !Number.isInteger(p.sortOrder)) {
         return { error: '`sortOrder` must be an integer' };
@@ -324,6 +390,10 @@ export function payloadToRow(
         isPublished: 'is_published',
         isFeatured: 'is_featured',
         sortOrder: 'sort_order',
+        attribution: 'attribution',
+        evidenceCleared: 'evidence_cleared',
+        clientCleared: 'client_cleared',
+        translations: 'translations',
     };
 
     const row: Record<string, unknown> = {};

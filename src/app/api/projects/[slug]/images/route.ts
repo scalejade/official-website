@@ -78,6 +78,13 @@ export async function POST(req: NextRequest, { params }: Ctx) {
         parsed.row.sort_order = (last?.sort_order ?? 0) + 10;
     }
 
+    // A new image has not been reviewed: hide the project before the image exists.
+    const { error: reviewErr } = await db.from('projects').update({ evidence_cleared: false }).eq('id', project.id);
+    if (reviewErr) {
+        await removeObject(storagePath);
+        return json({ error: reviewErr.message }, 500);
+    }
+
     const { data, error } = await db
         .from('project_images')
         .insert({ ...parsed.row, project_id: project.id, storage_path: storagePath })

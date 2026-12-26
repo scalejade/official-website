@@ -2,8 +2,9 @@ import { SITE_URL } from '@/lib/locale-url';
 import { getAllPapers } from '@/data/papers';
 import { getAllPosts } from '@/data/blog';
 import { CORE_SECTORS, SECTOR_NAMES_EN } from '@/data/sectors';
+import { getAllProjects } from '@/data/projects';
 import { getServices, getSupportingCapabilities } from '@/data/services';
-import { CONTACT_EMAIL, LEGAL_ENTITY, TAGLINE } from '@/lib/company';
+import { CONTACT_EMAIL, DESCRIPTION, LEGAL_ENTITY, OFFICES, TAGLINE } from '@/lib/company';
 
 /**
  * /llms.txt — agent-facing infrastructure, not a citation lever.
@@ -23,9 +24,8 @@ const INDUSTRIES = CORE_SECTORS.map(({ slug }) => [SECTOR_NAMES_EN[slug], `/sect
 
 const ABOUT = [
     ['About ScaleJade', '/about'],
-    ['Selected work', '/portfolio'],
-    ['Insights: engineering writing and research', '/insights'],
     ['Contact', '/contact'],
+    ['Indonesian version of this site', '/id'],
 ];
 
 const link = ([label, path, note]: string[]) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ''}`;
@@ -33,16 +33,21 @@ const link = ([label, path, note]: string[]) => `- [${label}](${SITE_URL}${path}
 export const revalidate = 3600;
 
 export async function GET() {
-    const [papers, posts] = await Promise.all([getAllPapers(), getAllPosts()]);
+    const [papers, posts, projects] = await Promise.all([getAllPapers(), getAllPosts(), getAllProjects()]);
+    // A heading with nothing under it says less than no heading.
+    const section = (title: string, lines: string[]) => (lines.length > 0 ? `\n## ${title}\n${lines.join('\n')}\n` : '');
 
     const body = `# ScaleJade
 
 > ${TAGLINE.en}
 
-ScaleJade is an independent engineering firm based in Southeast Asia, operated by
-${LEGAL_ENTITY}. It works with institutions and technology partners in
-Southeast Asia and beyond, from a single integration to a complete platform.
+${DESCRIPTION.en} We work with institutions and
+technology partners on assignments from a single integration to a complete
+platform. The legal entity is ${LEGAL_ENTITY}, a company in Indonesia.
 Contact: ${CONTACT_EMAIL}
+
+## Offices
+${OFFICES.map((office) => `- ${office.city.en}: ${office.lines.join(', ')}`).join('\n')}
 
 ## Services
 ${SERVICES.map(link).join('\n')}
@@ -52,14 +57,7 @@ ${SUPPORTING.map(link).join('\n')}
 
 ## Industries
 ${INDUSTRIES.map(link).join('\n')}
-
-## Research
-${papers.map((p) => `- [${p.title}](${SITE_URL}/research/${p.slug})`).join('\n')}
-
-## Latest insights
-${posts.slice(0, 20).map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`).join('\n')}
-- [All insights (RSS)](${SITE_URL}/feed.xml)
-
+${section('Selected work', projects.map((p) => `- [${p.title}](${SITE_URL}/portfolio/${p.slug}): ${p.summary}`))}${section('Research', papers.map((p) => `- [${p.title}](${SITE_URL}/research/${p.slug})`))}${section('Insights', posts.slice(0, 20).map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`))}
 ## About
 ${ABOUT.map(link).join('\n')}
 `;

@@ -1,11 +1,10 @@
 {
   "Hero": {
-    "badge": "Independent engineering firm · Southeast Asia",
+    "badge": "Independent engineering firm",
     "title": "Engineering the systems behind critical business operations.",
-    "subtitle": "We build enterprise systems, apply AI to document review and connect data across platforms. Our engineers work directly with institutions and technology partners, from a single integration to a complete platform.",
+    "subtitle": "We build enterprise systems, apply AI to document review and connect data across platforms. We work with institutions and technology partners on assignments ranging from a single integration to a complete platform.",
     "cta_primary": "Discuss a project",
-    "cta_work": "Explore our work",
-    "cta_example": "See an example"
+    "cta_secondary": "Explore capabilities"
   },
   "Sectors": {
     "finance": "Financial services",
@@ -17,7 +16,7 @@
     "energy_mining": "Energy, mining & resources"
   },
   "SectorDetails": {
-    "meta_title": "Industries | ScaleJade",
+    "meta_title": "Systems for Finance, Public Sector & Education | ScaleJade",
     "meta_description": "How ScaleJade can help financial services, public sector and education teams review documents, reconcile records and run approvals.",
     "header_badge": "Industries",
     "header_title": "Different institutions, familiar problems.",
@@ -42,10 +41,10 @@
     "cta_button": "Discuss a project"
   },
   "About": {
-    "meta_title": "About | ScaleJade",
-    "meta_description": "ScaleJade is an independent engineering firm based in Southeast Asia. Clients work directly with the engineers responsible for delivery.",
+    "meta_title": "About Us: Independent Engineering Firm | ScaleJade",
+    "meta_description": "ScaleJade is an independent engineering firm operating from Jakarta and Singapore. Clients work directly with the engineers responsible for delivery.",
     "label": "About",
-    "title": "ScaleJade is an independent engineering firm based in Southeast Asia.",
+    "title": "ScaleJade is an independent engineering firm operating from Jakarta and Singapore.",
     "intro": "We build systems that give financial institutions and operations teams a clear record of how decisions are made. Our work combines enterprise engineering, applied AI and data integration.",
     "clarity_title": "What we design for",
     "clarity": [
@@ -72,7 +71,8 @@
       }
     ],
     "where_title": "Where we work",
-    "where_text": "We are based in Southeast Asia and work with clients and technology partners across the region and beyond. Remote projects run on agreed meeting hours, in English or Indonesian.",
+    "where_text": "We operate from offices in Jakarta and Singapore and take on assignments in other countries. Remote projects run on agreed meeting hours, in English or Indonesian.",
+    "where_cta": "See our office addresses",
     "research_title": "Research",
     "research_text": "We publish some of our engineering research, with the method and the limits of each result.",
     "research_cta": "Read our research",
@@ -118,9 +118,9 @@
     "kind_architecture": "Architecture",
     "kind_team": "Team",
     "kind_other": "",
-    "none": "We have not published a client project yet. The homepage has a worked example of how we approach a review.",
-    "none_cta": "See the example",
-    "meta_title": "Work | ScaleJade",
+    "none": "Have a project in mind? Tell us what you need to build.",
+    "none_cta": "Discuss a project",
+    "meta_title": "Engineering Projects & Case Studies | ScaleJade",
     "meta_description": "Selected ScaleJade projects, each described by the problem, the delivered scope and a technical decision behind it."
   },
   "SectorPages": {
@@ -134,9 +134,11 @@
       "proof_work": "Selected work",
       "proof_research": "Research",
       "read_paper": "Read the paper",
-      "view_work": "View all work in this industry"
+      "view_work": "View all work in this industry",
+      "services": "Services for this work"
     },
     "financial-institutions": {
+      "meta_title": "Systems for Financial Institutions | ScaleJade",
       "claim": "Systems for reviewing agreements, checking campaigns and reconciling records, with the source behind every finding.",
       "card_summary": "Review agreements, check published campaigns and resolve differences between records.",
       "intro": "Financial teams make many small decisions that someone may question later. The evidence often sits in a different system from the decision.",
@@ -176,6 +178,7 @@
       "cta_body": "Describe it with a fictional document or record. That is enough to discuss an approach."
     },
     "public-sector": {
+      "meta_title": "Internal Systems for the Public Sector | ScaleJade",
       "claim": "Internal systems that an institution can operate, document and hand to the next team.",
       "card_summary": "Internal workflows and data exchange that the institution can run and document itself.",
       "intro": "Public institutions keep systems for a long time, often through changes of staff and supplier. What is written down matters as much as what is built.",
@@ -215,6 +218,7 @@
       "cta_body": "Tell us about the process, the people involved and any requirements that already apply to the project."
     },
     "education-research": {
+      "meta_title": "Systems for Universities & Research Teams | ScaleJade",
       "claim": "Systems that keep student, academic and research records consistent across departments.",
       "card_summary": "Student and research records that agree across departments, with clear access rules.",
       "intro": "Universities and research teams often run several systems that each hold part of the same record. The work is in making them agree while protecting the people described in them.",
@@ -268,142 +272,65 @@
     "language": "Language"
   },
   "Home": {
+    "facts": {
+      "label": "Company at a glance",
+      "offices": "Office locations",
+      "capabilities": "Core capabilities",
+      "founders": "Founding engineers"
+    },
+    "services": {
+      "label": "Our capabilities",
+      "title": "What you can hire us to deliver.",
+      "supporting": "Supporting capabilities"
+    },
+    "industries": {
+      "label": "Industries",
+      "title": "Systems for teams that have to account for their decisions.",
+      "cta": "All industries",
+      "more": "See examples",
+      "also": "Also relevant for",
+      "education": "Education and research",
+      "finance": {
+        "name": "Financial services",
+        "body": "A reviewer needs the clause behind a finding, both amounts behind a difference and the name behind an approval. We build systems that keep them together."
+      },
+      "public": {
+        "name": "Public institutions",
+        "body": "Processes that keep running when staff or suppliers change, with documentation the institution owns."
+      },
+      "technology": {
+        "name": "Technology partners",
+        "body": "One integration, migration or module inside a release your team is leading."
+      },
+      "enterprise": {
+        "name": "Enterprise operations",
+        "body": "Approvals, supplier records and monthly reports that agree across departments."
+      }
+    },
     "featured": {
       "label": "Selected work",
       "cta": "Read how it was built",
       "more": "All work"
     },
-    "example": {
-      "label": "Engineering example",
-      "notice": "Fictional campaign, for illustration",
-      "title": "Two dates. One campaign.",
-      "intro": "An approved offer ends on 31 January. The version customers see on Channel A ends on 15 January. The system puts both records side by side. A reviewer decides what the difference means.",
-      "approved": {
-        "label": "Approved copy",
-        "date": "31 January",
-        "source": "Offer file, version 2"
-      },
-      "published": {
-        "label": "Published copy",
-        "date": "15 January",
-        "source": "Channel A, dated capture"
-      },
-      "steps_title": "The review",
-      "steps": [
-        "Open the approved file and the dated capture.",
-        "Check whether the shorter period was intentional for this channel.",
-        "Record the decision, or the replacement copy and when it went live."
-      ],
-      "note": "A different date is a question, not a verdict. Channel A may have had its own promotional period."
-    },
-    "services": {
-      "label": "Services",
-      "title": "What you can hire us to deliver.",
-      "more": "See details",
-      "supporting": "Supporting capabilities"
-    },
-    "problems": {
-      "label": "Problems we solve",
-      "title": "Where the work usually gets stuck.",
-      "before": "Today",
-      "after": "With a system built for it",
-      "items": [
-        {
-          "title": "Tracing an agreement clause",
-          "before": "A finding says the notice period is too short. The reviewer searches the whole agreement to check it.",
-          "after": "The finding opens at the original clause. The reviewer confirms or rejects it, and the reason stays with that version of the document."
-        },
-        {
-          "title": "Resolving records that disagree",
-          "before": "Two platforms hold different amounts for one transaction. The explanation is somewhere in an email.",
-          "after": "The difference is listed with both source values. One person owns it, and the correction and its reason stay on the record."
-        },
-        {
-          "title": "Handling a failed import",
-          "before": "An import stops halfway. Nobody knows which rows arrived, so the whole file is sent again.",
-          "after": "Every row reports its own result. Valid rows are created once. The rest come back with the row number and the field to fix."
-        }
-      ]
-    },
-    "industries": {
-      "label": "Industries",
-      "title": "Financial services first, and teams with similar work.",
-      "cta": "All industries",
-      "more": "See examples",
-      "finance": {
-        "name": "Financial services",
-        "body": "Agreement review, campaign checks, reconciliation and the records behind an approval."
-      },
-      "public": {
-        "name": "Public sector",
-        "body": "Internal workflows and data exchange that an institution can run and document itself."
-      },
-      "education": {
-        "name": "Education",
-        "body": "Student and research records that agree across departments, with clear access rules."
-      },
-      "professional": {
-        "name": "Professional services",
-        "body": "Document intake, review and handover for teams that work case by case."
-      },
-      "technology": {
-        "name": "Technology partners",
-        "body": "One integration, migration or module inside a release your team is leading."
-      }
-    },
-    "process": {
-      "label": "How we work",
-      "title": "Start with one task or a whole platform.",
-      "shapes": [
-        {
-          "title": "A focused engineering task",
-          "body": "One integration, migration or review step with its own acceptance tests. A useful way to see how we work."
-        },
-        {
-          "title": "A scoped project",
-          "body": "A system delivered in agreed stages. Each stage gives your team something to use and check."
-        },
-        {
-          "title": "Ongoing development by agreement",
-          "body": "Continued work on a system in use, with the hours and responsibilities agreed in advance."
-        }
-      ],
-      "terms_title": "Agreed before development begins",
-      "terms": [
-        {
-          "title": "Scope",
-          "body": "What is included, what is not and what we need from you."
-        },
-        {
-          "title": "Acceptance tests",
-          "body": "Sample records and the result each one should produce."
-        },
-        {
-          "title": "Documentation",
-          "body": "What your team needs in order to run and change the system."
-        },
-        {
-          "title": "Handover",
-          "body": "Who receives the code and access, and what support follows."
-        }
-      ]
-    },
     "partners": {
       "label": "Engineering partnerships",
-      "title": "Is one piece holding up your release?",
-      "body": "If you lead a delivery at an agency or integrator, we can take responsibility for a defined part of it. We work with your lead, agree on the tests and hand over the code and documentation.",
+      "title": "An engineering partner for your next delivery.",
+      "body": "Give us a defined part of your project. We agree on acceptance criteria with your technical lead, build and test the work, then hand it over with documentation.",
+      "audience": "For integrators in Indonesia and engineering agencies abroad.",
       "cta": "Discuss a partnership",
       "more": "How partnerships work"
     },
     "close": {
-      "title": "What would you like to improve?",
-      "body": "Tell us how the process works today and what a successful result would look like. A fictional example is enough for a first conversation.",
+      "title": "What do you need to build?",
+      "body": "Tell us where the work stands and what needs to happen next. A short description is enough to start.",
       "cta": "Discuss a project",
-      "email": "Or write to"
+      "email": "Or write to",
+      "call": "Book a 30-minute call"
     }
   },
   "Footer": {
-    "tagline": "An independent engineering firm based in Southeast Asia, available for projects across the region and beyond.",
+    "tagline": "An independent engineering firm for enterprise systems, applied AI and integration.",
+    "offices": "Offices",
     "services": "Services",
     "company": "Company",
     "reading": "Reading",
@@ -417,18 +344,32 @@
     "link_blog": "Blog",
     "link_contact": "Discuss a project",
     "book_call": "Book a call",
-    "follow_x": "ScaleJade on X",
     "follow_linkedin": "ScaleJade on LinkedIn",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use"
   },
   "ServicePages": {
-    "meta_title": "Services | ScaleJade",
-    "meta_description": "Enterprise systems, applied AI and automation, data and systems integration, and engineering partnerships from an independent engineering firm based in Southeast Asia.",
+    "meta_title": "Engineering Services: Systems, AI & Integration | ScaleJade",
+    "meta_description": "Enterprise systems, applied AI and automation, data and systems integration, and engineering partnerships from an independent engineering firm operating from Jakarta and Singapore.",
     "label": "Services",
     "title": "Four services, described by what you receive.",
     "intro": "Choose one piece of work or combine them. Before development begins we agree on the scope, the acceptance tests and the handover.",
+    "start_title": "Start with one task or a whole platform.",
+    "start": [
+      {
+        "title": "A focused engineering task",
+        "body": "One integration, migration or review step with its own acceptance tests. A useful way to see how we work."
+      },
+      {
+        "title": "A scoped project",
+        "body": "A system delivered in agreed stages. Each stage gives your team something to use and check."
+      },
+      {
+        "title": "Ongoing development by agreement",
+        "body": "Continued work on a system in use, with the hours and responsibilities agreed in advance."
+      }
+    ],
     "supporting_title": "Supporting capabilities",
     "supporting_body": "We use these where a project calls for them. They can also be discussed on their own.",
     "view": "See what is included",
@@ -443,11 +384,16 @@
     "close_title": "Not sure which one fits?",
     "close_body": "Describe the process and the result you need. We will suggest where to start.",
     "close_cta": "Discuss a project",
-    "close_line": "Tell us how it works today and what a successful result would look like."
+    "close_line": "Tell us how it works today and what a successful result would look like.",
+    "fit": "When this makes sense",
+    "limits": "When it does not",
+    "estimate": "What to send for an estimate",
+    "estimate_note": "Leave out names and confidential details at this stage. Made-up data is enough.",
+    "work": "See published projects"
   },
   "Partners": {
-    "meta_title": "Engineering Partnerships | ScaleJade",
-    "meta_description": "A defined deliverable within a larger project, for agencies and integrators. ScaleJade works with your delivery lead from Southeast Asia and hands over tested code and documentation.",
+    "meta_title": "Engineering Subcontractor for Agencies & Integrators | ScaleJade",
+    "meta_description": "Hand over one defined part of a delivery: an API integration, a data migration, a review step or an internal module, with acceptance tests and documentation.",
     "label": "Engineering partnerships",
     "title": "An engineering partner for your next delivery.",
     "intro": "If a release depends on an integration, a migration or a review workflow, we can take responsibility for that part of the project. We work alongside your delivery lead, agree on acceptance tests and hand over the code and documentation your team needs.",
@@ -456,7 +402,7 @@
     "who": [
       {
         "title": "Agencies and product teams abroad",
-        "body": "You lead the client relationship and the release. We take one defined part and work remotely from Southeast Asia, with meeting hours agreed around both time zones."
+        "body": "You lead the client relationship and the release. We take one defined part and work remotely from Jakarta and Singapore, with meeting hours agreed around both time zones."
       },
       {
         "title": "Integrators in Indonesia",
@@ -533,15 +479,47 @@
       }
     ],
     "close_title": "Which part could your team put to use on its own?",
-    "close_body": "Send us the piece that is holding up the release, the date it is needed and what your team already has. Please leave out client names at this stage."
+    "close_body": "Send us the piece that is holding up the release, the date it is needed and what your team already has. Please leave out client names at this stage.",
+    "handover_title": "What you can hand over",
+    "handover": [
+      {
+        "title": "An API integration",
+        "body": "One connection between two systems, with field mapping and a list of every rejected record."
+      },
+      {
+        "title": "A data migration",
+        "body": "Import scripts, trial runs and totals that both teams can compare before the switch."
+      },
+      {
+        "title": "A document review step",
+        "body": "Extraction with links back to the source, and a screen where a reviewer confirms or corrects each value."
+      },
+      {
+        "title": "An internal module",
+        "body": "Records, roles and approvals that fit the platform and conventions you already have."
+      }
+    ],
+    "limits_title": "When we are not the right partner",
+    "limits": [
+      "You need people added to a team by the hour, without a defined result.",
+      "The end client does not allow subcontracting.",
+      "Nobody on your side can answer technical questions during the work."
+    ],
+    "estimate_title": "What to send for an estimate",
+    "estimate": [
+      "The module, and where it starts and stops.",
+      "The interface it has to match: API documentation, a schema or your repository conventions.",
+      "How your team will test and accept it.",
+      "The release date, and the time zone your lead works in."
+    ]
   },
   "Contact": {
     "meta_title": "Discuss a project | ScaleJade",
-    "meta_description": "Tell ScaleJade how the process works today and what a successful result would look like. For projects and engineering partnerships, in Southeast Asia and beyond.",
+    "meta_description": "Tell ScaleJade what you need to build. Offices in Jakarta and Singapore, available for projects and engineering partnerships in other countries.",
     "label": "Contact",
-    "title": "What would you like to improve?",
+    "title": "What do you need to build?",
     "title_partner": "Which part of the delivery do you need help with?",
-    "intro": "Tell us how the process works today and what a successful result would look like. A fictional example is enough for a first conversation.",
+    "intro": "Tell us where the work stands and what needs to happen next. A short description is enough to start, and sample data is fine.",
     "intro_partner": "Tell us which part is holding up the release, when it is needed and what your team already has. Please leave out your client’s name for now.",
     "email_label": "Email us directly",
     "email_body": "Write to us in English or Indonesian. A few sentences about the process, the result you need and any key dates are enough.",
@@ -549,6 +527,7 @@
     "call_body": "Choose a 30-minute slot. Scheduling is handled by Calendly.",
     "call_link": "Open the calendar in a new tab",
     "call_iframe": "Schedule a call with ScaleJade",
+    "offices_title": "Our offices",
     "form": {
       "title": "Send an enquiry",
       "required": "required",

@@ -222,6 +222,10 @@ export async function saveProject(originalSlug: string | null, _prev: FormState,
         isPublished: bool(fd, 'isPublished'),
         isFeatured: bool(fd, 'isFeatured'),
         sortOrder: Number.parseInt(str(fd, 'sortOrder') || '0', 10) || 0,
+        attribution: str(fd, 'attribution'),
+        evidenceCleared: bool(fd, 'evidenceCleared'),
+        clientCleared: bool(fd, 'clientCleared'),
+        // `translations` is left out on purpose: saving here keeps them as they are.
     };
     if (!payload.title) return { error: 'Title is required.' };
     const imageError = checkImages([payload.clientLogoUrl]);

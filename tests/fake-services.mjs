@@ -8,7 +8,8 @@
 //   CRM_INTAKE_ENABLED=true CRM_INTAKE_URL=http://localhost:4010 CRM_INTAKE_TOKEN=x pnpm dev
 //
 // Change what it returns:
-//   curl -X POST 'localhost:4010/__state?projects=featured'   # none | unfeatured | featured
+//   curl -X POST 'localhost:4010/__state?projects=featured'   # none | unreviewed | unfeatured | featured | mixed
+//   curl -X POST 'localhost:4010/__state?content=some'        # posts and papers: none | some
 //   curl -X POST 'localhost:4010/__state?crm=fail'            # ok | fail | lost | invalid | limited | off
 //   curl localhost:4010/__enquiries                           # enquiries stored so far
 //
@@ -16,30 +17,25 @@
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 
-const state = { projects: 'none', crm: 'ok' };
+import { PAPERS, POSTS, PROJECTS } from './fixtures/content.mjs';
+
+const state = { projects: 'none', content: 'none', crm: 'ok' };
 const enquiries = new Map();
 
-const project = {
-    id: '00000000-0000-4000-8000-000000000001',
-    slug: 'example-review-workflow',
-    title: 'A review workflow for a fictional lender',
-    summary: 'Fixture data. Reviewers open each finding at its source and record a decision.',
-    client_name: 'CONFIDENTIAL-CLIENT-NAME',
-    client_classification: 'Fictional lender',
-    client_logo_url: 'https://example.com/CONFIDENTIAL-LOGO.png',
-    is_confidential: true,
-    sector: 'finance',
-    challenge: 'Findings and decisions were kept in separate files.',
-    constraints: ['Fixture constraint'],
-    built: ['A review screen that keeps the finding, its source and the decision together.'],
-    role: 'Design and build', team: null, duration: null,
-    highlights: ['Source shown for every finding'],
-    outcomes: [], tech_stack: ['PostgreSQL'],
-    quote: { text: 'Fixture quote.', name: 'CONFIDENTIAL-PERSON', role: 'Reviewer' },
-    is_published: true, is_featured: false, sort_order: 0,
-    updated_at: '2026-12-01T00:00:00Z',
-    project_images: [],
+const { unreviewed } = PROJECTS;
+const example = PROJECTS.untranslated;
+const PROJECT_STATES = {
+    none: [],
+    unreviewed: [unreviewed],
+    unfeatured: [example],
+    featured: [{ ...example, is_featured: true }],
+    mixed: Object.values(PROJECTS).map((row) => ({ ...row, is_featured: row === PROJECTS.translated })),
 };
+const tables = () => ({
+    '/rest/v1/projects': PROJECT_STATES[state.projects],
+    '/rest/v1/blog_posts': state.content === 'some' ? POSTS : [],
+    '/rest/v1/papers': state.content === 'some' ? PAPERS : [],
+});
 
 const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
@@ -73,9 +69,8 @@ const server = createServer(async (req, res) => {
     }
 
     if (url.pathname.startsWith('/rest/v1/')) {
-        let rows = url.pathname === '/rest/v1/projects' && state.projects !== 'none'
-            ? [{ ...project, is_featured: state.projects === 'featured' }]
-            : [];
+        let rows = tables()[url.pathname] ?? [];
+        if (url.searchParams.get('is_published') === 'eq.true') rows = rows.filter((row) => row.is_published);
         const slug = url.searchParams.get('slug')?.replace(/^eq\./, '');
         if (slug) rows = rows.filter((row) => row.slug === slug);
         if (req.headers.accept?.includes('vnd.pgrst.object')) {

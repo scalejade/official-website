@@ -4,9 +4,9 @@
 
 export const SITE_URL = 'https://www.scalejade.com';
 
-export const DEFAULT_LOCALE = 'en';
-
 export type Locale = 'en' | 'id';
+
+export const DEFAULT_LOCALE: Locale = 'en';
 
 /** Narrows a route param to a supported locale; anything else reads as English. */
 export function toLocale(locale: string): Locale {
@@ -25,14 +25,30 @@ export function localizedUrl(locale: string, path = ''): string {
     return `${SITE_URL}${prefix}${path}`;
 }
 
-/** Canonical + hreflang alternates for a given path, per Metadata.alternates. */
-export function localeAlternates(locale: string, path = '') {
-    return {
-        canonical: localizedUrl(locale, path),
-        languages: {
-            en: localizedUrl('en', path),
-            id: localizedUrl('id', path),
-            'x-default': localizedUrl('en', path),
-        },
-    };
+/** Pages whose text exists in both languages, and pages written in English only. */
+export const BOTH_LANGUAGES: readonly Locale[] = ['en', 'id'];
+export const ENGLISH_ONLY: readonly Locale[] = ['en'];
+
+/** The language a page's content is really in when it is opened under `locale`. */
+export function contentLocale(locale: string, languages = BOTH_LANGUAGES): Locale {
+    const lang = toLocale(locale);
+    return languages.includes(lang) ? lang : DEFAULT_LOCALE;
+}
+
+/** hreflang entries: only languages the content exists in. */
+export function languageUrls(path = '', languages = BOTH_LANGUAGES): Record<string, string> {
+    return Object.fromEntries([...languages.map((lang) => [lang, localizedUrl(lang, path)]), ['x-default', localizedUrl(DEFAULT_LOCALE, path)]]);
+}
+
+/**
+ * Canonical + hreflang alternates for a path, per Metadata.alternates. Opened
+ * in a language it was not written in, a page points to the English original.
+ */
+export function localeAlternates(locale: string, path = '', languages = BOTH_LANGUAGES) {
+    return { canonical: localizedUrl(contentLocale(locale, languages), path), languages: languageUrls(path, languages) };
+}
+
+/** Internal link to content, straight to the original when it is not translated. */
+export function contentPath(locale: string, path: string, languages = BOTH_LANGUAGES): string {
+    return localePath(contentLocale(locale, languages), path);
 }

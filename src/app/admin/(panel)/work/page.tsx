@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { requireAdmin } from '@/lib/admin/session';
 import { getProjectsForAdmin } from '@/data/projects';
+import { isPublic } from '@/data/publication';
 import { deleteProject, setProjectFlag } from '../../actions';
 import { ConfirmButton } from '../../_components/ConfirmButton';
 import { buttonClass, PageHeader, Status } from '../../_components/ui';
@@ -16,7 +17,7 @@ export default async function WorkAdmin() {
                 title="Work"
                 actions={<Link href="/admin/work/new" className={buttonClass.primary}>New project</Link>}
             />
-            <p className="-mt-4 mb-6 text-sm text-slate-500">Shown on /portfolio in this order (lowest sort number first).</p>
+            <p className="-mt-4 mb-6 text-sm text-slate-500">Shown on /portfolio in this order (lowest sort number first). A published project appears only once its review is complete.</p>
 
             <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-sm">
@@ -48,10 +49,15 @@ export default async function WorkAdmin() {
                                         p.clientName ?? '—'
                                     )}
                                 </td>
-                                <td className="px-5 py-3"><Status published={p.isPublished} /></td>
+                                <td className="px-5 py-3">
+                                    <Status published={p.isPublished} />
+                                    {p.isPublished && !isPublic(p) && (
+                                        <span className="mt-1 block w-fit rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-900">Hidden: needs review</span>
+                                    )}
+                                </td>
                                 <td className="whitespace-nowrap px-5 py-3">
                                     <div className="flex items-center justify-end gap-3">
-                                        {p.isPublished && (
+                                        {isPublic(p) && (
                                             <a href={`/portfolio/${p.slug}`} target="_blank" rel="noreferrer" className="text-sm text-slate-500 hover:text-slate-900">View ↗</a>
                                         )}
                                         <form action={setProjectFlag.bind(null, p.slug, 'is_published', !p.isPublished)}>

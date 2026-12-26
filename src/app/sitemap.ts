@@ -1,100 +1,54 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/data/blog';
 import { getAllPapers } from '@/data/papers';
-import { localizedUrl } from '@/lib/locale-url';
 import { getAllProjects } from '@/data/projects';
 import { CORE_SECTOR_SLUGS } from '@/data/sectors';
 import { SERVICE_SLUGS } from '@/data/services';
+import { BOTH_LANGUAGES, ENGLISH_ONLY, languageUrls, localizedUrl } from '@/lib/locale-url';
 
-const locales = ['en', 'id'] as const;
+// Built per request: posts and project reviews change between deployments, and a
+// project that is no longer cleared has to leave this list at once.
+export const dynamic = 'force-dynamic';
 
-const staticRoutes = [
+const PAGES = [
     '',
     '/services',
+    ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
     '/partners',
     '/sectors',
-    '/portfolio',
+    ...CORE_SECTOR_SLUGS.map((slug) => `/sectors/${slug}`),
     '/about',
-    '/research',
-    '/insights',
-    '/blog',
     '/contact',
     '/privacy',
     '/terms',
 ];
 
-// hreflang alternates respecting the `as-needed` prefix (en has no prefix).
-function languages(path: string) {
-    return {
-        en: localizedUrl('en', path),
-        id: localizedUrl('id', path),
-        'x-default': localizedUrl('en', path),
-    };
-}
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const now = new Date();
-    const blogPosts = await getAllPosts();
-
-    const staticEntries = staticRoutes.flatMap(route =>
-        locales.map(locale => ({
-            url: localizedUrl(locale, route),
-            lastModified: now,
-            changeFrequency: route === '' ? ('weekly' as const) : ('monthly' as const),
-            priority: route === '' ? 1.0 : route === '/services' ? 0.9 : 0.8,
-            alternates: { languages: languages(route) },
-        }))
-    );
-
-    const serviceEntries = SERVICE_SLUGS.flatMap(slug =>
-        locales.map(locale => ({
-            url: localizedUrl(locale, `/services/${slug}`),
-            lastModified: now,
-            changeFrequency: 'monthly' as const,
-            priority: 0.85,
-            alternates: { languages: languages(`/services/${slug}`) },
-        }))
-    );
-
-    const sectorEntries = CORE_SECTOR_SLUGS.flatMap(slug =>
-        locales.map(locale => ({
-            url: localizedUrl(locale, `/sectors/${slug}`),
-            lastModified: now,
-            changeFrequency: 'monthly' as const,
-            priority: 0.8,
-            alternates: { languages: languages(`/sectors/${slug}`) },
-        }))
-    );
-
-    // Posts are English only; the /id copies canonicalise to these URLs.
-    const blogEntries = blogPosts.map(post => ({
-        url: localizedUrl('en', `/blog/${post.slug}`),
-        lastModified: new Date(post.date),
-        changeFrequency: 'monthly' as const,
-        priority: 0.7,
+/**
+ * One entry per language the page exists in. `date` is an editorial date from
+ * the content itself. Pages without one carry no lastmod: a made-up date teaches
+ * search engines to ignore all of them.
+ */
+const entries = (path: string, languages = BOTH_LANGUAGES, date?: string): MetadataRoute.Sitemap =>
+    languages.map((lang) => ({
+        url: localizedUrl(lang, path),
+        ...(date ? { lastModified: new Date(date) } : {}),
+        alternates: { languages: languageUrls(path, languages) },
     }));
 
-    const papers = await getAllPapers();
-    const paperEntries = papers.flatMap(paper =>
-        locales.map(locale => ({
-            url: localizedUrl(locale, `/research/${paper.slug}`),
-            lastModified: new Date(paper.date),
-            changeFrequency: 'monthly' as const,
-            priority: 0.7,
-            alternates: { languages: languages(`/research/${paper.slug}`) },
-        }))
-    );
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const [posts, papers, projects] = await Promise.all([getAllPosts(), getAllPapers(), getAllProjects()]);
+    const translated = projects.some((project) => project.languages.includes('id'));
 
-    const projects = await getAllProjects();
-    const caseStudyEntries = projects.flatMap(study =>
-        locales.map(locale => ({
-            url: localizedUrl(locale, `/portfolio/${study.slug}`),
-            lastModified: new Date(study.updatedAt),
-            changeFrequency: 'monthly' as const,
-            priority: 0.75,
-            alternates: { languages: languages(`/portfolio/${study.slug}`) },
-        }))
-    );
-
-    return [...staticEntries, ...serviceEntries, ...sectorEntries, ...caseStudyEntries, ...blogEntries, ...paperEntries];
+    return [
+        ...PAGES.flatMap((path) => entries(path)),
+        // Lists appear once they have something in them (the pages are noindex until then).
+        ...(projects.length > 0 ? entries('/portfolio', translated ? BOTH_LANGUAGES : ENGLISH_ONLY) : []),
+        ...(posts.length + papers.length > 0 ? entries('/insights', ENGLISH_ONLY) : []),
+        ...(posts.length > 0 ? entries('/blog', ENGLISH_ONLY, posts[0].date) : []),
+        ...(papers.length > 0 ? entries('/research', ENGLISH_ONLY, papers[0].date) : []),
+        ...projects.flatMap((project) => entries(`/portfolio/${project.slug}`, project.languages, project.updatedAt)),
+        // Posts and papers are written in English only.
+        ...posts.flatMap((post) => entries(`/blog/${post.slug}`, ENGLISH_ONLY, post.date)),
+        ...papers.flatMap((paper) => entries(`/research/${paper.slug}`, ENGLISH_ONLY, paper.date)),
+    ];
 }

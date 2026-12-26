@@ -35,7 +35,8 @@
      the rest of the page is still on white + `scalejade-600` until it does. */
   --color-paper:     #faf9f5;
   --color-jade-deep: #17332a;
-  /* The two records in the campaign example, from the LinkedIn artwork. */
+  /* Status tints: the sample import on /partners, the form's success notice and
+     the example band on service pages. */
   --color-record-approved: #e2efe5;
   --color-record-differs:  #f5e7da;
 

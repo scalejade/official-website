@@ -5,6 +5,8 @@ import { ChevronRight } from 'lucide-react';
 import { Metadata } from 'next';
 
 import { ButtonLink } from '@/components/ButtonLink';
+import { ScopeLists } from '@/components/ScopeLists';
+import { getAllProjects } from '@/data/projects';
 import { SERVICE_SLUGS, getServicePage, getServices } from '@/data/services';
 import { contactHref } from '@/lib/contact-link';
 import { SITE_URL as BASE, localePath, localizedUrl, toLocale } from '@/lib/locale-url';
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { slug, locale } = await params;
     const service = getServicePage(slug, toLocale(locale));
     if (!service) return {};
-    return pageMetadata({ locale, path: `/services/${slug}`, title: `${service.name} | ScaleJade`, description: service.description });
+    return pageMetadata({ locale, path: `/services/${slug}`, title: `${service.searchTitle ?? service.name} | ScaleJade`, description: service.description });
 }
 
 export default async function ServiceDetailPage({ params }: Params) {
@@ -31,6 +33,9 @@ export default async function ServiceDetailPage({ params }: Params) {
 
     const t = await getTranslations({ locale, namespace: 'ServicePages' });
     const contact = contactHref(locale, { service: service.key, from: `/services/${slug}` });
+    // Only reviewed projects count (src/data/publication.ts).
+    const hasWork = (await getAllProjects(lang)).length > 0;
+    const opening = service.opening ?? service.summary;
     const related = getServices(lang).filter((item) => item.slug !== slug);
 
     return (
@@ -38,14 +43,25 @@ export default async function ServiceDetailPage({ params }: Params) {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Service',
-                        name: service.name,
-                        description: service.description,
-                        url: localizedUrl(locale, `/services/${slug}`),
-                        provider: { '@id': `${BASE}/#organization` },
-                    }),
+                    __html: JSON.stringify([
+                        {
+                            '@context': 'https://schema.org',
+                            '@type': 'Service',
+                            name: service.name,
+                            description: opening,
+                            url: localizedUrl(locale, `/services/${slug}`),
+                            provider: { '@id': `${BASE}/#organization` },
+                        },
+                        {
+                            '@context': 'https://schema.org',
+                            '@type': 'BreadcrumbList',
+                            itemListElement: [
+                                { '@type': 'ListItem', position: 1, name: t('home'), item: localizedUrl(locale) },
+                                { '@type': 'ListItem', position: 2, name: t('label'), item: localizedUrl(locale, '/services') },
+                                { '@type': 'ListItem', position: 3, name: service.name, item: localizedUrl(locale, `/services/${slug}`) },
+                            ],
+                        },
+                    ]),
                 }}
             />
 
@@ -61,7 +77,7 @@ export default async function ServiceDetailPage({ params }: Params) {
                         </ol>
                     </nav>
                     <h1 className="mt-12 max-w-[20ch] text-4xl font-semibold leading-[1.06] tracking-tight text-balance md:mt-16 md:text-6xl">{service.name}</h1>
-                    <p className="mb-9 mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-700 md:text-xl">{service.summary}</p>
+                    <p className="mb-9 mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-700 md:text-xl">{opening}</p>
                     <ButtonLink href={contact}>{service.cta}</ButtonLink>
                 </div>
             </section>
@@ -112,6 +128,15 @@ export default async function ServiceDetailPage({ params }: Params) {
                 </div>
             </section>
 
+            {service.limits && service.estimate && (
+                <ScopeLists
+                    fit={service.fit && { title: t('fit'), items: service.fit }}
+                    limits={{ title: t('limits'), items: service.limits }}
+                    estimate={{ title: t('estimate'), items: service.estimate }}
+                    note={t('estimate_note')}
+                />
+            )}
+
             <section className="bg-jade-deep px-6 py-16 text-white md:py-20">
                 <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
                     <p className="max-w-[32ch] text-2xl font-semibold leading-snug tracking-tight md:text-3xl">{t('close_line')}</p>
@@ -127,6 +152,11 @@ export default async function ServiceDetailPage({ params }: Params) {
                             {item.name}
                         </Link>
                     ))}
+                    {hasWork && (
+                        <Link href={localePath(locale, '/portfolio')} className="font-medium text-scalejade-800 underline-offset-4 hover:underline">
+                            {t('work')}
+                        </Link>
+                    )}
                 </div>
             </nav>
         </div>

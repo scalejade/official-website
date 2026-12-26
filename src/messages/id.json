@@ -1,11 +1,10 @@
 {
   "Hero": {
-    "badge": "Firma rekayasa teknologi independen · Asia Tenggara",
+    "badge": "Firma rekayasa teknologi independen",
     "title": "Merancang dan membangun sistem untuk proses bisnis yang paling menentukan.",
-    "subtitle": "Kami membangun sistem perusahaan, menerapkan AI untuk menelaah dokumen, dan menghubungkan data antarplatform. Tim kami bekerja langsung dengan institusi dan mitra teknologi, mulai dari satu integrasi hingga pengembangan platform secara menyeluruh.",
+    "subtitle": "Kami membangun sistem perusahaan, menerapkan AI untuk menelaah dokumen, dan menghubungkan data antarplatform. Kami bekerja dengan institusi dan mitra teknologi, mulai dari satu integrasi hingga pengembangan platform secara menyeluruh.",
     "cta_primary": "Diskusikan proyek",
-    "cta_work": "Lihat hasil kerja kami",
-    "cta_example": "Lihat contoh"
+    "cta_secondary": "Jelajahi kapabilitas"
   },
   "Sectors": {
     "finance": "Jasa keuangan",
@@ -17,7 +16,7 @@
     "energy_mining": "Energi, pertambangan, dan sumber daya"
   },
   "SectorDetails": {
-    "meta_title": "Industri | ScaleJade",
+    "meta_title": "Sistem untuk Keuangan, Sektor Publik & Pendidikan | ScaleJade",
     "meta_description": "Bagaimana ScaleJade dapat membantu tim jasa keuangan, sektor publik, dan pendidikan menelaah dokumen, mencocokkan data, dan menjalankan persetujuan.",
     "header_badge": "Industri",
     "header_title": "Institusinya berbeda, masalahnya serupa.",
@@ -42,10 +41,10 @@
     "cta_button": "Diskusikan proyek"
   },
   "About": {
-    "meta_title": "Tentang kami | ScaleJade",
-    "meta_description": "ScaleJade adalah firma rekayasa teknologi independen yang berbasis di Asia Tenggara. Klien bekerja langsung dengan tim teknis yang bertanggung jawab atas hasilnya.",
+    "meta_title": "Tentang Kami: Firma Rekayasa Teknologi | ScaleJade",
+    "meta_description": "ScaleJade adalah firma rekayasa teknologi independen yang beroperasi dari Jakarta dan Singapura. Klien bekerja langsung dengan tim teknis yang bertanggung jawab atas hasilnya.",
     "label": "Tentang kami",
-    "title": "ScaleJade adalah firma rekayasa teknologi independen yang berbasis di Asia Tenggara.",
+    "title": "ScaleJade adalah firma rekayasa teknologi independen yang beroperasi dari Jakarta dan Singapura.",
     "intro": "Kami membangun sistem yang membantu institusi keuangan dan tim operasional menelusuri dasar setiap keputusan. Pekerjaan kami menggabungkan rekayasa sistem perusahaan, penerapan AI, dan integrasi data.",
     "clarity_title": "Dasar rancangan kami",
     "clarity": [
@@ -72,7 +71,8 @@
       }
     ],
     "where_title": "Tempat kami bekerja",
-    "where_text": "Kami berbasis di Asia Tenggara dan bekerja dengan klien serta mitra teknologi di dalam dan luar kawasan ini. Proyek jarak jauh berjalan dengan jam rapat yang disepakati, dalam bahasa Indonesia atau Inggris.",
+    "where_text": "Kami beroperasi dari kantor di Jakarta dan Singapura serta menerima penugasan dari negara lain. Proyek jarak jauh berjalan dengan jam rapat yang disepakati, dalam bahasa Indonesia atau Inggris.",
+    "where_cta": "Lihat alamat kantor kami",
     "research_title": "Riset",
     "research_text": "Kami menerbitkan sebagian riset rekayasa kami, lengkap dengan metode dan batasan setiap hasilnya.",
     "research_cta": "Baca riset kami",
@@ -118,9 +118,9 @@
     "kind_architecture": "Arsitektur",
     "kind_team": "Tim",
     "kind_other": "",
-    "none": "Kami belum memublikasikan proyek klien. Di beranda tersedia contoh cara kami menangani sebuah proses penelaahan.",
-    "none_cta": "Lihat contohnya",
-    "meta_title": "Portofolio | ScaleJade",
+    "none": "Punya rencana proyek? Ceritakan apa yang ingin Anda bangun.",
+    "none_cta": "Diskusikan proyek",
+    "meta_title": "Proyek & Studi Kasus Teknologi | ScaleJade",
     "meta_description": "Proyek pilihan ScaleJade, dijelaskan melalui masalah, lingkup yang diserahkan, dan keputusan teknis di baliknya."
   },
   "SectorPages": {
@@ -134,9 +134,11 @@
       "proof_work": "Hasil kerja pilihan",
       "proof_research": "Riset",
       "read_paper": "Baca makalahnya",
-      "view_work": "Lihat semua hasil kerja di industri ini"
+      "view_work": "Lihat semua hasil kerja di industri ini",
+      "services": "Layanan untuk pekerjaan ini"
     },
     "financial-institutions": {
+      "meta_title": "Sistem untuk Lembaga Keuangan | ScaleJade",
       "claim": "Sistem untuk menelaah perjanjian, memeriksa kampanye, dan mencocokkan data, dengan sumber yang jelas di balik setiap temuan.",
       "card_summary": "Menelaah perjanjian, memeriksa materi kampanye yang tayang, dan menyelesaikan selisih data.",
       "intro": "Tim keuangan mengambil banyak keputusan kecil yang mungkin dipertanyakan di kemudian hari. Buktinya sering tersimpan di sistem yang berbeda dari keputusannya.",
@@ -176,6 +178,7 @@
       "cta_body": "Jelaskan dengan dokumen atau data fiktif. Itu sudah cukup untuk membahas pendekatannya."
     },
     "public-sector": {
+      "meta_title": "Sistem Internal untuk Sektor Publik | ScaleJade",
       "claim": "Sistem internal yang dapat dijalankan, didokumentasikan, dan diteruskan oleh institusi kepada tim berikutnya.",
       "card_summary": "Alur kerja internal dan pertukaran data yang dapat dijalankan dan didokumentasikan sendiri oleh institusi.",
       "intro": "Institusi publik menggunakan sistem dalam waktu lama, sering kali melewati pergantian pegawai dan penyedia. Hal yang tertulis sama pentingnya dengan hal yang dibangun.",
@@ -215,6 +218,7 @@
       "cta_body": "Ceritakan prosesnya, pihak yang terlibat, dan ketentuan yang sudah berlaku untuk proyek tersebut."
     },
     "education-research": {
+      "meta_title": "Sistem untuk Universitas & Tim Riset | ScaleJade",
       "claim": "Sistem yang menjaga data mahasiswa, akademik, dan riset tetap selaras antarunit.",
       "card_summary": "Data mahasiswa dan riset yang selaras antarunit, dengan aturan akses yang jelas.",
       "intro": "Universitas dan tim riset sering menjalankan beberapa sistem yang masing-masing menyimpan sebagian data yang sama. Tantangannya adalah menyelaraskan semuanya sambil melindungi pemilik datanya.",
@@ -268,142 +272,65 @@
     "language": "Bahasa"
   },
   "Home": {
+    "facts": {
+      "label": "Sekilas perusahaan",
+      "offices": "Lokasi kantor",
+      "capabilities": "Kapabilitas utama",
+      "founders": "Pendiri berlatar belakang teknik"
+    },
+    "services": {
+      "label": "Kapabilitas kami",
+      "title": "Yang dapat kami kerjakan untuk Anda.",
+      "supporting": "Kapabilitas pendukung"
+    },
+    "industries": {
+      "label": "Industri",
+      "title": "Sistem untuk tim yang harus dapat menjelaskan setiap keputusannya.",
+      "cta": "Semua industri",
+      "more": "Lihat contoh",
+      "also": "Juga relevan untuk",
+      "education": "Pendidikan dan riset",
+      "finance": {
+        "name": "Jasa keuangan",
+        "body": "Penelaah perlu melihat klausul di balik temuan, kedua nilai di balik selisih, dan nama di balik persetujuan. Kami membangun sistem yang menyimpan semuanya di satu tempat."
+      },
+      "public": {
+        "name": "Institusi publik",
+        "body": "Proses yang tetap berjalan saat staf atau pemasok berganti, dengan dokumentasi yang dimiliki institusi."
+      },
+      "technology": {
+        "name": "Mitra teknologi",
+        "body": "Satu integrasi, migrasi, atau modul dalam rilis yang dipimpin tim Anda."
+      },
+      "enterprise": {
+        "name": "Operasional perusahaan",
+        "body": "Persetujuan, data pemasok, dan laporan bulanan yang selaras antarbagian."
+      }
+    },
     "featured": {
       "label": "Hasil kerja pilihan",
       "cta": "Baca cara pembangunannya",
       "more": "Semua portofolio"
     },
-    "example": {
-      "label": "Contoh rekayasa",
-      "notice": "Kampanye fiktif, sebagai ilustrasi",
-      "title": "Dua tanggal. Satu kampanye.",
-      "intro": "Penawaran yang disetujui berakhir pada 31 Januari. Versi yang dilihat pelanggan di Kanal A berakhir pada 15 Januari. Sistem menampilkan kedua catatan secara berdampingan. Penelaah yang menentukan arti perbedaannya.",
-      "approved": {
-        "label": "Materi yang disetujui",
-        "date": "31 Januari",
-        "source": "Berkas penawaran, versi 2"
-      },
-      "published": {
-        "label": "Materi yang tayang",
-        "date": "15 Januari",
-        "source": "Kanal A, tangkapan bertanggal"
-      },
-      "steps_title": "Proses penelaahan",
-      "steps": [
-        "Buka berkas yang disetujui dan tangkapan bertanggal.",
-        "Periksa apakah periode yang lebih pendek memang disengaja untuk kanal ini.",
-        "Catat keputusannya, atau materi pengganti beserta waktu tayangnya."
-      ],
-      "note": "Tanggal yang berbeda adalah pertanyaan, bukan kesimpulan. Bisa jadi Kanal A memang memiliki periode promosi sendiri."
-    },
-    "services": {
-      "label": "Layanan",
-      "title": "Yang dapat kami kerjakan untuk Anda.",
-      "more": "Lihat rincian",
-      "supporting": "Kemampuan pendukung"
-    },
-    "problems": {
-      "label": "Masalah yang kami selesaikan",
-      "title": "Di sinilah pekerjaan biasanya tersendat.",
-      "before": "Saat ini",
-      "after": "Dengan sistem yang tepat",
-      "items": [
-        {
-          "title": "Menelusuri klausul perjanjian",
-          "before": "Sebuah temuan menyebut jangka waktu pemberitahuan terlalu pendek. Penelaah harus mencari di seluruh perjanjian untuk memeriksanya.",
-          "after": "Temuan terbuka tepat pada klausul aslinya. Penelaah mengonfirmasi atau menolaknya, dan alasannya tersimpan bersama versi dokumen tersebut."
-        },
-        {
-          "title": "Menyelesaikan data yang berbeda",
-          "before": "Dua platform mencatat nilai berbeda untuk satu transaksi. Penjelasannya ada di salah satu email.",
-          "after": "Selisih ditampilkan bersama kedua nilai sumbernya. Ada satu penanggung jawab, dan koreksi beserta alasannya tetap tercatat."
-        },
-        {
-          "title": "Menangani impor yang gagal",
-          "before": "Impor berhenti di tengah jalan. Tidak ada yang tahu baris mana yang sudah masuk, sehingga seluruh berkas dikirim ulang.",
-          "after": "Setiap baris melaporkan hasilnya. Baris yang valid dibuat satu kali. Sisanya dikembalikan dengan nomor baris dan kolom yang perlu diperbaiki."
-        }
-      ]
-    },
-    "industries": {
-      "label": "Industri",
-      "title": "Berfokus pada jasa keuangan, terbuka untuk kebutuhan serupa.",
-      "cta": "Semua industri",
-      "more": "Lihat contoh",
-      "finance": {
-        "name": "Jasa keuangan",
-        "body": "Penelaahan perjanjian, pemeriksaan kampanye, rekonsiliasi, dan catatan di balik setiap persetujuan."
-      },
-      "public": {
-        "name": "Sektor publik",
-        "body": "Alur kerja internal dan pertukaran data yang dapat dijalankan dan didokumentasikan sendiri oleh institusi."
-      },
-      "education": {
-        "name": "Pendidikan",
-        "body": "Data mahasiswa dan riset yang selaras antarunit, dengan aturan akses yang jelas."
-      },
-      "professional": {
-        "name": "Jasa profesional",
-        "body": "Penerimaan, penelaahan, dan serah terima dokumen untuk tim yang bekerja per kasus."
-      },
-      "technology": {
-        "name": "Mitra teknologi",
-        "body": "Satu integrasi, migrasi, atau modul dalam rilis yang dipimpin tim Anda."
-      }
-    },
-    "process": {
-      "label": "Cara kami bekerja",
-      "title": "Mulai dari satu tugas atau satu platform.",
-      "shapes": [
-        {
-          "title": "Tugas rekayasa yang terfokus",
-          "body": "Satu integrasi, migrasi, atau tahap penelaahan dengan uji penerimaannya sendiri. Cara yang baik untuk mengenal cara kerja kami."
-        },
-        {
-          "title": "Proyek dengan lingkup yang jelas",
-          "body": "Sistem yang diserahkan dalam tahap yang disepakati. Setiap tahap menghasilkan sesuatu yang dapat dipakai dan diperiksa tim Anda."
-        },
-        {
-          "title": "Pengembangan lanjutan sesuai kesepakatan",
-          "body": "Pekerjaan lanjutan pada sistem yang sudah berjalan, dengan jam kerja dan tanggung jawab yang disepakati di awal."
-        }
-      ],
-      "terms_title": "Disepakati sebelum pengembangan dimulai",
-      "terms": [
-        {
-          "title": "Lingkup",
-          "body": "Apa yang termasuk, apa yang tidak, dan apa yang kami perlukan dari Anda."
-        },
-        {
-          "title": "Uji penerimaan",
-          "body": "Contoh data dan hasil yang seharusnya muncul untuk masing-masing."
-        },
-        {
-          "title": "Dokumentasi",
-          "body": "Hal yang diperlukan tim Anda untuk menjalankan dan mengubah sistem."
-        },
-        {
-          "title": "Serah terima",
-          "body": "Siapa yang menerima kode dan akses, serta dukungan setelahnya."
-        }
-      ]
-    },
     "partners": {
       "label": "Kemitraan teknologi",
-      "title": "Ada satu bagian yang menahan rilis Anda?",
-      "body": "Bila Anda memimpin proyek di agensi atau perusahaan integrator, kami dapat menangani satu bagian yang jelas. Kami bekerja dengan pemimpin proyek Anda, menyepakati pengujiannya, lalu menyerahkan kode dan dokumentasi.",
+      "title": "Mitra teknis untuk proyek Anda berikutnya.",
+      "body": "Serahkan satu bagian proyek yang lingkupnya jelas. Kami menyepakati kriteria penerimaan dengan pemimpin teknis Anda, membangun dan mengujinya, lalu menyerahkannya beserta dokumentasi.",
+      "audience": "Untuk integrator di Indonesia dan agensi rekayasa di luar negeri.",
       "cta": "Bahas kemitraan",
       "more": "Cara kerja kemitraan"
     },
     "close": {
-      "title": "Proses apa yang ingin Anda perbaiki?",
-      "body": "Ceritakan alur kerja saat ini dan hasil yang Anda harapkan. Untuk diskusi awal, cukup gunakan contoh data fiktif.",
+      "title": "Apa yang ingin Anda bangun?",
+      "body": "Ceritakan posisi pekerjaan saat ini dan langkah yang diperlukan berikutnya. Penjelasan singkat sudah cukup untuk memulai.",
       "cta": "Diskusikan proyek",
-      "email": "Atau kirim email ke"
+      "email": "Atau kirim email ke",
+      "call": "Jadwalkan panggilan 30 menit"
     }
   },
   "Footer": {
-    "tagline": "Firma rekayasa teknologi independen yang berbasis di Asia Tenggara, terbuka untuk proyek di dalam dan luar kawasan ini.",
+    "tagline": "Firma rekayasa teknologi independen untuk sistem perusahaan, penerapan AI, dan integrasi.",
+    "offices": "Kantor",
     "services": "Layanan",
     "company": "Perusahaan",
     "reading": "Bacaan",
@@ -417,19 +344,33 @@
     "link_blog": "Blog",
     "link_contact": "Diskusikan proyek",
     "book_call": "Jadwalkan panggilan",
-    "follow_x": "ScaleJade di X",
     "follow_linkedin": "ScaleJade di LinkedIn",
     "rights": "Hak cipta dilindungi.",
     "privacy": "Kebijakan Privasi",
     "terms": "Ketentuan Penggunaan"
   },
   "ServicePages": {
-    "meta_title": "Layanan | ScaleJade",
-    "meta_description": "Sistem perusahaan, AI terapan dan otomasi, integrasi data dan sistem, serta kemitraan teknologi dari firma rekayasa teknologi independen yang berbasis di Asia Tenggara.",
+    "meta_title": "Layanan Teknologi: Sistem, AI & Integrasi | ScaleJade",
+    "meta_description": "Sistem perusahaan, AI terapan dan otomasi, integrasi data dan sistem, serta kemitraan teknologi dari firma rekayasa teknologi independen yang beroperasi dari Jakarta dan Singapura.",
     "label": "Layanan",
     "title": "Empat layanan dengan hasil kerja yang jelas.",
     "intro": "Pilih satu pekerjaan atau gabungkan beberapa. Sebelum pengembangan dimulai, kami menyepakati lingkup, uji penerimaan, dan serah terima.",
-    "supporting_title": "Kemampuan pendukung",
+    "start_title": "Mulai dari satu tugas atau satu platform.",
+    "start": [
+      {
+        "title": "Tugas rekayasa yang terfokus",
+        "body": "Satu integrasi, migrasi, atau tahap penelaahan dengan uji penerimaannya sendiri. Cara yang baik untuk mengenal cara kerja kami."
+      },
+      {
+        "title": "Proyek dengan lingkup yang jelas",
+        "body": "Sistem yang diserahkan dalam tahap yang disepakati. Setiap tahap menghasilkan sesuatu yang dapat dipakai dan diperiksa tim Anda."
+      },
+      {
+        "title": "Pengembangan lanjutan sesuai kesepakatan",
+        "body": "Pekerjaan lanjutan pada sistem yang sudah berjalan, dengan jam kerja dan tanggung jawab yang disepakati di awal."
+      }
+    ],
+    "supporting_title": "Kapabilitas pendukung",
     "supporting_body": "Kami menggunakannya bila proyek memerlukannya. Keduanya juga dapat dibahas secara terpisah.",
     "view": "Lihat cakupannya",
     "home": "Beranda",
@@ -443,11 +384,16 @@
     "close_title": "Belum yakin mana yang sesuai?",
     "close_body": "Ceritakan prosesnya dan hasil yang Anda perlukan. Kami akan menyarankan titik awalnya.",
     "close_cta": "Diskusikan proyek",
-    "close_line": "Ceritakan alur kerja saat ini dan hasil yang Anda harapkan."
+    "close_line": "Ceritakan alur kerja saat ini dan hasil yang Anda harapkan.",
+    "fit": "Kapan layanan ini cocok",
+    "limits": "Kapan layanan ini kurang cocok",
+    "estimate": "Yang perlu dikirim untuk estimasi",
+    "estimate_note": "Mohon belum mencantumkan nama dan informasi rahasia pada tahap ini. Data fiktif sudah cukup.",
+    "work": "Lihat proyek yang dipublikasikan"
   },
   "Partners": {
-    "meta_title": "Kemitraan Teknologi | ScaleJade",
-    "meta_description": "Satu bagian yang jelas dari proyek yang lebih besar, untuk agensi dan integrator. ScaleJade bekerja bersama pemimpin proyek Anda dan menyerahkan kode yang telah diuji beserta dokumentasinya.",
+    "meta_title": "Subkontraktor Teknologi untuk Agensi & Integrator | ScaleJade",
+    "meta_description": "Serahkan satu bagian proyek yang jelas: integrasi API, migrasi data, tahap pemeriksaan, atau modul internal, lengkap dengan uji penerimaan dan dokumentasi.",
     "label": "Kemitraan teknologi",
     "title": "Mitra teknis untuk proyek Anda berikutnya.",
     "intro": "Bila peluncuran proyek bergantung pada integrasi, migrasi data, atau alur pemeriksaan, kami dapat menangani bagian tersebut bersama tim Anda. Kami menyepakati kriteria penerimaan sejak awal dan menyerahkan kode serta dokumentasi yang diperlukan tim Anda.",
@@ -460,7 +406,7 @@
       },
       {
         "title": "Agensi dan tim produk di luar negeri",
-        "body": "Anda memimpin hubungan dengan klien dan rilisnya. Kami menangani satu bagian secara jarak jauh dari Asia Tenggara, dengan jam rapat yang disesuaikan untuk kedua zona waktu."
+        "body": "Anda memimpin hubungan dengan klien dan rilisnya. Kami menangani satu bagian secara jarak jauh dari Jakarta dan Singapura, dengan jam rapat yang disesuaikan untuk kedua zona waktu."
       }
     ],
     "start_title": "Cara memulai",
@@ -533,15 +479,47 @@
       }
     ],
     "close_title": "Bagian mana yang dapat langsung dipakai tim Anda?",
-    "close_body": "Ceritakan bagian yang menahan rilis, kapan dibutuhkan, dan apa yang sudah dimiliki tim Anda. Mohon belum mencantumkan nama klien pada tahap ini."
+    "close_body": "Ceritakan bagian yang menahan rilis, kapan dibutuhkan, dan apa yang sudah dimiliki tim Anda. Mohon belum mencantumkan nama klien pada tahap ini.",
+    "handover_title": "Yang dapat Anda serahkan kepada kami",
+    "handover": [
+      {
+        "title": "Integrasi API",
+        "body": "Satu penghubung antara dua sistem, dengan pemetaan kolom dan daftar setiap data yang ditolak."
+      },
+      {
+        "title": "Migrasi data",
+        "body": "Skrip impor, uji coba, dan angka total yang dapat dibandingkan kedua tim sebelum beralih."
+      },
+      {
+        "title": "Tahap pemeriksaan dokumen",
+        "body": "Pengambilan data dengan tautan ke sumbernya, serta layar bagi penelaah untuk mengonfirmasi atau memperbaiki setiap nilai."
+      },
+      {
+        "title": "Modul internal",
+        "body": "Catatan, peran, dan persetujuan yang sesuai dengan platform dan konvensi yang sudah Anda pakai."
+      }
+    ],
+    "limits_title": "Kapan kami bukan mitra yang tepat",
+    "limits": [
+      "Anda memerlukan tambahan orang yang dihitung per jam, tanpa hasil yang ditentukan.",
+      "Klien akhir tidak memperbolehkan subkontrak.",
+      "Tidak ada orang di pihak Anda yang dapat menjawab pertanyaan teknis selama pekerjaan berlangsung."
+    ],
+    "estimate_title": "Yang perlu dikirim untuk estimasi",
+    "estimate": [
+      "Modul yang dimaksud, serta di mana awal dan akhirnya.",
+      "Antarmuka yang harus diikuti: dokumentasi API, skema, atau konvensi repositori Anda.",
+      "Cara tim Anda menguji dan menerima hasilnya.",
+      "Tanggal rilis dan zona waktu pemimpin proyek Anda."
+    ]
   },
   "Contact": {
     "meta_title": "Diskusikan proyek | ScaleJade",
-    "meta_description": "Ceritakan alur kerja saat ini dan hasil yang Anda harapkan. Untuk proyek dan kemitraan teknologi di dalam maupun luar negeri.",
+    "meta_description": "Ceritakan apa yang ingin Anda bangun. ScaleJade berkantor di Jakarta dan Singapura, dan menerima proyek serta kemitraan teknologi dari negara lain.",
     "label": "Kontak",
-    "title": "Proses apa yang ingin Anda perbaiki?",
+    "title": "Apa yang ingin Anda bangun?",
     "title_partner": "Bagian mana dari proyek yang memerlukan bantuan?",
-    "intro": "Ceritakan alur kerja saat ini dan hasil yang Anda harapkan. Untuk diskusi awal, cukup gunakan contoh data fiktif.",
+    "intro": "Ceritakan posisi pekerjaan saat ini dan langkah yang diperlukan berikutnya. Penjelasan singkat sudah cukup, dan Anda dapat memakai contoh data.",
     "intro_partner": "Ceritakan bagian yang menahan rilis, kapan dibutuhkan, dan apa yang sudah dimiliki tim Anda. Mohon belum mencantumkan nama klien Anda.",
     "email_label": "Kirim email langsung",
     "email_body": "Tulis dalam bahasa Indonesia atau Inggris. Beberapa kalimat tentang prosesnya, hasil yang Anda perlukan, dan tenggat waktunya sudah cukup.",
@@ -549,6 +527,7 @@
     "call_body": "Pilih waktu untuk berdiskusi selama 30 menit. Penjadwalan menggunakan Calendly.",
     "call_link": "Buka kalender di tab baru",
     "call_iframe": "Jadwalkan panggilan dengan ScaleJade",
+    "offices_title": "Kantor kami",
     "form": {
       "title": "Kirim pertanyaan",
       "required": "wajib diisi",

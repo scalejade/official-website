@@ -7,7 +7,7 @@ import {
     mapProject,
     payloadToRow,
     PROJECT_SELECT,
-    toPublic,
+    publicProjects,
     type ImagePayload,
     type ProjectPayload,
     type ProjectRow,
@@ -19,7 +19,7 @@ const json = jsonResponse(METHODS);
 export const OPTIONS = preflight(METHODS);
 
 // GET /api/projects
-//   public            -> published projects, confidential fields removed
+//   public            -> published and reviewed projects, confidential fields removed
 //   token + ?all=true -> every project, unredacted, including unpublished
 export async function GET(req: NextRequest) {
     const all = new URL(req.url).searchParams.get('all') === 'true';
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
     try {
         const projects = await getProjectsForAdmin();
         if (all) return json({ projects });
-        return json({ projects: projects.filter((p) => p.isPublished).map(toPublic) });
+        return json({ projects: publicProjects(projects) });
     } catch (e) {
         return json({ error: (e as Error).message }, 500);
     }

@@ -11,6 +11,7 @@ import {
     type ProjectPayload,
     type ProjectRow,
 } from '@/data/projects';
+import { withdrawClearance } from '@/data/publication';
 
 const METHODS = 'GET, PATCH, DELETE';
 const json = jsonResponse(METHODS);
@@ -19,21 +20,22 @@ export const OPTIONS = preflight(METHODS);
 type Ctx = { params: Promise<{ slug: string }> };
 
 // GET /api/projects/{slug}
-//   public -> published project, confidential fields removed
+//   public -> published and reviewed project, confidential fields removed
 //   token  -> unredacted, including unpublished
 export async function GET(req: NextRequest, { params }: Ctx) {
     const { slug } = await params;
     const admin = isAuthorized(req);
     try {
         const [project] = await getProjectsForAdmin(slug);
-        if (!project || (!admin && !project.isPublished)) return json({ error: 'Not found' }, 404);
-        return json({ project: admin ? project : toPublic(project) });
+        const visible = project && (admin ? project : toPublic(project));
+        return visible ? json({ project: visible }) : json({ error: 'Not found' }, 404);
     } catch (e) {
         return json({ error: (e as Error).message }, 500);
     }
 }
 
-// PATCH /api/projects/{slug} -> update any subset of fields
+// PATCH /api/projects/{slug} -> update any subset of fields. Changed content is
+// hidden again until it is reviewed, unless the request sets evidenceCleared itself.
 export async function PATCH(req: NextRequest, { params }: Ctx) {
     if (!isAuthorized(req)) return json({ error: 'Unauthorized' }, 401);
     const { slug } = await params;
@@ -48,7 +50,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     try {
         const { data, error } = await supabaseAdmin()
             .from('projects')
-            .update(parsed.row)
+            .update(withdrawClearance(parsed.row))
             .eq('slug', slug)
             .select(PROJECT_SELECT)
             .maybeSingle();
