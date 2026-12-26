@@ -1,6 +1,9 @@
 import { SITE_URL } from '@/lib/locale-url';
 import { getAllPapers } from '@/data/papers';
 import { getAllPosts } from '@/data/blog';
+import { CORE_SECTORS, SECTOR_NAMES_EN } from '@/data/sectors';
+import { getServices, getSupportingCapabilities } from '@/data/services';
+import { CONTACT_EMAIL, LEGAL_ENTITY, TAGLINE } from '@/lib/company';
 
 /**
  * /llms.txt — agent-facing infrastructure, not a citation lever.
@@ -14,28 +17,18 @@ import { getAllPosts } from '@/data/blog';
  * duplicate content at scale and dilute crawl budget on the originals.
  */
 
-const SERVICES = [
-    ['Software engineering', '/services/software-engineering'],
-    ['Artificial intelligence', '/services/artificial-intelligence'],
-    ['Data analytics', '/services/data-analytics'],
-    ['Cloud infrastructure', '/services/cloud-infrastructure'],
-    ['Blockchain', '/services/blockchain'],
-];
-
-const SECTORS = [
-    ['Financial institutions', '/sectors/financial-institutions'],
-    ['Government & public sector', '/sectors/public-sector'],
-    ['Education & research', '/sectors/education-research'],
-];
+const SERVICES = getServices('en').map(({ name, href, summary }) => [name, href, summary]);
+const SUPPORTING = getSupportingCapabilities('en').map(({ name, href, summary }) => [name, href, summary]);
+const INDUSTRIES = CORE_SECTORS.map(({ slug }) => [SECTOR_NAMES_EN[slug], `/sectors/${slug}`]);
 
 const ABOUT = [
     ['About ScaleJade', '/about'],
     ['Selected work', '/portfolio'],
-    ['Insights — engineering writing and research', '/insights'],
+    ['Insights: engineering writing and research', '/insights'],
     ['Contact', '/contact'],
 ];
 
-const link = ([label, path]: string[]) => `- [${label}](${SITE_URL}${path})`;
+const link = ([label, path, note]: string[]) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ''}`;
 
 export const revalidate = 3600;
 
@@ -44,15 +37,21 @@ export async function GET() {
 
     const body = `# ScaleJade
 
-> ScaleJade builds and operates software, AI and ledger infrastructure for
-> banks, universities and public institutions in Singapore and Indonesia.
-> Founded 2024. Offices in Singapore and Jakarta.
+> ${TAGLINE.en}
+
+ScaleJade is an independent engineering firm based in Indonesia, operated by
+${LEGAL_ENTITY}. It works with institutions and technology partners in
+Indonesia and abroad, from a single integration to a complete platform.
+Contact: ${CONTACT_EMAIL}
 
 ## Services
 ${SERVICES.map(link).join('\n')}
 
-## Sectors
-${SECTORS.map(link).join('\n')}
+## Supporting capabilities
+${SUPPORTING.map(link).join('\n')}
+
+## Industries
+${INDUSTRIES.map(link).join('\n')}
 
 ## Research
 ${papers.map((p) => `- [${p.title}](${SITE_URL}/research/${p.slug})`).join('\n')}

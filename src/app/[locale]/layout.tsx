@@ -7,6 +7,11 @@ import { Footer } from '@/components/Footer';
 import '@/app/globals.css';
 import { Metadata, Viewport } from 'next';
 
+import { CORE_SECTORS, SECTOR_NAMES_EN } from '@/data/sectors';
+import { getServices } from '@/data/services';
+import { CONTACT_EMAIL, LEGAL_ENTITY, LINKEDIN_URL, TAGLINE, X_URL } from '@/lib/company';
+import { SITE_URL as BASE, localizedUrl, toLocale } from '@/lib/locale-url';
+
 const dmSans = DM_Sans({
   subsets: ['latin'],
   variable: '--font-dm-sans',
@@ -14,11 +19,13 @@ const dmSans = DM_Sans({
 
 const locales = ['en', 'id'];
 
-// Namespaces used by "use client" components (Navigation, TrustSection).
+// Namespaces used by "use client" components (Navigation).
 // Add to this list when a client component starts calling useTranslations.
-const CLIENT_NAMESPACES = ['Nav', 'TrustSection'] as const;
+const CLIENT_NAMESPACES = ['Nav'] as const;
 
-const BASE = 'https://www.scalejade.com';
+const DEFAULT_TITLE = 'ScaleJade | Enterprise Systems, Applied AI and Integration';
+const DESCRIPTION =
+  'ScaleJade is an independent engineering firm based in Indonesia. We build enterprise systems, apply AI to document review and connect data across platforms.';
 
 export const viewport: Viewport = {
   themeColor: [
@@ -32,11 +39,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),
   title: {
-    default: "ScaleJade - Software & AI Engineering for Regulated Institutions",
+    default: DEFAULT_TITLE,
     template: '%s | ScaleJade',
   },
-  description:
-    "ScaleJade builds and runs software, AI, data and cloud systems for banks, universities and public institutions in Singapore and Indonesia.",
+  description: DESCRIPTION,
   authors: [{ name: 'ScaleJade', url: BASE }],
   creator: 'ScaleJade',
   publisher: 'ScaleJade',
@@ -57,14 +63,14 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: BASE,
     siteName: 'ScaleJade',
-    title: "ScaleJade - Software & AI Engineering for Regulated Institutions",
-    description: "Software, AI, blockchain and cloud engineering for institutions in Southeast Asia where a failure is a reportable event.",
+    title: DEFAULT_TITLE,
+    description: DESCRIPTION,
     images: [
       {
         url: `${BASE}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'ScaleJade — Built to perform, built to last.',
+        alt: `ScaleJade. ${TAGLINE.en}`,
         type: 'image/png',
       },
     ],
@@ -73,15 +79,15 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@ScaleJade',
     creator: '@ScaleJade',
-    title: "ScaleJade - Software & AI Engineering for Regulated Institutions",
-    description: "Software, AI, blockchain and cloud engineering for institutions in Southeast Asia where a failure is a reportable event.",
+    title: DEFAULT_TITLE,
+    description: DESCRIPTION,
     images: [`${BASE}/opengraph-image`],
   },
   // Canonical + hreflang are set per-page via generateMetadata (localeAlternates),
   // so each route is self-referential. No static fallback here — inheriting a
   // homepage canonical on a sub-page that forgot its own would be an SEO bug.
   category: 'Technology',
-  classification: 'Enterprise Technology Services',
+  classification: 'Engineering Services',
   referrer: 'origin-when-cross-origin',
 };
 
@@ -95,6 +101,7 @@ export default async function RootLayout({
   const { locale } = await params;
 
   if (!locales.includes(locale)) notFound();
+  const lang = toLocale(locale);
 
   // Only the namespaces client components read. Server components get their
   // messages from the request config, so shipping the whole catalogue would
@@ -111,92 +118,59 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-              {
-              "@type": "Organization",
-              "@id": "https://www.scalejade.com/#organization",
-              "name": "ScaleJade",
-              "alternateName": ["ScaleJade Technology", "PT Skala Kecerdasan Nusantara", "ScaleJade Technology Pte. Ltd."],
-              "url": "https://www.scalejade.com",
-              "logo": "https://www.scalejade.com/scalejade-green-withtext.svg",
-              "description": "ScaleJade builds and operates software, AI and ledger infrastructure for banks, universities and public institutions in Singapore and Indonesia.",
-              "foundingDate": "2024",
-              "slogan": "Built to perform, built to last.",
-              // Specific, not generic. "Artificial Intelligence" describes a
-              // million companies and will never make ScaleJade the best match
-              // for anything; these describe a few dozen firms in the region and
-              // are what buyers actually ask an assistant about.
-              // NOTE: the regulation entries mirror src/data/sectors.ts and carry
-              // the same caveat — name only what ScaleJade has built against.
-              "knowsAbout": [
-                "ISO 20022 message migration",
-                "BI-FAST payment integration",
-                "SNAP open API implementation",
-                "POJK compliance requirements",
-                "Real-time AML and sanctions screening",
-                "Core banking system integration",
-                "SPBE architecture for Indonesian public sector",
-                "UU PDP No. 27/2022 data protection",
-                "Bahasa Indonesia language model evaluation",
-                "Southeast Asian language data collection and annotation",
-                "Permissioned distributed ledger settlement",
-                "MLOps drift detection"
-              ],
-              "areaServed": [
-                { "@type": "Place", "name": "Southeast Asia" },
-                { "@type": "Country", "name": "Singapore" },
-                { "@type": "Country", "name": "Indonesia" }
-              ],
-              "hasOfferCatalog": {
-                "@type": "OfferCatalog",
-                "name": "ScaleJade Services",
-                "itemListElement": [
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Artificial Intelligence", "description": "Applied AI, LLM applications and MLOps for enterprises, with a human-data practice for Bahasa Indonesia and Southeast Asian languages.", "url": "https://www.scalejade.com/services/artificial-intelligence", "areaServed": "Southeast Asia" } },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Blockchain & Distributed Ledger", "description": "Distributed ledger networks and smart contract systems for regulated finance.", "url": "https://www.scalejade.com/services/blockchain", "areaServed": "Southeast Asia" } },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software Engineering", "description": "Custom software engineered to scale, for institutions that cannot afford downtime.", "url": "https://www.scalejade.com/services/software-engineering", "areaServed": "Southeast Asia" } },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud Infrastructure", "description": "Resilient, secure cloud infrastructure built for regulated environments.", "url": "https://www.scalejade.com/services/cloud-infrastructure", "areaServed": "Southeast Asia" } },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Analytics", "description": "Data engineering and analytics that turn enterprise data into decisions.", "url": "https://www.scalejade.com/services/data-analytics", "areaServed": "Southeast Asia" } }
-                ]
-              },
-              "sameAs": [
-                "https://x.com/ScaleJade",
-                "https://www.linkedin.com/company/scalejade"
-              ],
-              "address": [
+              '@context': 'https://schema.org',
+              '@graph': [
+                // The one Organization declaration. Other pages refer to its @id.
                 {
-                  "@type": "PostalAddress",
-                  "streetAddress": "9 Raffles Place, #16-20 Republic Plaza II",
-                  "addressLocality": "Singapore",
-                  "postalCode": "048619",
-                  "addressCountry": "SG"
+                  '@type': 'Organization',
+                  '@id': `${BASE}/#organization`,
+                  name: 'ScaleJade',
+                  legalName: LEGAL_ENTITY,
+                  url: BASE,
+                  logo: `${BASE}/scalejade-green-withtext.svg`,
+                  description: DESCRIPTION,
+                  slogan: TAGLINE[lang],
+                  address: { '@type': 'PostalAddress', addressCountry: 'ID' },
+                  knowsAbout: [
+                    'Enterprise systems',
+                    'Applied AI for document review',
+                    'Systems integration',
+                    'Data reconciliation',
+                    'Workflow automation',
+                    ...CORE_SECTORS.map((sector) => SECTOR_NAMES_EN[sector.slug]),
+                  ],
+                  hasOfferCatalog: {
+                    '@type': 'OfferCatalog',
+                    name: lang === 'id' ? 'Layanan ScaleJade' : 'ScaleJade services',
+                    itemListElement: getServices(lang).map((service) => ({
+                      '@type': 'Offer',
+                      itemOffered: {
+                        '@type': 'Service',
+                        name: service.name,
+                        description: service.summary,
+                        url: localizedUrl(lang, service.href),
+                      },
+                    })),
+                  },
+                  sameAs: [LINKEDIN_URL, X_URL],
+                  contactPoint: {
+                    '@type': 'ContactPoint',
+                    contactType: 'sales',
+                    email: CONTACT_EMAIL,
+                    availableLanguage: ['English', 'Indonesian'],
+                    url: localizedUrl(lang, '/contact'),
+                  },
                 },
                 {
-                  "@type": "PostalAddress",
-                  "streetAddress": "Kb. Melati, Kecamatan Tanah Abang",
-                  "addressLocality": "Jakarta Pusat",
-                  "addressRegion": "DKI Jakarta",
-                  "postalCode": "10230",
-                  "addressCountry": "ID"
-                }
+                  '@type': 'WebSite',
+                  '@id': `${BASE}/#website`,
+                  url: BASE,
+                  name: 'ScaleJade',
+                  publisher: { '@id': `${BASE}/#organization` },
+                  inLanguage: ['en', 'id'],
+                },
               ],
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "contactType": "sales",
-                "url": "https://www.scalejade.com/contact"
-              }
-              },
-              {
-                "@type": "WebSite",
-                "@id": "https://www.scalejade.com/#website",
-                "url": "https://www.scalejade.com",
-                "name": "ScaleJade",
-                "description": "Software, AI, blockchain and cloud engineering for institutions in Southeast Asia where a failure is a reportable event.",
-                "publisher": { "@id": "https://www.scalejade.com/#organization" },
-                "inLanguage": ["en", "id"]
-              }
-              ]
-            })
+            }),
           }}
         />
       </head>

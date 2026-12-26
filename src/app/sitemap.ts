@@ -3,20 +3,15 @@ import { getAllPosts } from '@/data/blog';
 import { getAllPapers } from '@/data/papers';
 import { localizedUrl } from '@/lib/locale-url';
 import { getAllProjects } from '@/data/projects';
+import { CORE_SECTOR_SLUGS } from '@/data/sectors';
+import { SERVICE_SLUGS } from '@/data/services';
 
 const locales = ['en', 'id'] as const;
-
-const serviceslugs = [
-    'software-engineering',
-    'artificial-intelligence',
-    'data-analytics',
-    'cloud-infrastructure',
-    'blockchain',
-];
 
 const staticRoutes = [
     '',
     '/services',
+    '/partners',
     '/sectors',
     '/portfolio',
     '/about',
@@ -33,6 +28,7 @@ function languages(path: string) {
     return {
         en: localizedUrl('en', path),
         id: localizedUrl('id', path),
+        'x-default': localizedUrl('en', path),
     };
 }
 
@@ -50,13 +46,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }))
     );
 
-    const serviceEntries = serviceslugs.flatMap(slug =>
+    const serviceEntries = SERVICE_SLUGS.flatMap(slug =>
         locales.map(locale => ({
             url: localizedUrl(locale, `/services/${slug}`),
             lastModified: now,
             changeFrequency: 'monthly' as const,
             priority: 0.85,
             alternates: { languages: languages(`/services/${slug}`) },
+        }))
+    );
+
+    const sectorEntries = CORE_SECTOR_SLUGS.flatMap(slug =>
+        locales.map(locale => ({
+            url: localizedUrl(locale, `/sectors/${slug}`),
+            lastModified: now,
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+            alternates: { languages: languages(`/sectors/${slug}`) },
         }))
     );
 
@@ -90,5 +96,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }))
     );
 
-    return [...staticEntries, ...serviceEntries, ...caseStudyEntries, ...blogEntries, ...paperEntries];
+    return [...staticEntries, ...serviceEntries, ...sectorEntries, ...caseStudyEntries, ...blogEntries, ...paperEntries];
 }

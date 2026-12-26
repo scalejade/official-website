@@ -214,10 +214,13 @@ export async function getProject(slug: string): Promise<PublicProject | undefine
     }
 }
 
-/** The home-page highlight: the first featured project, else the first one. */
+/**
+ * The home-page highlight. Only a project someone deliberately marked as
+ * featured: that tick states the client has cleared the name, description and
+ * results for publication. Without one, the homepage shows its fictional example.
+ */
 export async function getFeaturedProject(): Promise<PublicProject | undefined> {
-    const all = await getAllProjects();
-    return all.find((p) => p.isFeatured) ?? all[0];
+    return (await getAllProjects()).find((p) => p.isFeatured);
 }
 
 /** Unredacted reads for authenticated API callers only. */

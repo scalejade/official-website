@@ -38,7 +38,7 @@ export async function GET() {
   <channel>
     <title>ScaleJade Insights</title>
     <link>${SITE_URL}/blog</link>
-    <description>News briefs and analysis on software, AI, data, cloud and ledger systems for regulated institutions in Indonesia, Singapore and APAC.</description>
+    <description>Engineering writing and news analysis from ScaleJade on enterprise systems, applied AI and data integration.</description>
     <language>en</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
 ${posts[0] ? `    <lastBuildDate>${new Date(posts[0].date).toUTCString()}</lastBuildDate>\n` : ''}${items}

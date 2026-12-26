@@ -6,6 +6,19 @@ export const SITE_URL = 'https://www.scalejade.com';
 
 export const DEFAULT_LOCALE = 'en';
 
+export type Locale = 'en' | 'id';
+
+/** Narrows a route param to a supported locale; anything else reads as English. */
+export function toLocale(locale: string): Locale {
+    return locale === 'id' ? 'id' : 'en';
+}
+
+/** Internal link for a locale-free path: '/services' -> '/id/services'. */
+export function localePath(locale: string, path = '/'): string {
+    if (locale === DEFAULT_LOCALE) return path || '/';
+    return path === '/' || path === '' ? `/${locale}` : `/${locale}${path}`;
+}
+
 /** `path` must start with '/' (or be '' for the home page). */
 export function localizedUrl(locale: string, path = ''): string {
     const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;

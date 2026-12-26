@@ -6,6 +6,11 @@ export function env(name: string): string | undefined {
     return read(name) ?? read(`NEXT_PUBLIC_${name}`);
 }
 
+/** The same, without the NEXT_PUBLIC_ fallback: for secrets that must never have a public name. */
+export function serverEnv(name: string): string | undefined {
+    return read(name);
+}
+
 function read(name: string): string | undefined {
     const raw = process.env[name];
     if (raw === undefined) return undefined;

@@ -3,42 +3,19 @@ import Link from 'next/link';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Metadata } from 'next';
 
-import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
+import { ArrowLink } from '@/components/ButtonLink';
+import { contactHref } from '@/lib/contact-link';
+import { SITE_URL as BASE, localePath, localizedUrl } from '@/lib/locale-url';
+import { pageMetadata } from '@/lib/metadata';
 import { getAllProjects, SECTORS, type Sector } from '@/data/projects';
 import { CoverSlideshow } from '@/components/CoverSlideshow';
 import { Pagination, PAGE_SIZE, paginate } from '@/components/Pagination';
 
 
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
-    const isId = locale === 'id';
-    const canonical = localizedUrl(locale, '/portfolio');
-
-    const title = isId ? 'Portofolio | ScaleJade' : 'Portfolio | ScaleJade';
-    const description = isId
-        ? 'Pilihan keterlibatan ScaleJade di sektor keuangan, energi, rekayasa, dan pendidikan — sistem yang dibangun untuk institusi teregulasi di Singapura dan Indonesia.'
-        : 'Selected ScaleJade engagements in finance, energy, engineering and education — systems built for regulated institutions in Singapore and Indonesia.';
-
-    return {
-        metadataBase: new URL(BASE),
-        title: { absolute: title },
-        description,
-        alternates: localeAlternates(locale, '/portfolio'),
-        openGraph: {
-            type: 'website',
-            url: canonical,
-            title,
-            description,
-            siteName: 'ScaleJade',
-            locale: isId ? 'id_ID' : 'en_US',
-            images: [{ url: `${BASE}/opengraph-image`, width: 1200, height: 630, alt: 'ScaleJade Portfolio' }],
-        },
-        twitter: { card: 'summary_large_image', title, description, images: [`${BASE}/opengraph-image`] },
-    };
+    const t = await getTranslations({ locale, namespace: 'Portfolio' });
+    return pageMetadata({ locale, path: '/portfolio', title: t('meta_title'), description: t('meta_description') });
 }
 
 export default async function PortfolioPage({
@@ -84,8 +61,8 @@ export default async function PortfolioPage({
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
                         "@type": "CollectionPage",
-                        "name": "ScaleJade Portfolio",
-                        "description": "Selected engagements for regulated institutions in Southeast Asia.",
+                        "name": t('meta_title'),
+                        "description": t('meta_description'),
                         "url": localizedUrl(locale, '/portfolio'),
                         "isPartOf": { "@id": `${BASE}/#website` },
                         "mainEntity": {
@@ -152,7 +129,10 @@ export default async function PortfolioPage({
             {/* 3. Engagements */}
             <section className="px-6 max-w-5xl mx-auto" aria-label={t('badge')}>
                 {projects.length === 0 ? (
-                    <p className="text-lg text-slate-700 leading-relaxed max-w-[62ch] border-t border-slate-200 pt-10">{t('none')}</p>
+                    <div className="border-t border-slate-200 pt-10">
+                        <p className="mb-6 text-lg text-slate-700 leading-relaxed max-w-[62ch]">{t('none')}</p>
+                        <ArrowLink href={`${localePath(locale)}#example`}>{t('none_cta')}</ArrowLink>
+                    </div>
                 ) : shown.length === 0 ? (
                     <p className="text-slate-700">{t('empty')}</p>
                 ) : (
@@ -238,7 +218,7 @@ export default async function PortfolioPage({
 
             {/* 4. Close — every listing page ends with a next step. */}
             <section className="px-6 max-w-5xl mx-auto mt-24" aria-labelledby="portfolio-cta-heading">
-                <div className="rounded-2xl bg-[var(--color-ink-900,#0f1a13)] p-10 md:p-14">
+                <div className="rounded-2xl bg-jade-deep p-10 md:p-14">
                     <h2 id="portfolio-cta-heading" className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4">
                         {t('cta_title')}
                     </h2>
@@ -246,7 +226,7 @@ export default async function PortfolioPage({
                         {t('cta_body')}
                     </p>
                     <Link
-                        href={`${prefix}/contact`}
+                        href={contactHref(locale, { from: '/portfolio' })}
                         className="inline-flex items-center gap-2 bg-white text-ink-900 font-medium px-6 py-3.5 rounded-[3px] hover:bg-scalejade-50 transition-colors"
                     >
                         {t('cta_button')}

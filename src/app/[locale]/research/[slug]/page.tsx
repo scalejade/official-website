@@ -99,7 +99,7 @@ export default async function PaperDetailPage({
                 </Link>
 
                 {/* Header */}
-                <motion.header initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+                <motion.header initial={false} animate={{ opacity: 1, y: 0 }}>
                     <div className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-scalejade-700">
                         {paper.topics.map((topic) => (
                             <span key={topic} className="rounded-full bg-scalejade-50 px-2.5 py-1">

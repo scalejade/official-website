@@ -130,7 +130,7 @@ export default async function BlogPage({
             {/* Hero — editorial, left-aligned (Citadel) */}
             <section className="px-6 max-w-6xl mx-auto mb-14 md:mb-20" aria-labelledby="blog-intro-heading">
                 <motion.span
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     className="block text-scalejade-600 text-xs font-semibold mb-6"
                 >
@@ -139,7 +139,7 @@ export default async function BlogPage({
 
                 <motion.h1
                     id="blog-intro-heading"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
                     className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 max-w-3xl mb-6"
@@ -148,7 +148,7 @@ export default async function BlogPage({
                 </motion.h1>
 
                 <motion.p
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
                     className="text-lg md:text-xl text-slate-500 font-light leading-relaxed max-w-2xl"
@@ -173,7 +173,7 @@ export default async function BlogPage({
             {isFirstPage && featured && (
             <section className="px-6 max-w-6xl mx-auto mb-4 md:mb-8" aria-label="Featured article">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="border-t-2 border-slate-900 pt-8 md:pt-10"
@@ -213,7 +213,7 @@ export default async function BlogPage({
                     {pageItems.map((post, idx) => (
                         <motion.article
                             key={post.slug}
-                            initial={{ opacity: 0, y: 16 }}
+                            initial={false}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.08 }}

@@ -35,25 +35,14 @@
      the rest of the page is still on white + `scalejade-600` until it does. */
   --color-paper:     #faf9f5;
   --color-jade-deep: #17332a;
+  /* The two records in the campaign example, from the LinkedIn artwork. */
+  --color-record-approved: #e2efe5;
+  --color-record-differs:  #f5e7da;
 
   --font-sans: var(--font-dm-sans), 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   /* Mono is used for spec lines — regulation names, sector eyebrows, labels.
      Small, uppercase, tight. Reads as an engineering firm rather than an agency. */
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Daftarkan nama animasinya di sini */
-  --animate-marquee: marquee 30s linear infinite;
-}
-
-/* Letakkan Keyframes di LUAR @theme */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    /* Geser tepat 50% agar looping menjadi sempurna tanpa jeda kosong */
-    transform: translateX(-50%);
-  }
 }
 
 /* Entrance reveal, applied as progressive enhancement.

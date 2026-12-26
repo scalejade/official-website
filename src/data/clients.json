@@ -2,36 +2,43 @@
   {
     "id": "bank-indonesia",
     "name": "Bank Indonesia",
-    "logo_url": "/logos/bank-indonesia.svg"
+    "logo_url": "/logos/bank-indonesia.svg",
+    "cleared": false
   },
   {
     "id": "sbmitb",
     "name": "SBM ITB",
-    "logo_url": "/logos/sbmitb.svg"
+    "logo_url": "/logos/sbmitb.svg",
+    "cleared": false
   },
   {
     "id": "bni",
     "name": "BNI",
-    "logo_url": "/logos/bni.svg"
+    "logo_url": "/logos/bni.svg",
+    "cleared": false
   },
   {
     "id": "finnova",
     "name": "Finnova",
-    "logo_url": "/logos/finnova.svg"
+    "logo_url": "/logos/finnova.svg",
+    "cleared": false
   },
   {
     "id": "smiths",
     "name": "SMITHS",
-    "logo_url": "/logos/smiths.svg"
+    "logo_url": "/logos/smiths.svg",
+    "cleared": false
   },
   {
     "id": "solaris",
     "name": "Solaris",
-    "logo_url": "/logos/solaris.svg"
+    "logo_url": "/logos/solaris.svg",
+    "cleared": false
   },
   {
     "id": "smu",
     "name": "SMU",
-    "logo_url": "/logos/smu.svg"
+    "logo_url": "/logos/smu.svg",
+    "cleared": false
   }
 ]

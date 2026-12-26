@@ -31,8 +31,8 @@ export async function generateMetadata({
 
     const title = isId ? 'Wawasan | ScaleJade' : 'Insights | ScaleJade';
     const description = isId
-        ? 'Tulisan teknik dan riset terapan dari tim ScaleJade — rekayasa perangkat lunak, AI, blockchain, dan infrastruktur untuk industri teregulasi.'
-        : 'Engineering writing and applied research from the ScaleJade team — software, AI, blockchain and infrastructure for regulated industries.';
+        ? 'Tulisan teknik dan riset terapan dari tim ScaleJade tentang sistem perusahaan, AI terapan, dan integrasi data.'
+        : 'Engineering writing and applied research from the ScaleJade team on enterprise systems, applied AI and data integration.';
 
     return {
         metadataBase: new URL(BASE),
@@ -130,8 +130,8 @@ export default async function InsightsPage({
                     </h1>
                     <p className="text-lg md:text-xl text-slate-700 leading-relaxed max-w-[62ch]">
                         {isId
-                            ? 'Tulisan teknik dan riset terapan dalam satu aliran. Kami bekerja secara terbuka, mengukur dengan jujur, dan mempublikasikan sistem yang tahan terhadap tuntutan nyata.'
-                            : 'Engineering writing and applied research in one stream. ScaleJade works in the open, measures honestly, and publishes systems that hold up under real-world demands.'}
+                            ? 'Tulisan teknik dan riset terapan dalam satu aliran. Kami menjelaskan metode yang dipakai serta batasan setiap hasilnya.'
+                            : 'Engineering writing and applied research in one stream. We describe the method and the limits of each result.'}
                     </p>
                 </div>
             </section>

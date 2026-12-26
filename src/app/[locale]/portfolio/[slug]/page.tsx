@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Metadata } from 'next';
 
+import { contactHref } from '@/lib/contact-link';
 import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
 import { getProject } from '@/data/projects';
 import { CORE_SECTORS } from '@/data/sectors';
@@ -164,7 +165,7 @@ export default async function CaseStudyPage({
             {/* 3. Outcomes, when measured; otherwise the engineering highlights. */}
             {(hasOutcomes || study.highlights.length > 0) && (
                 <section className="px-6 max-w-5xl mx-auto mb-20">
-                    <div className="rounded-2xl bg-[var(--color-ink-900,#0f1a13)] p-8 md:p-10">
+                    <div className="rounded-2xl bg-jade-deep p-8 md:p-10">
                         <h2 className="text-sm font-medium text-scalejade-400 mb-6">
                             {hasOutcomes ? t('outcomes') : t('metrics_header')}
                         </h2>
@@ -258,8 +259,6 @@ export default async function CaseStudyPage({
                             </figcaption>
                         </figure>
                     )}
-
-                    <p className="text-sm text-slate-600 leading-relaxed">{t('reference')}</p>
                 </div>
 
                 <aside className="space-y-10 text-sm">
@@ -323,8 +322,8 @@ export default async function CaseStudyPage({
                     </h2>
                     <p className="text-lg text-slate-700 leading-relaxed max-w-[56ch] mb-8">{t('cta_body')}</p>
                     <Link
-                        href={`${prefix}/contact`}
-                        className="inline-flex items-center gap-2 bg-scalejade-800 text-white font-medium px-6 py-3.5 rounded-[3px] hover:bg-scalejade-900 transition-colors"
+                        href={contactHref(locale, { from: `/portfolio/${slug}` })}
+                        className="inline-flex items-center gap-2 bg-jade-deep text-white font-medium px-6 py-3.5 rounded-[3px] hover:bg-ink-900 transition-colors"
                     >
                         {t('cta_button')}
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />

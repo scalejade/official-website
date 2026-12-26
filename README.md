@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ScaleJade website
 
-## Getting Started
+The public site at https://www.scalejade.com, in English (`/`) and Indonesian (`/id`), with a password-protected editor at `/admin`.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # fill in what you need
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks: `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change | Edit |
+|---|---|
+| Company name, contact email, tagline | `src/lib/company.ts` |
+| Service names, links and page copy, both languages | `src/data/services.ts` |
+| All other page copy | `src/messages/en.json` and `src/messages/id.json` (same keys in both) |
+| Privacy policy and terms | `src/data/legal.ts` |
+| Client names and logos | `src/data/clients.json`: a client appears only when `cleared` is `true` |
+| Homepage case study | `/admin`: "Featured on the home page". With none featured, the homepage shows a labelled fictional example |
 
-## Learn More
+## Enquiry form
 
-To learn more about Next.js, take a look at the following resources:
+`/contact` shows the form only when `CRM_INTAKE_ENABLED` is `true` and `CRM_INTAKE_URL` and `CRM_INTAKE_TOKEN` are set on the server. Otherwise visitors see the email address and the Calendly scheduler. To switch the form off, set `CRM_INTAKE_ENABLED` to anything else and redeploy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+An enquiry goes to the CRM's restricted intake, `POST /api/v1/intake/website/` (`src/lib/enquiry/receiver.ts`), with a token that opens nothing else. The CRM decides the source, the owner and the records it creates. Visitors see the success message only after a valid receipt. Contents are never logged.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Links to `/contact` carry the intent, the service and the page they came from (`src/lib/contact-link.ts`). The visitor can change the first two.
 
-## Deploy on Vercel
+Retries (`src/lib/enquiry/submit.ts`):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Every retry of one form reuses one submission id, so the CRM records it once.
+- When the result of an attempt is unknown, the next send replays that exact attempt first. If it had arrived, the visitor is told that later edits were not sent and can send them as a new enquiry.
+- Reloading the page starts a new enquiry.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`tests/fixtures/crm-intake.json` holds the CRM's published examples. Copy them again when the CRM's `docs/contract-fixtures.json` changes.
+
+`node tests/fake-services.mjs` starts a stand-in for the CRM and for the content database, for checking the site without real credentials or data. The header of that file lists the settings.
+
+## Analytics
+
+None is installed. If a tool is chosen, use these event names, with no personal data or enquiry text: `cta_click` (`origin`, `intent`), `partner_interest` (`origin`), `enquiry_submitted` (`intent`), `booking_open` (`origin`). A booking click is not a meeting; count qualified conversations and paid work in the CRM. Update the privacy policy before switching anything on.

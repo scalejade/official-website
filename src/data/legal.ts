@@ -1,12 +1,17 @@
-import { CONTACT_EMAIL, LEGAL_ENTITIES } from '@/lib/company';
+import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/company';
 
-// ⚠️  HAVE COUNSEL REVIEW BEFORE THIS SHIPS. The text below describes what the
-//     site actually does today (mailto form, Calendly embed, hosting logs,
-//     Unsplash images, a language cookie, no analytics). If any of that changes —
-//     a form backend, analytics, a CRM — this notice has to change with it.
-//     Still to confirm: retention periods, the Data Protection Officer contact
-//     (PDPA requires one to be published), registration numbers (UEN / NIB),
-//     and governing law for the Terms.
+// ⚠️  HAVE COUNSEL REVIEW BEFORE THIS SHIPS. The text describes what the site
+//     does: an enquiry form that records leads in the CRM (shown only when the
+//     receiver is configured), a Calendly embed, hosting logs, Unsplash images,
+//     a language cookie, no analytics. If any of that changes, change it too.
+//
+//     For owner review:
+//     - The Singapore company was removed because its incorporation is pending.
+//       The PDPA references stay: the site is offered to people in Singapore.
+//     - No Data Protection Officer is named, because none has been confirmed.
+//       Check whether UU PDP or the PDPA requires one, and publish the contact.
+//     - Retention periods, the registered address, the registration number (NIB)
+//       and the governing law for the Terms.
 
 export type LegalSection = {
     heading: string;
@@ -25,10 +30,7 @@ export type LegalDocument = {
     sections: LegalSection[];
 };
 
-const UPDATED = '2026-10-30';
-
-const SG_ADDRESS = '9 Raffles Place, #16-20 Republic Plaza II, Singapore 048619';
-const ID_ADDRESS = 'Kb. Melati, Tanah Abang, Jakarta Pusat 10230, Indonesia';
+const UPDATED = '2026-12-25';
 
 const privacyEn: LegalDocument = {
     title: 'Privacy Policy',
@@ -42,13 +44,13 @@ const privacyEn: LegalDocument = {
         {
             heading: 'Who we are',
             paragraphs: [
-                `ScaleJade operates through two companies. ${LEGAL_ENTITIES.sg}, ${SG_ADDRESS}, is responsible for personal data handled in connection with Singapore and the wider region. ${LEGAL_ENTITIES.id}, ${ID_ADDRESS}, is responsible for personal data handled in connection with Indonesia. In this policy, “ScaleJade”, “we” and “us” mean whichever of the two is handling your data.`,
+                `ScaleJade is operated by ${LEGAL_ENTITY}, a company in Indonesia. In this policy, “ScaleJade”, “we” and “us” mean that company.`,
             ],
         },
         {
             heading: 'What we collect',
             list: [
-                'Enquiries. When you use the contact form, your email application sends us your organisation name, email address and message. We receive whatever you choose to include.',
+                'Enquiries. When the contact form is available and you use it, we receive your email address, your description, the type of enquiry and anything you add about the service, your name, organisation, budget and timeline. We also receive the language of the form and which page of this site led you to it. The enquiry is recorded in our customer records. If you email us instead, we receive what you choose to include.',
                 'Call bookings. If you book a call, the scheduling provider (Calendly) collects your name, email address, the time you choose and any notes you add, and shares them with us.',
                 'Correspondence. Emails you send us and our replies.',
                 'Technical data. Our hosting provider records standard request data — IP address, approximate country, browser type, pages requested and time — to deliver and secure the site.',
@@ -59,7 +61,7 @@ const privacyEn: LegalDocument = {
         {
             heading: 'Why we use it',
             list: [
-                'To reply to your enquiry and arrange the conversation you asked for.',
+                'To reply to your enquiry, keep a record of it and arrange the conversation you asked for.',
                 'To assess and prepare a potential engagement, at your request.',
                 'To operate, secure and troubleshoot the website.',
                 'To meet our legal obligations.',
@@ -76,7 +78,7 @@ const privacyEn: LegalDocument = {
         {
             heading: 'Who we share it with',
             paragraphs: [
-                'We share personal data only with service providers who help us run the site and our communication — hosting, email and scheduling — and only for those purposes, or where the law requires it. Some of these providers process data outside Indonesia and Singapore. Where that happens we rely on the safeguards UU PDP and the PDPA require, including contractual protections comparable to the standard of those laws.',
+                'We share personal data only with service providers who help us run the site and our communication — hosting, email, customer records and scheduling — and only for those purposes, or where the law requires it. Some of these providers process data outside Indonesia and Singapore. Where that happens we rely on the safeguards UU PDP and the PDPA require, including contractual protections comparable to the standard of those laws.',
             ],
         },
         {
@@ -105,7 +107,7 @@ const privacyEn: LegalDocument = {
         {
             heading: 'Contact us',
             paragraphs: [
-                `Send requests or questions to ${CONTACT_EMAIL} with the subject line “Personal data request”, for the attention of our Data Protection Officer. We reply within the time UU PDP and the PDPA allow. If you are not satisfied with our answer, you may complain to the Personal Data Protection Commission in Singapore or to the competent authority in Indonesia.`,
+                `Send requests or questions to ${CONTACT_EMAIL} with the subject line “Personal data request”. We reply within the time UU PDP and the PDPA allow. If you are not satisfied with our answer, you may complain to the Personal Data Protection Commission in Singapore or to the competent authority in Indonesia.`,
             ],
         },
         {
@@ -129,13 +131,13 @@ const privacyId: LegalDocument = {
         {
             heading: 'Siapa kami',
             paragraphs: [
-                `ScaleJade beroperasi melalui dua perusahaan. ${LEGAL_ENTITIES.sg}, ${SG_ADDRESS}, bertanggung jawab atas data pribadi yang diproses terkait Singapura dan kawasan regional. ${LEGAL_ENTITIES.id}, ${ID_ADDRESS}, bertanggung jawab atas data pribadi yang diproses terkait Indonesia. Dalam kebijakan ini, “ScaleJade” dan “kami” berarti perusahaan mana pun yang memproses data Anda.`,
+                `ScaleJade dioperasikan oleh ${LEGAL_ENTITY}, perusahaan di Indonesia. Dalam kebijakan ini, “ScaleJade” dan “kami” berarti perusahaan tersebut.`,
             ],
         },
         {
             heading: 'Data yang kami kumpulkan',
             list: [
-                'Pertanyaan. Saat Anda menggunakan formulir kontak, aplikasi email Anda mengirimkan nama organisasi, alamat email, dan pesan Anda kepada kami. Kami menerima apa pun yang Anda pilih untuk dicantumkan.',
+                'Pertanyaan. Saat formulir kontak tersedia dan Anda menggunakannya, kami menerima alamat email, penjelasan, jenis pertanyaan, serta layanan, nama, organisasi, anggaran, dan waktu pelaksanaan bila Anda mengisinya. Kami juga menerima bahasa formulir dan halaman situs ini yang mengarahkan Anda ke sana. Pertanyaan tersebut dicatat dalam data pelanggan kami. Jika Anda mengirim email, kami menerima apa pun yang Anda pilih untuk dicantumkan.',
                 'Pemesanan panggilan. Jika Anda memesan panggilan, penyedia penjadwalan (Calendly) mengumpulkan nama, alamat email, waktu yang Anda pilih, dan catatan yang Anda tambahkan, lalu membagikannya kepada kami.',
                 'Korespondensi. Email yang Anda kirim kepada kami dan balasan kami.',
                 'Data teknis. Penyedia hosting kami mencatat data permintaan standar — alamat IP, perkiraan negara, jenis peramban, halaman yang diminta, dan waktu — untuk menyajikan dan mengamankan situs.',
@@ -146,7 +148,7 @@ const privacyId: LegalDocument = {
         {
             heading: 'Untuk apa kami menggunakannya',
             list: [
-                'Untuk membalas pertanyaan Anda dan mengatur percakapan yang Anda minta.',
+                'Untuk membalas dan mencatat pertanyaan Anda, serta mengatur percakapan yang Anda minta.',
                 'Untuk menilai dan menyiapkan calon keterlibatan, atas permintaan Anda.',
                 'Untuk mengoperasikan, mengamankan, dan memperbaiki situs web.',
                 'Untuk memenuhi kewajiban hukum kami.',
@@ -163,7 +165,7 @@ const privacyId: LegalDocument = {
         {
             heading: 'Dengan siapa kami membagikannya',
             paragraphs: [
-                'Kami hanya membagikan data pribadi kepada penyedia layanan yang membantu kami menjalankan situs dan komunikasi — hosting, email, dan penjadwalan — dan hanya untuk tujuan tersebut, atau apabila diwajibkan oleh hukum. Sebagian penyedia ini memproses data di luar Indonesia dan Singapura. Dalam hal tersebut, kami menerapkan pelindungan yang disyaratkan UU PDP dan PDPA, termasuk perlindungan kontraktual yang setara dengan standar kedua undang-undang tersebut.',
+                'Kami hanya membagikan data pribadi kepada penyedia layanan yang membantu kami menjalankan situs dan komunikasi — hosting, email, data pelanggan, dan penjadwalan — dan hanya untuk tujuan tersebut, atau apabila diwajibkan oleh hukum. Sebagian penyedia ini memproses data di luar Indonesia dan Singapura. Dalam hal tersebut, kami menerapkan pelindungan yang disyaratkan UU PDP dan PDPA, termasuk perlindungan kontraktual yang setara dengan standar kedua undang-undang tersebut.',
             ],
         },
         {
@@ -192,7 +194,7 @@ const privacyId: LegalDocument = {
         {
             heading: 'Hubungi kami',
             paragraphs: [
-                `Kirim permintaan atau pertanyaan ke ${CONTACT_EMAIL} dengan subjek “Permintaan data pribadi”, ditujukan kepada Pejabat Pelindungan Data Pribadi kami. Kami akan membalas dalam jangka waktu yang diatur UU PDP dan PDPA. Jika Anda tidak puas dengan tanggapan kami, Anda dapat mengajukan pengaduan kepada otoritas yang berwenang di Indonesia atau kepada Personal Data Protection Commission di Singapura.`,
+                `Kirim permintaan atau pertanyaan ke ${CONTACT_EMAIL} dengan subjek “Permintaan data pribadi”. Kami akan membalas dalam jangka waktu yang diatur UU PDP dan PDPA. Jika Anda tidak puas dengan tanggapan kami, Anda dapat mengajukan pengaduan kepada otoritas yang berwenang di Indonesia atau kepada Personal Data Protection Commission di Singapura.`,
             ],
         },
         {
@@ -209,7 +211,7 @@ const termsEn: LegalDocument = {
     description: 'The terms that apply when you use scalejade.com.',
     updatedLabel: 'Last updated',
     updated: UPDATED,
-    intro: `These terms apply to your use of scalejade.com, operated by ${LEGAL_ENTITIES.sg} and ${LEGAL_ENTITIES.id}. By using the site you accept them. They do not govern client engagements — each engagement is governed by its own signed agreement.`,
+    intro: `These terms apply to your use of scalejade.com, operated by ${LEGAL_ENTITY}. By using the site you accept them. They do not govern client engagements — each engagement is governed by its own signed agreement.`,
     sections: [
         {
             heading: 'Information on this site',
@@ -260,7 +262,7 @@ const termsId: LegalDocument = {
     description: 'Ketentuan yang berlaku saat Anda menggunakan scalejade.com.',
     updatedLabel: 'Terakhir diperbarui',
     updated: UPDATED,
-    intro: `Ketentuan ini berlaku atas penggunaan Anda terhadap scalejade.com, yang dioperasikan oleh ${LEGAL_ENTITIES.sg} dan ${LEGAL_ENTITIES.id}. Dengan menggunakan situs ini, Anda menyetujuinya. Ketentuan ini tidak mengatur keterlibatan klien — setiap keterlibatan diatur oleh perjanjian tertulisnya sendiri.`,
+    intro: `Ketentuan ini berlaku atas penggunaan Anda terhadap scalejade.com, yang dioperasikan oleh ${LEGAL_ENTITY}. Dengan menggunakan situs ini, Anda menyetujuinya. Ketentuan ini tidak mengatur keterlibatan klien — setiap keterlibatan diatur oleh perjanjian tertulisnya sendiri.`,
     sections: [
         {
             heading: 'Informasi di situs ini',

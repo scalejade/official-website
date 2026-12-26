@@ -24,6 +24,7 @@ export default function middleware(request: NextRequest) {
 
 export const config = {
   // Skip all paths that should not be internationalized. /admin is English-only
-  // and has its own root layout (src/app/admin).
-  matcher: ['/((?!api|admin|_next|.*\\..*).*)']
+  // and has its own root layout (src/app/admin). The social card has no file
+  // extension, so it is named here; without this it is rewritten and returns 404.
+  matcher: ['/((?!api|admin|_next|opengraph-image|.*\\..*).*)']
 };

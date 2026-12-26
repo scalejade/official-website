@@ -7,6 +7,7 @@ import * as motion from "framer-motion/client";
 import { ArrowRight, ChevronRight, Share2, Mail } from 'lucide-react';
 import { Metadata } from 'next';
 import { getAllPosts, getPostBySlug, getCoverImage } from '@/data/blog';
+import { contactHref } from '@/lib/contact-link';
 import { SITE_URL as BASE, localizedUrl } from '@/lib/locale-url';
 
 // Posts arrive through /api/posts at any time (the daily agent), so this page
@@ -174,7 +175,7 @@ export default async function BlogPostPage({
 
                         {/* Overlapping white title card (bottom-left) */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={false}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5 }}
                             className="relative md:absolute md:bottom-0 md:left-0 bg-white md:max-w-3xl lg:max-w-4xl md:pt-8 md:pr-12 mt-6 md:mt-0"
@@ -232,7 +233,7 @@ export default async function BlogPostPage({
                     {post.sections.map((section, idx) => (
                         <motion.section
                             key={idx}
-                            initial={{ opacity: 0, y: 16 }}
+                            initial={false}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             className="mb-12"
@@ -286,7 +287,7 @@ export default async function BlogPostPage({
                         {locale === 'id' ? 'Punya proyek yang perlu dibangun dengan benar?' : 'Have something that needs to be built properly?'}
                     </p>
                     <Link
-                        href={`${locale === 'en' ? '' : `/${locale}`}/contact`}
+                        href={contactHref(locale, { from: `/blog/${slug}` })}
                         className="inline-flex items-center justify-center gap-2 bg-white text-scalejade-900 hover:bg-slate-100 px-7 py-3.5 rounded-md font-semibold transition-all w-full sm:w-auto md:shrink-0"
                     >
                         {locale === 'id' ? 'Mulai Percakapan' : 'Start a Conversation'}

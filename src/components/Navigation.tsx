@@ -1,24 +1,25 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { Suspense, useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Menu, X } from 'lucide-react';
+
+import { CONTACT_EMAIL } from '@/lib/company';
+import { contactQuery } from '@/lib/contact-link';
 
 /**
  * Locale-free hrefs. The active-state check and the language toggle both work
  * on the locale-stripped path, so these are the canonical shapes.
- *
- * `work` points at /portfolio, the existing (previously unlinked) route. When
- * /work ships, change it here and 301 /portfolio.
+ * The routes are older than the labels: Work is /portfolio, Industries /sectors.
  */
 const NAV = [
     { key: 'services', href: '/services' },
-    { key: 'sectors', href: '/sectors' },
     { key: 'work', href: '/portfolio' },
-    { key: 'insights', href: '/insights' },
+    { key: 'industries', href: '/sectors' },
+    { key: 'partners', href: '/partners' },
     { key: 'about', href: '/about' },
 ] as const;
 
@@ -118,11 +119,11 @@ export function Navigation({ locale }: { locale: string }) {
             </a>
 
             <header
-                className={`sticky top-0 z-50 w-full border-t-2 border-t-ink-900 border-b border-b-line bg-canvas transition-[height] duration-200 ${
+                className={`sticky top-0 z-50 w-full border-t-2 border-t-ink-900 border-b border-b-line bg-canvas px-6 transition-[height] duration-200 ${
                     scrolled ? 'h-16' : 'h-[72px]'
                 }`}
             >
-                <div className="mx-auto flex h-full max-w-7xl items-center gap-10 px-6">
+                <div className="mx-auto flex h-full max-w-7xl items-center gap-10">
                     <Link
                         href={prefix || '/'}
                         className="shrink-0 transition-opacity hover:opacity-80"
@@ -142,7 +143,7 @@ export function Navigation({ locale }: { locale: string }) {
                         viewport — it scales as items are added and never collides.
                         Labels are sans sentence case; mono is reserved for the
                         utility cluster (SG · ID, EN / ID) and spec lines elsewhere. */}
-                    <nav className="hidden h-full items-center gap-7 md:flex" aria-label={t('main_label')}>
+                    <nav className="hidden h-full items-center gap-7 lg:flex" aria-label={t('main_label')}>
                         {NAV.map(({ key, href }) => {
                             const active = isActive(href);
                             return (
@@ -165,11 +166,11 @@ export function Navigation({ locale }: { locale: string }) {
                     <div className="ml-auto flex items-center gap-4">
                         <LanguageToggle pathname={pathname} label={t('language')} />
 
-                        <span className="hidden h-4 w-px bg-line md:block" aria-hidden="true" />
+                        <span className="hidden h-4 w-px bg-line lg:block" aria-hidden="true" />
 
                         <Link
                             href={`${prefix}/contact`}
-                            className="hidden rounded-[3px] bg-scalejade-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-scalejade-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scalejade-600 md:block"
+                            className="hidden whitespace-nowrap rounded-[3px] bg-jade-deep px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scalejade-600 lg:block"
                         >
                             {t('cta')}
                         </Link>
@@ -181,7 +182,7 @@ export function Navigation({ locale }: { locale: string }) {
                             aria-label={t('menu_open')}
                             aria-expanded={open}
                             aria-controls="mobile-nav"
-                            className="-mr-2 grid h-11 w-11 place-items-center rounded-[3px] text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scalejade-600 md:hidden"
+                            className="-mr-2 grid h-11 w-11 place-items-center rounded-[3px] text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scalejade-600 lg:hidden"
                         >
                             <Menu className="h-5 w-5" aria-hidden="true" />
                         </button>
@@ -197,7 +198,7 @@ export function Navigation({ locale }: { locale: string }) {
                     role="dialog"
                     aria-modal="true"
                     aria-label={t('main_label')}
-                    className="overlay-in fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-ink-900 md:hidden"
+                    className="overlay-in fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-ink-900 lg:hidden"
                 >
                     <div className="flex h-[72px] shrink-0 items-center justify-between px-6">
                         <Image
@@ -219,20 +220,17 @@ export function Navigation({ locale }: { locale: string }) {
                     </div>
 
                     <nav className="flex flex-col px-6 pt-4" aria-label={t('main_label')}>
-                        {NAV.map(({ key, href }, index) => {
+                        {NAV.map(({ key, href }) => {
                             const active = isActive(href);
                             return (
                                 <Link
                                     key={key}
                                     href={`${prefix}${href}`}
                                     aria-current={active ? 'page' : undefined}
-                                    className={`flex items-baseline gap-4 border-b border-scalejade-800 py-5 text-[28px] font-semibold tracking-tight transition-colors ${
+                                    className={`border-b border-scalejade-800 py-4 text-[26px] font-semibold tracking-tight transition-colors ${
                                         active ? 'text-scalejade-400' : 'text-scalejade-100'
                                     }`}
                                 >
-                                    <span className="text-sm text-scalejade-400" aria-hidden="true">
-                                        {String(index + 1).padStart(2, '0')}
-                                    </span>
                                     {t(key)}
                                 </Link>
                             );
@@ -248,10 +246,10 @@ export function Navigation({ locale }: { locale: string }) {
                         </Link>
                         <LanguageToggle pathname={pathname} label={t('language')} tone="dark" />
                         <a
-                            href="mailto:teams@scalejade.com"
-                            className="block text-xs text-scalejade-400"
+                            href={`mailto:${CONTACT_EMAIL}`}
+                            className="block text-sm text-scalejade-200"
                         >
-                            teams@scalejade.com
+                            {CONTACT_EMAIL}
                         </a>
                     </div>
                 </div>
@@ -268,15 +266,27 @@ export function Navigation({ locale }: { locale: string }) {
  * their own — a box beside the CTA read as a form control, and a slash between
  * two greys gave neither one enough contrast to look selected.
  */
-function LanguageToggle({
-    pathname,
-    label,
-    tone = 'light',
-}: {
-    pathname: string;
-    label: string;
-    tone?: 'light' | 'dark';
-}) {
+type ToggleProps = { pathname: string; label: string; tone?: 'light' | 'dark' };
+
+/** Reading the query suspends on static pages, so they first render without it. */
+function LanguageToggle(props: ToggleProps) {
+    return (
+        <Suspense fallback={<LanguageLinks {...props} query="" />}>
+            <LanguageLinksWithContext {...props} />
+        </Suspense>
+    );
+}
+
+/** Switching language on /contact keeps the enquiry's context: intent, service, origin. */
+function LanguageLinksWithContext(props: ToggleProps) {
+    const params = useSearchParams();
+    const query = stripLocale(props.pathname) === '/contact'
+        ? contactQuery({ intent: params.get('intent'), service: params.get('service'), from: params.get('from') })
+        : '';
+    return <LanguageLinks {...props} query={query} />;
+}
+
+function LanguageLinks({ pathname, label, tone = 'light', query }: ToggleProps & { query: string }) {
     const isId = pathname === '/id' || pathname.startsWith('/id/');
     const stripped = stripLocale(pathname);
 
@@ -292,14 +302,14 @@ function LanguageToggle({
                 : 'font-semibold text-ink-900';
         }
         return tone === 'dark'
-            ? 'font-normal lowercase text-scalejade-100/50 hover:text-white'
+            ? 'font-normal lowercase text-scalejade-100/75 hover:text-white'
             : 'font-normal lowercase text-ink-500 hover:text-ink-900';
     };
 
     return (
         <div className="flex items-center gap-3" role="group" aria-label={label}>
             <Link
-                href={stripped}
+                href={`${stripped}${query}`}
                 hrefLang="en"
                 aria-current={!isId ? 'true' : undefined}
                 className={`${base} ${ring} ${state(!isId)}`}
@@ -307,7 +317,7 @@ function LanguageToggle({
                 en
             </Link>
             <Link
-                href={stripped === '/' ? '/id' : `/id${stripped}`}
+                href={`${stripped === '/' ? '/id' : `/id${stripped}`}${query}`}
                 hrefLang="id"
                 aria-current={isId ? 'true' : undefined}
                 className={`${base} ${ring} ${state(isId)}`}

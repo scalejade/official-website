@@ -1,419 +1,281 @@
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
-import * as motion from "framer-motion/client";
-import { ArrowRight, Code2, Cpu, ShieldCheck, CloudCog, BarChart3 } from 'lucide-react';
 import { Metadata } from 'next';
 
-import { TrustSection } from '@/components/TrustSection';
-import { CORE_SECTORS } from '@/data/sectors';
-import { getAllPapers } from '@/data/papers';
-import { getFeaturedProject } from '@/data/projects';
+import { ArrowLink, ButtonLink } from '@/components/ButtonLink';
+import { CampaignExample } from '@/components/CampaignExample';
+import { LineMotif } from '@/components/LineMotif';
+import { getFeaturedProject, type PublicProject } from '@/data/projects';
+import { getServices, getSupportingCapabilities } from '@/data/services';
+import { CONTACT_EMAIL } from '@/lib/company';
+import { contactHref } from '@/lib/contact-link';
+import { localePath, toLocale } from '@/lib/locale-url';
+import { pageMetadata } from '@/lib/metadata';
 
-import { SITE_URL as BASE, localizedUrl, localeAlternates } from '@/lib/locale-url';
+type Item = { title: string; body: string };
+type Problem = { title: string; before: string; after: string };
 
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
-    const isId = locale === 'id';
-    const canonical = localizedUrl(locale, '');
-
-    const title = isId
-        ? 'ScaleJade - Rekayasa Software & AI untuk Institusi Teregulasi'
-        : 'ScaleJade - Software & AI Engineering for Regulated Institutions';
-    const description = isId
-        ? 'ScaleJade membangun dan mengoperasikan software, AI, data, dan cloud untuk bank, universitas, dan institusi publik di Singapura dan Indonesia.'
-        : 'ScaleJade builds and runs software, AI, data and cloud systems for banks, universities and public institutions in Singapore and Indonesia.';
-
-    return {
-        metadataBase: new URL(BASE),
-        title: { absolute: title },
-        description,
-        alternates: localeAlternates(locale, ''),
-        openGraph: {
-            type: 'website',
-            url: canonical,
-            title,
-            description,
-            siteName: 'ScaleJade',
-            locale: isId ? 'id_ID' : 'en_US',
-            alternateLocale: isId ? 'en_US' : 'id_ID',
-            images: [{ url: `${BASE}/opengraph-image`, width: 1200, height: 630, alt: 'ScaleJade — Built to perform, built to last.' }],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title,
-            description,
-            images: [`${BASE}/opengraph-image`],
-        },
-    };
+    const t = await getTranslations({ locale, namespace: 'Hero' });
+    return pageMetadata({ locale, path: '', title: `ScaleJade | ${t('title').replace(/\.$/, '')}`, description: t('subtitle') });
 }
 
-export default async function HomePage({
-    params,
-}: {
-    params: Promise<{ locale: string }>;
-}) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
-    const prefix = locale === 'en' ? '' : `/${locale}`;
+    const lang = toLocale(locale);
+    const to = (path: string) => localePath(locale, path);
 
     const t = await getTranslations({ locale, namespace: 'Hero' });
-    const c = await getTranslations({ locale, namespace: 'Capabilities' });
     const h = await getTranslations({ locale, namespace: 'Home' });
-    const sectorNames = await getTranslations({ locale, namespace: 'Sectors' });
-    const p = await getTranslations({ locale, namespace: 'Portfolio' });
 
-    const problems = h.raw('problems.items') as { title: string; body: string }[];
+    const featured = await getFeaturedProject();
+    const services = getServices(lang);
+    const supporting = getSupportingCapabilities(lang);
+    const problems = h.raw('problems.items') as Problem[];
+    const shapes = h.raw('process.shapes') as Item[];
+    const terms = h.raw('process.terms') as Item[];
 
-    // One case study, not a portfolio. It is the answer to the fear stated
-    // directly above it — that is what makes proof land structurally.
-    const highlight = await getFeaturedProject();
-
-    const papers = (await getAllPapers()).slice(0, 3);
-
-    const flagship = [
-        { id: 'software', icon: Code2, title: c('software_title'), desc: c('software_desc'), link: c('software_link'), slug: 'software-engineering' },
-        { id: 'ai',       icon: Cpu,   title: c('ai_title'),       desc: c('ai_desc'),       link: c('ai_link'),       slug: 'artificial-intelligence' },
-        { id: 'data',     icon: BarChart3, title: c('data_title'), desc: c('data_desc'),     link: c('data_link'),     slug: 'data-analytics' },
-    ];
-
-    const supporting = [
-        { id: 'cloud',      icon: CloudCog,    title: c('cloud_title'),      desc: c('cloud_desc'),      link: c('cloud_link'),      slug: 'cloud-infrastructure' },
-        { id: 'blockchain', icon: ShieldCheck, title: c('blockchain_title'), desc: c('blockchain_desc'), link: c('blockchain_link'), slug: 'blockchain' },
-    ];
+    // Professional services has no page of its own, so it carries no link.
+    const industries = [
+        { key: 'public', href: '/sectors/public-sector' },
+        { key: 'education', href: '/sectors/education-research' },
+        { key: 'professional', href: null },
+        { key: 'technology', href: '/partners' },
+    ] as const;
 
     return (
-        <main className="min-h-screen bg-canvas text-slate-900 selection:bg-scalejade-600 selection:text-white">
-            {/* Organization + WebSite JSON-LD lives once, in the locale layout.
-                A second Organization block here declared a different url and an
-                addressLocality of "Global", which told retrieval systems there
-                might be two companies. Entity resolution needs exactly one. */}
-
-            {/* Hero Section
-
-                Left-aligned and bounded, not centred inside a full-viewport box.
-                Fixed padding (7rem/9rem) is sized so the top edge of the problems
-                section clears the fold — that cut line is what prompts the scroll.
-                See Hero Review v2 §2.1–2.3. */}
-            <section className="relative bg-paper pt-24 pb-28 md:pt-28 md:pb-36">
-                {/* The hero is rendered visible in SSR and animated with CSS only.
-                    Framer's `initial` prop inlined style="opacity:0" into the server HTML,
-                    so the hero was blank without JS and hurt LCP. */}
-                {/* max-w-7xl, matching the header's container: the eyebrow's left
-                    edge has to land on the logo's, or the hero reads as inset. The
-                    measure is held by the 26ch/54ch caps, not by this width. */}
-                <div className="max-w-7xl mx-auto px-6">
-                    {/* Mono eyebrow, no pill and no status dot — the pill reads as a
-                        SaaS status page; the mono line reads as an engineering firm.
-                        The short jade rule is the only brand mark above the headline;
-                        it does the work the pill was doing, without the SaaS tic. */}
-                    <div className="reveal">
-                        <span aria-hidden className="block h-[2px] w-10 bg-scalejade-600" />
-                        <p className="mt-5 text-sm font-medium text-ink-500">
-                            {t('badge')}
-                        </p>
-                    </div>
-
-                    {/* 26ch plus `text-wrap: balance` breaks this into two balanced
-                        lines instead of three ragged ones with a one-word orphan.
-                        Weight 600, capped near 64px: confident, not shouting. */}
-                    <h1 className="reveal reveal-delay-1 mt-7 text-[clamp(2.5rem,4.2vw+1rem,4rem)] font-semibold leading-[1.04] tracking-[-0.022em] text-ink-950 max-w-[26ch] text-balance">
+        <div className="bg-canvas text-ink-950 selection:bg-scalejade-600 selection:text-white">
+            {/* Everything here is visible in the server HTML. The entrance is
+                CSS only, so the hero never waits for JavaScript. */}
+            <section className="relative overflow-hidden bg-paper px-6 pb-20 pt-20 md:pb-32 md:pt-28">
+                <LineMotif className="pointer-events-none absolute -right-24 top-0 hidden h-full w-auto lg:block" />
+                <div className="relative mx-auto max-w-7xl">
+                    <p className="reveal text-sm font-medium text-ink-700">{t('badge')}</p>
+                    <h1 className="reveal reveal-delay-1 mt-6 max-w-[20ch] text-[clamp(2.25rem,4.2vw+1rem,4rem)] font-semibold leading-[1.06] tracking-[-0.022em] text-ink-950 text-balance">
                         {t('title')}
                     </h1>
-
-                    {/* The name is set in jade so it reads as the brand rather than
-                        as another word in the sentence. It stays inside the string via
-                        a <brand> tag, so both locales keep the emphasis in the right
-                        place — Indonesian puts the name at a different offset. */}
-                    <p className="reveal reveal-delay-2 mt-6 text-[clamp(1.0625rem,0.6vw+0.9rem,1.25rem)] font-normal leading-[1.6] text-ink-700 max-w-[54ch]">
-                        {t.rich('subtitle', {
-                            brand: (chunks) => (
-                                <span className="font-medium text-scalejade-800">{chunks}</span>
-                            ),
-                        })}
+                    <p className="reveal reveal-delay-2 mt-6 max-w-[56ch] text-[clamp(1.0625rem,0.6vw+0.9rem,1.25rem)] leading-[1.6] text-ink-700">
+                        {t('subtitle')}
                     </p>
-
-                    <div className="reveal reveal-delay-3 mt-10 flex flex-col sm:flex-row gap-3">
-                        <Link
-                            href={`${prefix}/services`}
-                            className="group bg-jade-deep hover:bg-ink-900 text-white px-6 py-3.5 rounded-[3px] text-[0.9375rem] font-medium transition-colors flex items-center justify-center gap-2"
-                        >
-                            {t('cta_primary')}
-                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                        </Link>
-
-                        {/* An outline, not a pale grey fill — a filled grey box beside a
-                            solid primary reads as disabled rather than as an alternative. */}
-                        <Link
-                            href={`${prefix}/contact`}
-                            className="text-ink-950 border border-ink-950/[0.18] hover:border-ink-950/40 px-6 py-3.5 rounded-[3px] text-[0.9375rem] font-medium transition-colors flex items-center justify-center"
-                        >
-                            {t('cta_secondary')}
-                        </Link>
+                    <div className="reveal reveal-delay-3 mt-10 flex flex-col gap-3 sm:flex-row">
+                        <ButtonLink href={contactHref(locale, { from: '/' })}>{t('cta_primary')}</ButtonLink>
+                        <ButtonLink href={featured ? to('/portfolio') : '#example'} tone="outline" arrow={false}>
+                            {featured ? t('cta_work') : t('cta_example')}
+                        </ButtonLink>
                     </div>
                 </div>
             </section>
 
+            {featured ? <FeaturedWork project={featured} locale={locale} /> : <CampaignExample locale={locale} />}
 
-            {/* 2. Three problems, in the reader's voice. Each heading states the
-                reader's situation as fact; each body names the mechanism under
-                the obvious symptom; ScaleJade appears last, in one short clause.
-                This sits before any proof, per the reference teardown. */}
-            <section className="px-6 py-16 md:py-24">
-                <div className="max-w-5xl mx-auto grid grid-cols-1 gap-14 md:gap-20">
-                    {problems.map((problem) => (
-                        <article key={problem.title} className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16">
-                            {/* An H2, like Zuhlke's. Reading only the H1 and H2s
-                                top to bottom should describe the reader's world. */}
-                            <h2 className="text-2xl md:text-[28px] font-semibold text-slate-900 tracking-tight leading-[1.15]">
-                                {problem.title}
-                            </h2>
-                            <p className="text-base md:text-lg text-slate-700 leading-relaxed max-w-[62ch]">
-                                {problem.body}
-                            </p>
-                        </article>
-                    ))}
+            {/* Services */}
+            <section className="border-t border-line bg-paper px-6 py-16 md:py-24" aria-labelledby="services-heading">
+                <div className="mx-auto max-w-7xl">
+                    <SectionHeading id="services-heading" label={h('services.label')} title={h('services.title')} />
+                    <ul className="mt-12 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+                        {services.map((service) => (
+                            <li key={service.slug} className="border-t border-ink-950/15 py-8">
+                                <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{service.name}</h3>
+                                <p className="mb-5 mt-3 max-w-[52ch] leading-relaxed text-ink-700">{service.summary}</p>
+                                <ArrowLink href={to(service.href)}>
+                                    {h('services.more')}
+                                    <span className="sr-only">: {service.name}</span>
+                                </ArrowLink>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="mt-4 border-t border-ink-950/15 pt-6 text-sm text-ink-700">
+                        {h('services.supporting')}:{' '}
+                        {supporting.map((item, index) => (
+                            <span key={item.slug}>
+                                {index > 0 && ' · '}
+                                <a href={to(item.href)} className="font-medium text-scalejade-800 underline underline-offset-4 hover:text-scalejade-600">
+                                    {item.name}
+                                </a>
+                            </span>
+                        ))}
+                    </p>
                 </div>
             </section>
 
-            {/* 3. The fear, stated — then evidence produced against it. */}
-            <section className="bg-[var(--color-ink-900,#0f1a13)] px-6 py-16 md:py-24" aria-labelledby="proof-heading">
-                <div className="max-w-5xl mx-auto">
-                    <h2 id="proof-heading" className="text-3xl md:text-5xl font-semibold text-white tracking-tight leading-[1.1] mb-6 max-w-[20ch]">
-                        {h('proof.title')}
-                    </h2>
-                    <p className="text-lg text-scalejade-100/85 leading-relaxed max-w-[62ch] mb-12">
-                        {h('proof.body')}
-                    </p>
-
-                    {highlight && (
-                    <>
-                    <div className="rounded-2xl border border-white/15 p-8 md:p-10">
-                        <p className="text-sm font-medium text-scalejade-400 mb-4">
-                            {h('proof.label')}
-                        </p>
-                        <h3 className="text-2xl md:text-3xl font-semibold text-white tracking-tight mb-3">
-                            {highlight.title}
-                        </h3>
-                        <p className="text-sm text-scalejade-100/85 leading-relaxed max-w-[70ch] mb-8">
-                            {highlight.summary}
-                        </p>
-                        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-white/15 pt-8">
-                            {highlight.highlights.map((metric) => (
-                                <div key={metric}>
-                                    <dt className="sr-only">{highlight.clientClassification}</dt>
-                                    <dd className="text-sm font-medium text-white">{metric}</dd>
+            {/* Problems, before and after */}
+            <section className="border-t border-line px-6 py-16 md:py-24" aria-labelledby="problems-heading">
+                <div className="mx-auto max-w-7xl">
+                    <SectionHeading id="problems-heading" label={h('problems.label')} title={h('problems.title')} />
+                    <div className="mt-12">
+                        {problems.map((problem) => (
+                            <article key={problem.title} className="grid grid-cols-1 gap-6 border-t border-line py-8 md:grid-cols-3 md:gap-12 md:py-10">
+                                <h3 className="text-xl font-semibold leading-snug tracking-tight">{problem.title}</h3>
+                                <div>
+                                    <p className="text-sm font-semibold text-ink-500">{h('problems.before')}</p>
+                                    <p className="mt-2 leading-relaxed text-ink-700">{problem.before}</p>
                                 </div>
+                                <div>
+                                    <p className="text-sm font-semibold text-scalejade-700">{h('problems.after')}</p>
+                                    <p className="mt-2 leading-relaxed text-ink-950">{problem.after}</p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Industries: financial services leads, the rest follow. */}
+            <section className="border-t border-line bg-paper px-6 py-16 md:py-24" aria-labelledby="industries-heading">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
+                    <div>
+                        <SectionHeading id="industries-heading" label={h('industries.label')} title={h('industries.title')} />
+                        <h3 className="mt-10 text-2xl font-semibold tracking-tight">{h('industries.finance.name')}</h3>
+                        <p className="mb-6 mt-3 max-w-[48ch] text-lg leading-relaxed text-ink-700">{h('industries.finance.body')}</p>
+                        <ArrowLink href={to('/sectors/financial-institutions')}>
+                            {h('industries.more')}
+                            <span className="sr-only">: {h('industries.finance.name')}</span>
+                        </ArrowLink>
+                    </div>
+                    <div>
+                        <ul className="border-t border-ink-950/15">
+                            {industries.map(({ key, href }) => (
+                                <li key={key} className="border-b border-ink-950/15 py-6">
+                                    <h3 className="text-lg font-semibold">
+                                        {href ? (
+                                            <a href={to(href)} className="underline-offset-4 hover:text-scalejade-700 hover:underline">
+                                                {h(`industries.${key}.name`)}
+                                            </a>
+                                        ) : (
+                                            h(`industries.${key}.name`)
+                                        )}
+                                    </h3>
+                                    <p className="mt-1.5 max-w-[60ch] leading-relaxed text-ink-700">{h(`industries.${key}.body`)}</p>
+                                </li>
                             ))}
-                        </dl>
-                    </div>
-
-                    <Link
-                        href={`${prefix}/portfolio/${highlight.slug}`}
-                        className="mt-8 mr-8 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-scalejade-400 transition-colors"
-                    >
-                        {p('read_case')}
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                    <Link
-                        href={`${prefix}/portfolio`}
-                        className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-scalejade-400 hover:text-white transition-colors"
-                    >
-                        {h('proof.cta')}
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                    </>
-                    )}
-                </div>
-            </section>
-
-            {/* 4. Sectors */}
-            <section className="px-6 py-16 md:py-24" aria-labelledby="home-sectors-heading">
-                <div className="max-w-5xl mx-auto">
-                    <span className="text-sm font-medium text-scalejade-600 mb-5 block">
-                        {h('sectors.label')}
-                    </span>
-                    <h2 id="home-sectors-heading" className="text-3xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-10">
-                        {h('sectors.title')}
-                    </h2>
-                    <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {CORE_SECTORS.map((sector) => (
-                            <li key={sector.slug}>
-                                <Link
-                                    href={`${prefix}/sectors/${sector.slug}`}
-                                    className="group block border-t border-slate-200 pt-5 transition-colors hover:border-scalejade-600"
-                                >
-                                    <h3 className="text-lg font-semibold text-slate-900 tracking-tight mb-3">
-                                        {sectorNames(sector.messageKey)}
-                                    </h3>
-                                    <p className="text-sm font-medium text-slate-600 leading-relaxed">
-                                        {sector.regulations.slice(0, 3).join(' · ')}
-                                    </p>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                    <Link
-                        href={`${prefix}/sectors`}
-                        className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-scalejade-700 hover:text-scalejade-800"
-                    >
-                        {h('sectors.cta')}
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                </div>
-            </section>
-
-            {/* 5. Services */}
-            <section className="py-16 md:py-28 px-4 sm:px-6 border-t border-slate-100" aria-labelledby="capabilities-heading">
-                <div className="max-w-7xl mx-auto">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="mb-10 md:mb-20"
-                    >
-                        <span className="text-scalejade-600 font-semibold text-xs mb-5 block">
-                            {c('section_label')}
-                        </span>
-                        <div className="flex flex-col md:flex-row md:items-end gap-6 md:gap-20">
-                            <h2 id="capabilities-heading" className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight md:w-1/2 shrink-0">
-                                {c('heading')}
-                            </h2>
-                            <p className="text-base md:text-lg text-slate-500 font-light leading-relaxed md:w-1/2 md:pb-2">
-                                {c('subheading')}
-                            </p>
+                        </ul>
+                        <div className="mt-8">
+                            <ArrowLink href={to('/sectors')}>{h('industries.cta')}</ArrowLink>
                         </div>
-                    </motion.div>
-
-                    {/* Flagship — three equal columns */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-4 md:mb-6">
-                        {flagship.map((item, idx) => {
-                            const Icon = item.icon;
-                            return (
-                                <motion.div
-                                    key={item.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: idx * 0.08 }}
-                                    className="group p-6 md:p-10 border border-slate-100 rounded-xl bg-surface hover:bg-white hover:border-scalejade-600/20 hover:shadow-sm transition-all flex flex-col"
-                                >
-                                    <div className="mb-5 p-2.5 bg-white border border-slate-200 shadow-sm rounded-lg inline-block self-start">
-                                        <Icon className="w-5 h-5 text-scalejade-700" />
-                                    </div>
-                                    <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-3 tracking-tight">
-                                        {item.title}
-                                    </h3>
-                                    <p className="text-slate-500 leading-relaxed mb-6 font-light text-sm flex-1">
-                                        {item.desc}
-                                    </p>
-                                    <Link
-                                        href={`${prefix}/services/${item.slug}`}
-                                        className="text-sm font-semibold text-scalejade-800 hover:text-scalejade-600 transition-colors"
-                                        aria-label={`Learn more about ${item.title}`}
-                                    >
-                                        {item.link}
-                                    </Link>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-
-                    {/* Supporting — two compact cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                        {supporting.map((item, idx) => {
-                            const Icon = item.icon;
-                            return (
-                                <motion.div
-                                    key={item.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: (idx + 3) * 0.08 }}
-                                    className="group p-5 md:p-8 border border-slate-100 rounded-xl bg-surface hover:bg-white hover:border-scalejade-600/20 hover:shadow-sm transition-all flex items-start gap-4 md:gap-6"
-                                >
-                                    <div className="p-2.5 bg-white border border-slate-200 shadow-sm rounded-lg shrink-0 mt-0.5">
-                                        <Icon className="w-4 h-4 text-scalejade-700" />
-                                    </div>
-                                    <div className="flex flex-col flex-1 min-w-0">
-                                        <h3 className="text-base font-bold text-slate-900 mb-2 tracking-tight">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-slate-500 leading-relaxed mb-4 font-light text-sm">
-                                            {item.desc}
-                                        </p>
-                                        <Link
-                                            href={`${prefix}/services/${item.slug}`}
-                                            className="text-sm font-semibold text-scalejade-800 hover:text-scalejade-600 transition-colors"
-                                            aria-label={`Learn more about ${item.title}`}
-                                        >
-                                            {item.link}
-                                        </Link>
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
                     </div>
                 </div>
             </section>
 
-            {/* 6. Research — published, which is what makes it evidence. Hidden
-                until there is something published to point at. */}
-            {papers.length > 0 && (
-            <section className="px-6 py-16 md:py-24 bg-surface border-t border-slate-100" aria-labelledby="home-research-heading">
-                <div className="max-w-5xl mx-auto">
-                    <span className="text-sm font-medium text-scalejade-600 mb-5 block">
-                        {h('research.label')}
-                    </span>
-                    <h2 id="home-research-heading" className="text-3xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-4 max-w-[24ch]">
-                        {h('research.title')}
-                    </h2>
-                    <p className="text-lg text-slate-700 leading-relaxed max-w-[62ch] mb-10">
-                        {h('research.body')}
-                    </p>
-                    <ul className="divide-y divide-slate-200 border-t border-slate-200">
-                        {papers.map((paper) => (
-                            <li key={paper.slug}>
-                                <Link href={`${prefix}/research/${paper.slug}`} className="group block py-5">
-                                    <h3 className="text-base md:text-lg font-semibold text-slate-900 tracking-tight transition-colors group-hover:text-scalejade-700">
-                                        {paper.title}
-                                    </h3>
-                                </Link>
+            {/* How we work */}
+            <section className="border-t border-line px-6 py-16 md:py-24" aria-labelledby="process-heading">
+                <div className="mx-auto max-w-7xl">
+                    <SectionHeading id="process-heading" label={h('process.label')} title={h('process.title')} />
+                    <ul className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
+                        {shapes.map((shape) => (
+                            <li key={shape.title}>
+                                <h3 className="text-lg font-semibold tracking-tight">{shape.title}</h3>
+                                <p className="mt-2 leading-relaxed text-ink-700">{shape.body}</p>
                             </li>
                         ))}
                     </ul>
-                    <Link
-                        href={`${prefix}/research`}
-                        className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-scalejade-700 hover:text-scalejade-800"
-                    >
-                        {h('research.cta')}
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
+                    <h3 className="mt-16 text-lg font-semibold">{h('process.terms_title')}</h3>
+                    <dl className="mt-5 grid grid-cols-1 gap-x-12 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+                        {terms.map((term) => (
+                            <div key={term.title} className="pt-5">
+                                <dt className="font-semibold text-scalejade-800">{term.title}</dt>
+                                <dd className="mt-1.5 leading-relaxed text-ink-700">{term.body}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 </div>
             </section>
-            )}
 
-            {/* 7. Clients — after the evidence, not before it. */}
-            <TrustSection />
+            {/* Engineering partnerships */}
+            <section className="bg-jade-deep px-6 py-16 text-white md:py-24" aria-labelledby="partners-heading">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-20">
+                    <div>
+                        <p className="text-sm font-medium text-scalejade-200">{h('partners.label')}</p>
+                        <h2 id="partners-heading" className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">
+                            {h('partners.title')}
+                        </h2>
+                    </div>
+                    <div>
+                        <p className="max-w-[56ch] text-lg leading-relaxed text-white/85">{h('partners.body')}</p>
+                        <div className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+                            <ButtonLink href={contactHref(locale, { intent: 'partner', service: 'engineering_partnerships', from: '/' })} tone="light">{h('partners.cta')}</ButtonLink>
+                            <ArrowLink href={to('/partners')} tone="light">{h('partners.more')}</ArrowLink>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-            {/* 8. Close */}
-            <section className="px-6 py-20 md:py-28 border-t border-slate-100">
-                <div className="max-w-3xl mx-auto text-center">
-                    <h2 className="text-3xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-4">
-                        {h('close.title')}
+            {/* Contact */}
+            <section className="px-6 py-20 md:py-28" aria-labelledby="close-heading">
+                <div className="mx-auto max-w-7xl">
+                    <h2 id="close-heading" className="max-w-[20ch] text-3xl font-semibold tracking-tight text-balance md:text-5xl">{h('close.title')}</h2>
+                    <p className="mb-9 mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-700">{h('close.body')}</p>
+                    <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+                        <ButtonLink href={contactHref(locale, { from: '/' })}>{h('close.cta')}</ButtonLink>
+                        <p className="text-ink-700">
+                            {h('close.email')}{' '}
+                            <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-scalejade-800 underline underline-offset-4 hover:text-scalejade-600">
+                                {CONTACT_EMAIL}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
+}
+
+function SectionHeading({ id, label, title }: { id: string; label: string; title: string }) {
+    return (
+        <div>
+            <p className="text-sm font-medium text-scalejade-700">{label}</p>
+            <h2 id={id} className="mt-4 max-w-[24ch] text-3xl font-semibold leading-[1.1] tracking-tight text-ink-950 text-balance md:text-5xl">
+                {title}
+            </h2>
+        </div>
+    );
+}
+
+async function FeaturedWork({ project, locale }: { project: PublicProject; locale: string }) {
+    const h = await getTranslations({ locale, namespace: 'Home.featured' });
+    const p = await getTranslations({ locale, namespace: 'Portfolio' });
+    const decision = project.built[0];
+
+    return (
+        <section className="border-t border-line px-6 py-16 md:py-24" aria-labelledby="featured-heading">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <p className="text-sm font-medium text-scalejade-700">
+                        {h('label')} <span className="text-ink-500">· {project.clientName ?? project.clientClassification}</span>
+                    </p>
+                    <h2 id="featured-heading" className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">
+                        {project.title}
                     </h2>
-                    <p className="text-lg text-slate-700 leading-relaxed mb-8">{h('close.body')}</p>
-                    <Link
-                        href={`${prefix}/contact`}
-                        className="inline-flex items-center gap-2 bg-scalejade-600 text-white font-medium px-8 py-4 rounded-md hover:bg-scalejade-800 transition-colors"
-                    >
-                        {h('close.cta')}
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
+                    <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-700">{project.summary}</p>
+                    <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+                        <ButtonLink href={localePath(locale, `/portfolio/${project.slug}`)} tone="outline">{h('cta')}</ButtonLink>
+                        <ArrowLink href={localePath(locale, '/portfolio')}>{h('more')}</ArrowLink>
+                    </div>
                 </div>
-            </section>
-        </main>
+                <dl className="space-y-8 border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+                    {project.challenge && (
+                        <div>
+                            <dt className="text-sm font-semibold text-ink-500">{p('challenge')}</dt>
+                            <dd className="mt-2 leading-relaxed text-ink-700">{project.challenge}</dd>
+                        </div>
+                    )}
+                    {decision && (
+                        <div>
+                            <dt className="text-sm font-semibold text-ink-500">{p('built')}</dt>
+                            <dd className="mt-2 leading-relaxed text-ink-700">{decision}</dd>
+                        </div>
+                    )}
+                    {project.highlights.length > 0 && (
+                        <div>
+                            <dt className="text-sm font-semibold text-ink-500">{p('metrics_header')}</dt>
+                            <dd className="mt-2">
+                                <ul className="space-y-2 font-medium text-ink-950">
+                                    {project.highlights.slice(0, 3).map((item) => <li key={item}>{item}</li>)}
+                                </ul>
+                            </dd>
+                        </div>
+                    )}
+                </dl>
+            </div>
+        </section>
     );
 }

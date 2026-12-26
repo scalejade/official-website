@@ -143,6 +143,9 @@ export default async function ProjectEditor({
                         <Checkbox name="isPublished" label="Published (visible on the site)" defaultChecked={project?.isPublished ?? false} />
                         <Checkbox name="isFeatured" label="Featured on the home page" defaultChecked={project?.isFeatured ?? false} />
                     </div>
+                    <p className="text-sm text-slate-600">
+                        Feature a project only once the client has approved its description, results and any name or logo. With nothing featured, the home page shows a fictional example.
+                    </p>
                     <Field label="Sort order" htmlFor="sortOrder" hint="Lower numbers come first on /portfolio." className="max-w-40">
                         <input id="sortOrder" name="sortOrder" type="number" step={1} defaultValue={project?.sortOrder ?? 0} className={inputClass} />
                     </Field>

@@ -1,216 +1,113 @@
 {
   "Hero": {
-    "badge": "APAC Region",
-    "title": "Not every technology firm works in regulated industries.",
-    "subtitle": "We do. <brand>ScaleJade</brand> builds the systems banks and public institutions are audited on — and stays on to run them.",
-    "cta_primary": "See how we work",
-    "cta_secondary": "Talk to an engineer"
-  },
-  "Services": {
-    "software_title": "Software Development",
-    "ai_title": "AI & Data Science",
-    "blockchain_title": "Blockchain & DLT",
-    "infra_title": "Cloud Infrastructure"
-  },
-  "Capabilities": {
-    "section_label": "Our Services",
-    "heading": "Five Services. One Standard.",
-    "subheading": "Each one is scoped and built by the same engineers, and designed against the regulation it has to satisfy — not against a generic idea of \"compliance-ready\".",
-    "software_title": "Software Engineering",
-    "software_desc": "Custom software, engineered to scale and built to last.",
-    "software_link": "Learn more →",
-    "ai_title": "Artificial Intelligence",
-    "ai_desc": "AI grounded in engineering, not trend-chasing.",
-    "ai_link": "Learn more →",
-    "data_title": "Data Analytics",
-    "data_desc": "Turning fragmented data into a foundation you can build on.",
-    "data_link": "Learn more →",
-    "cloud_title": "Cloud Infrastructure",
-    "cloud_desc": "Secure, compliant cloud for systems that can't go down.",
-    "cloud_link": "Learn more →",
-    "blockchain_title": "Blockchain & Distributed Ledger",
-    "blockchain_desc": "Auditable ledger infrastructure with records that can be verified independently.",
-    "blockchain_link": "Learn more →",
-    "flagship_label": "Flagship Services",
-    "supporting_label": "Supporting Capabilities"
+    "badge": "Independent engineering firm · Indonesia",
+    "title": "Engineering the systems behind critical business operations.",
+    "subtitle": "We build enterprise systems, apply AI to document review and connect data across platforms. Our engineers work directly with institutions and technology partners, from a single integration to a complete platform.",
+    "cta_primary": "Discuss a project",
+    "cta_work": "Explore our work",
+    "cta_example": "See an example"
   },
   "Sectors": {
-    "finance": "Financial Institutions",
-    "public": "Government & Public Sector",
-    "education": "Education & Research",
+    "finance": "Financial services",
+    "public": "Public sector",
+    "education": "Education & research",
     "manufacturing": "Manufacturing",
     "healthcare": "Healthcare",
     "wholesale": "Wholesale & distribution",
     "energy_mining": "Energy, mining & resources"
   },
-  "ServiceDetails": {
-    "header_badge": "Our Services",
-    "header_title": "What We Build.",
-    "header_sub": "From custom software to AI systems, blockchain networks, and cloud infrastructure — we cover the full technology stack your enterprise needs.",
-    "software_desc": "We build reliable, well-crafted software tailored to your business — so your team can move fast and grow with confidence.",
-    "ai_desc": "We design and deploy AI systems that help your organization make smarter, faster decisions backed by data you can trust.",
-    "blockchain_desc": "We build transparent, tamper-proof ledger infrastructure that gives institutions the auditability and record integrity they need.",
-    "infra_desc": "We design and manage secure, compliant cloud environments built to scale — so your team can deploy with confidence, every time."
-  },
   "SectorDetails": {
-    "header_badge": "Who we serve",
-    "header_title": "Three sectors we know deeply.",
-    "header_sub": "Every system ScaleJade builds in these three sectors answers to a named regulator. That constraint shapes the architecture long before it shapes the documentation.",
-    "proof_regulations": "Built against",
-    "proof_work": "Work",
-    "proof_lead": "Sector lead",
-    "count_studies": "{count, plural, =0 {No studies yet} one {# study} other {# studies}}",
-    "count_papers": "{count, plural, =0 {no papers} one {# paper} other {# papers}}",
-    "view": "View sector",
-    "also_title": "Also working in",
-    "cta_title": "Tell us what you are building.",
-    "cta_sub": "We will tell you honestly whether we are the right team for it.",
-    "cta_button": "Talk to an engineer",
-    "also_line": "If your work sits here, the conversation starts the same way: what can't fail, and what happens when it does.",
-    "also_qualifier": {
-      "energy_mining": "Operational data platforms",
-      "manufacturing": "Production and inventory integration",
-      "healthcare": "Clinical data infrastructure",
-      "wholesale": "Order and fulfilment systems"
-    }
-  },
-  "ServiceApproach": {
-    "label": "Our Method",
-    "body": "Build the systems that regulated industries and critical enterprises depend on — through engineering precision, deep domain context, and an unwavering commitment to outcomes that endure long after deployment.",
-    "story_label": "From the Field",
-    "story_title": "When Milliseconds Define Compliance",
-    "story_intro": "In financial services, a delayed transaction is a questioned transaction. We asked: what if compliance checking could run faster than the transaction itself?",
-    "story_p1": "Working alongside a regional bank managing high-frequency payment flows across six markets, we built a real-time compliance engine that screens every transaction against live regulatory rule sets in under 50 milliseconds. The system ingests jurisdiction-specific data, applies institution-defined thresholds, and flags anomalies before funds clear — not after.",
-    "story_p2": "This was not a matter of tuning an existing vendor tool. We designed the architecture from scratch around a single constraint: compliance at the speed of commerce. Every decision — from data pipeline design to alert triage logic — was made with that constraint as the governing principle.",
-    "story_p3": "Today, the platform processes over three million transactions daily with no production downtime since launch. More importantly, it gave the bank's compliance team a system they could explain to regulators, operate with confidence, and extend as requirements evolve. That is what we mean when we say we build to last.",
-    "advantage_label": "What Sets Us Apart",
-    "advantage_title": "Our Competitive\nEdge"
-  },
-  "TrustSection": {
-    "badge": "Clients & partners",
-    "title_main": "Working with institutions across Southeast Asia where ",
-    "title_highlight": "a failure is a reportable event.",
-    "tag_1": "Financial Institutions",
-    "tag_2": "Government & Public Sector",
-    "tag_3": "Education & Research"
+    "meta_title": "Industries | ScaleJade",
+    "meta_description": "How ScaleJade can help financial services, public sector and education teams review documents, reconcile records and run approvals.",
+    "header_badge": "Industries",
+    "header_title": "Different institutions, familiar problems.",
+    "header_sub": "Documents to review, records to reconcile and decisions to explain. Financial services is our main focus, and the same engineering is useful elsewhere.",
+    "core_heading": "Main industries",
+    "view": "See examples",
+    "count_studies": "{count, plural, one {# published project} other {# published projects}}",
+    "also_title": "Also relevant for",
+    "also": [
+      {
+        "title": "Professional services",
+        "body": "Document intake, review and handover for teams that work case by case."
+      },
+      {
+        "title": "Technology partners",
+        "body": "One integration, migration or module inside a release your team is leading.",
+        "href": "/partners"
+      }
+    ],
+    "cta_title": "Is your industry missing?",
+    "cta_sub": "Describe the process instead. If we are not the right team for it, we will tell you.",
+    "cta_button": "Discuss a project"
   },
   "About": {
+    "meta_title": "About | ScaleJade",
+    "meta_description": "ScaleJade is an independent engineering firm based in Indonesia. Clients work directly with the engineers responsible for delivery.",
     "label": "About",
-    "title": "Built by engineers, led by engineers.",
-    "intro": "We build and run software for institutions where a failure is a reportable event. No account managers, no delivery layer, no bench.",
-    "story_title": "Established in {year}. Built to last.",
-    "story_text": "ScaleJade's engineers have run production systems under the same regulations our clients answer to. We work from Singapore and Jakarta across {sectors} core sectors — financial institutions, the public sector and education — and every engagement is delivered by the people who scoped it.",
-    "founding_text": "[Founder] spent [N] years building [specific system] at [institution]. The recurring problem was not technology — it was that the firms capable of the engineering did not understand the regulation, and the firms that understood the regulation subcontracted the engineering. ScaleJade exists to be one team that does both.",
-    "stats_label": "ScaleJade in numbers",
-    "stat_founded": "Founded",
-    "stat_founded_value": "2024",
-    "stat_offices": "Offices, in Singapore and Jakarta",
-    "stat_sectors": "Core regulated sectors",
-    "stat_papers": "Published research papers",
-    "stat_engineers": "Engineers",
-    "stat_engineers_value": "[N]",
-    "stat_clients": "Institutions served",
-    "stat_clients_value": "[N]",
-    "values_title": "What we hold to",
-    "values": [
+    "title": "ScaleJade is an independent engineering firm based in Indonesia.",
+    "intro": "We build systems that give financial institutions and operations teams a clear record of how decisions are made. Our work combines enterprise engineering, applied AI and data integration.",
+    "clarity_title": "What we design for",
+    "clarity": [
+      "A reviewer should be able to trace a finding to the exact clause in an agreement. An operations lead should be able to see why two records differ and who resolved the discrepancy.",
+      "Months later, someone else may have to explain that decision. We build for that second person too."
+    ],
+    "work_title": "Working with us",
+    "work": [
       {
-        "title": "The engineer who scopes it builds it.",
-        "text": "No account managers, no hand-offs, no bench. The engineer on your scoping call writes the code, and answers when something breaks."
+        "title": "You talk to the engineers",
+        "text": "The people who discuss your process with you are responsible for building and handing over the system."
       },
       {
-        "title": "Named regulations, not \"compliance-ready\".",
-        "text": "We build and document to the rules that actually apply: POJK and Bank Indonesia payment rules in finance, SPBE and UU PDP in the public sector, UU PDP, PDDIKTI and Singapore's PDPA in education."
+        "title": "We agree on scope in writing",
+        "text": "The expected result, the acceptance tests and what is left out, settled before development begins. Changes are discussed before they are built."
       },
       {
-        "title": "You own everything we build.",
-        "text": "The code, documentation, infrastructure configuration and IP are yours. We write the handover package as we build, not at the end, so your team can run and extend the system without us."
+        "title": "You can check the work yourself",
+        "text": "Acceptance tests use sample records your team recognizes. You can run them during the project and again after it."
       },
       {
-        "title": "We publish our evidence.",
-        "text": "Our benchmarks are public, including the results that didn't flatter the model. The research is written by the same engineers who build client systems.",
-        "requires": "papers"
-      },
-      {
-        "title": "One team for the code and the regulation.",
-        "text": "Firms that can build often don't know the regulation. Firms that know the regulation often subcontract the build. We do both, in one team."
+        "title": "The handover is part of the work",
+        "text": "Code, tests and documentation are handed over to your team. Ownership and later support are set out in the agreement."
       }
     ],
-    "commitments": [
-      {
-        "title": "Reliability",
-        "text": "Standard SLA: [response time / uptime commitment]. On-call model: [description]. Incident review policy: [description]. Measured uptime across engagements: [metric]."
-      },
-      {
-        "title": "Security",
-        "text": "ISO 27001 status: [certified / in progress, targeting QX 20XX]. Penetration-test cadence: [frequency], performed by [firm]. Client data hosted in [jurisdiction]. Production access: [who holds it, under what controls]."
-      },
-      {
-        "title": "Continuity",
-        "text": "Source-code escrow: [provider, terms]. IP ownership: the client owns it, stated in contract. Documented handover policy: included in every engagement. If the firm ceases trading: [your code, your infrastructure, your migration path]."
-      }
-    ],
-    "working_title": "Working with us",
-    "working": [
-      {
-        "title": "How we start",
-        "text": "We begin with a [two-week] paid discovery. We study your architecture, your constraints, and your existing team. At the end you receive a scoping document with a fixed timeline, a fixed team, and a fixed price. If we are not the right fit, we tell you and you owe nothing further."
-      },
-      {
-        "title": "Engagement models",
-        "text": "We offer [two/three] engagement models: [fixed-scope delivery for well-defined projects, embedded team for ongoing product work, and managed operations for systems that need to run]. Each starts with the same question: what cannot fail, and what happens when it does."
-      },
-      {
-        "title": "Team composition",
-        "text": "A typical engagement is [N] engineers, one of whom is a principal, for [N] months. You get the people you met in the scoping call — not a different team on day one. No juniors billed at senior rates, no offshore handoff."
-      }
-    ],
-    "history_title": "History",
-    "history_founded": "ScaleJade founded.",
-    "history_paper": "Published “{title}”.",
-    "offices_title": "Offices",
-    "legal_title": "Legal entities",
-    "legal_text": "ScaleJade operates through two companies, one in each country we work from.",
-    "legal_sg": "Incorporated in Singapore",
-    "legal_id": "Incorporated in Indonesia",
-    "legal_sg_reg": "UEN [number]",
-    "legal_id_reg": "NIB [number]",
+    "where_title": "Where we work",
+    "where_text": "We are based in Indonesia and work with clients and technology partners in Indonesia and abroad. Remote projects run on agreed meeting hours, in English or Indonesian.",
     "research_title": "Research",
-    "research_text": "Our research is written by the engineers who build and run client systems. We publish in the open because the institutions we serve need to see the work before they trust the implementation.",
+    "research_text": "We publish some of our engineering research, with the method and the limits of each result.",
     "research_cta": "Read our research",
-    "careers_title": "Join us",
-    "careers_text": "We hire occasionally and deliberately. If you build production systems in regulated environments and you want to work on problems where correctness is non-negotiable, introduce yourself.",
-    "careers_cta": "Introduce yourself",
-    "contact_title": "Working on something that can't fail?",
-    "contact_cta": "Talk to an engineer"
+    "contact_title": "What was the last exception your team had to resolve by hand?",
+    "contact_cta": "Discuss a project",
+    "partner_cta": "Discuss a partnership",
+    "legal_title": "Legal entity",
+    "legal_text": "ScaleJade is operated by {entity}, a company in Indonesia."
   },
   "Portfolio": {
-    "badge": "Our Work",
-    "title": "Projects We're Proud Of.",
-    "subtitle": "Selected engagements in finance, energy, engineering and education. Each one started with the same question: what cannot fail, and what happens when it does.",
-    "view_live": "View Case Study",
+    "badge": "Work",
+    "title": "Selected work.",
+    "subtitle": "Each write-up describes the problem, what we delivered and a technical decision behind it.",
     "metrics_header": "Engineering highlights",
-    "tech_header": "Technologies Used",
-    "filter_label": "Filter by sector",
-    "filter_all": "All sectors",
-    "nda_note": "Client names are withheld where our agreements require it. Reference calls can be arranged on request, subject to the client's approval.",
-    "empty": "No published engagements in this sector yet.",
-    "cta_title": "Facing a similar system?",
-    "cta_body": "Talk to the engineers who build this kind of work. Tell us the constraint you cannot design around.",
-    "cta_button": "Talk to an engineer",
+    "tech_header": "Technologies used",
+    "filter_label": "Filter by industry",
+    "filter_all": "All industries",
+    "nda_note": "Client names are withheld where our agreements require it.",
+    "empty": "No published work in this industry yet.",
+    "cta_title": "Working on something similar?",
+    "cta_body": "Tell us how the process works today and what a successful result would look like.",
+    "cta_button": "Discuss a similar project",
     "read_case": "Read the case study",
     "back": "All work",
     "challenge": "The challenge",
-    "constraints": "Regulatory constraints",
+    "constraints": "Constraints",
     "built": "What we built",
     "engagement": "The engagement",
     "role": "Our role",
     "team": "Team",
     "duration": "Duration",
     "outcomes": "Outcomes",
-    "sector_link": "How we work in this sector",
-    "reference": "Reference call available on request, subject to the client's approval.",
+    "sector_link": "More on this industry",
     "client": "Client",
-    "confidential_note": "Client name withheld under NDA.",
+    "confidential_note": "Client name withheld.",
     "gallery_title": "In the field",
     "gallery_open": "Open image",
     "gallery_close": "Close",
@@ -221,184 +118,149 @@
     "kind_architecture": "Architecture",
     "kind_team": "Team",
     "kind_other": "",
-    "none": "We're writing up our case studies. Until they're published, ask us directly about work in your sector."
-  },
-  "Demo": {
-    "badge": "Let's Work Together",
-    "title": "Ready to Start a Conversation?",
-    "subtitle": "Tell us about your project and we'll find a time to connect. No pressure — just a straightforward discussion about what we can build together.",
-    "form_title": "Send Us a Message",
-    "form_org": "Organization Name",
-    "form_email": "Business Email",
-    "form_req": "What are you working on?",
-    "form_submit": "Send Message",
-    "cal_title": "Schedule a Call",
-    "cal_desc": "Pick a time that suits you to connect with one of our senior engineers.",
-    "response_time": "An engineer replies within one business day.",
-    "email_label": "Prefer email?",
-    "org_placeholder": "e.g. Bank, university or agency name",
-    "email_placeholder": "name@organization.com",
-    "req_placeholder": "The system, the constraint, and the deadline — as much as you can share.",
-    "privacy_note": "We use what you send only to reply to your enquiry. See our <link>Privacy Policy</link>.",
-    "cal_iframe_title": "Schedule a call with ScaleJade"
-  },
-  "Research": {
-    "intro_badge": "Research",
-    "intro_title": "Frontier Work, Built to Ship.",
-    "intro_text": "ScaleJade Research turns advances in AI, distributed systems, and security into dependable systems our clients can run in production — not papers that sit on a shelf.",
-    "areas_title": "What We Work On",
-    "area_1_title": "Applied AI & LLMs",
-    "area_1_desc": "Retrieval, evaluation, and agentic workflows tuned for accuracy and cost in real enterprise settings.",
-    "area_2_title": "Distributed Systems",
-    "area_2_desc": "Consensus, data replication, and fault-tolerant architectures that stay correct under load and failure.",
-    "area_3_title": "Security & Privacy",
-    "area_3_desc": "Threat modeling, cryptographic protocols, and privacy-preserving techniques designed for regulated industries.",
-    "area_4_title": "Experimentation",
-    "area_4_desc": "Rigorous benchmarking and reproducible experiments that tell us what actually works before it reaches your stack.",
-    "approach_title": "Our Approach",
-    "approach_text": "We research in the open, measure honestly, and only ship what holds up under real-world demands."
+    "none": "We have not published a client project yet. The homepage has a worked example of how we approach a review.",
+    "none_cta": "See the example",
+    "meta_title": "Work | ScaleJade",
+    "meta_description": "Selected ScaleJade projects, each described by the problem, the delivered scope and a technical decision behind it."
   },
   "SectorPages": {
     "common": {
-      "back": "All sectors",
-      "see_title": "What we see in this sector",
-      "regulations_title": "What we build against",
-      "regulations_note": "Frameworks we design and document against.",
-      "build_title": "What we build",
-      "proof_title": "Proof",
+      "back": "All industries",
+      "see_title": "Where the work gets difficult",
+      "build_title": "What we can build",
+      "build_note": "These are capabilities, not a list of past projects.",
+      "proof_title": "Published work and research",
       "proof_clients": "Clients and partners",
       "proof_work": "Selected work",
       "proof_research": "Research",
-      "proof_empty": "Nothing published in this sector yet. The engagements exist; the write-ups do not. We would rather leave this block empty than fill it with something we cannot stand behind.",
-      "lead_title": "Who leads this sector",
       "read_paper": "Read the paper",
-      "view_work": "View the work"
+      "view_work": "View all work in this industry"
     },
     "financial-institutions": {
-      "claim": "ScaleJade builds the layer between a core banking system that cannot be taken offline and a settlement deadline that will not move.",
-      "card_summary": "Core banking integration, real-time screening, and reporting an examiner can follow end to end.",
-      "intro": "Indonesian banks are absorbing BI-FAST settlement, QRIS interoperability and tightening AML reporting at the same time — usually on core systems that predate all three and cannot be taken offline to find out what breaks.",
+      "claim": "Systems for reviewing agreements, checking campaigns and reconciling records, with the source behind every finding.",
+      "card_summary": "Review agreements, check published campaigns and resolve differences between records.",
+      "intro": "Financial teams make many small decisions that someone may question later. The evidence often sits in a different system from the decision.",
       "pressures": [
         {
-          "title": "Settlement windows that do not move",
-          "desc": "BI-FAST clears in seconds, and the window does not care that your core is mid-batch. Throughput has to hold at the worst minute of the month, not the average one."
+          "title": "Documents change after review",
+          "desc": "An agreement is approved, then an appendix is replaced. The reviewer needs to know which version the finding refers to."
         },
         {
-          "title": "Cores older than the rules they now satisfy",
-          "desc": "QRIS interoperability and SNAP open APIs are being asked of systems specified a decade before either existed — and there is no maintenance window long enough to find out what breaks."
+          "title": "Published copy drifts from approved copy",
+          "desc": "An offer runs on several channels. One carries an older date, and nobody can tell whether that was intended."
         },
         {
-          "title": "Screening that has to clear before the money does",
-          "desc": "APU-PPT obligations put a compliance check inside the payment path. Every millisecond it costs is a millisecond taken from settlement."
+          "title": "Two systems hold two amounts",
+          "desc": "The difference is small, but someone has to find the cause, correct the source and explain it at month end."
         }
       ],
       "systems": [
         {
-          "title": "Core banking integration layers",
-          "desc": "Adapters and anti-corruption layers that let new services talk to a core you are not permitted to modify."
+          "title": "Agreement review",
+          "desc": "Relevant clauses are extracted and compared with your standard. Every finding opens at its source for a person to decide."
         },
         {
-          "title": "Real-time AML and sanctions screening",
-          "desc": "Screening inside the payment path, measured at p99 under production load rather than in a benchmark."
+          "title": "Campaign monitoring",
+          "desc": "Approved copy is compared with dated captures. Differences go to a reviewer along with both versions."
         },
         {
-          "title": "Regulatory reporting pipelines",
-          "desc": "Reporting an examiner can follow from the ledger entry to the submitted figure without a spreadsheet in the middle."
+          "title": "Reconciliation",
+          "desc": "Records from two or more sources are matched. Exceptions have an owner, a status and a recorded reason."
         },
         {
-          "title": "Settlement and reconciliation systems",
-          "desc": "Deterministic finality, and a reconciliation story that still holds when a downstream system disagrees."
+          "title": "Approval workflows",
+          "desc": "Requests, supporting files and decisions in one record, with a clear next person."
         }
       ],
-      "cta_title": "Working on a core migration, a screening path, or a reporting obligation?",
-      "cta_body": "Tell us the constraint you cannot design around. That conversation is more useful than a capability deck."
+      "cta_title": "Which review takes your team the longest?",
+      "cta_body": "Describe it with a fictional document or record. That is enough to discuss an approach."
     },
     "public-sector": {
-      "claim": "ScaleJade builds systems that survive the handover — documented, auditable, and owned by the institution rather than the vendor.",
-      "card_summary": "Systems a public institution can still operate in ten years, without the vendor that built them.",
-      "intro": "Public sector technology in Indonesia now has to satisfy SPBE architecture requirements, national data centre residency, and UU PDP — while remaining operable by teams who will still be running it in ten years.",
+      "claim": "Internal systems that an institution can operate, document and hand to the next team.",
+      "card_summary": "Internal workflows and data exchange that the institution can run and document itself.",
+      "intro": "Public institutions keep systems for a long time, often through changes of staff and supplier. What is written down matters as much as what is built.",
       "pressures": [
         {
-          "title": "Architecture decided before delivery starts",
-          "desc": "SPBE sets the shape of the system, so interoperability and data model decisions are made at procurement. Getting them wrong is not something a later sprint fixes."
+          "title": "The process lives with one person",
+          "desc": "A colleague knows which file is current and who has to approve it. When they move on, the process has to be rediscovered."
         },
         {
-          "title": "Residency constrains the design, not just the contract",
-          "desc": "Pusat Data Nasional requirements decide where the data sits, which decides the failover story, which decides the architecture."
+          "title": "Data is requested again and again",
+          "desc": "Two units need the same information in different formats, so it is retyped and the copies drift apart."
         },
         {
-          "title": "The handover is the deliverable",
-          "desc": "A system the institution cannot operate without the vendor that built it has not been delivered. It has been rented."
+          "title": "A handover without the knowledge",
+          "desc": "The institution receives the system, but not the notes or tests it needs to change it safely."
         }
       ],
       "systems": [
         {
-          "title": "Interoperability layers between agencies",
-          "desc": "Shared services and APIs built to the SPBE data model, so the next agency to connect does not need a bespoke integration."
+          "title": "Internal workflows",
+          "desc": "Requests, reviews and approvals with a visible status and a record of each decision."
         },
         {
-          "title": "Citizen data platforms under UU PDP",
-          "desc": "Consent, retention and access logging designed into the data model rather than retrofitted after the first audit."
+          "title": "Data exchange",
+          "desc": "Documented interfaces between units or systems, with checks for missing and conflicting records."
         },
         {
-          "title": "Sovereign and on-premise deployments",
-          "desc": "Infrastructure that satisfies residency requirements without giving up the operational tooling a modern team expects."
+          "title": "Records and reporting",
+          "desc": "Reports that link back to the entries they were built from."
         },
         {
-          "title": "Documentation and handover packages",
-          "desc": "Runbooks, architecture decision records and training written during the engagement rather than assembled at the end of it."
+          "title": "Documentation and handover",
+          "desc": "Operating notes, acceptance tests and training material prepared during the project."
         }
       ],
-      "cta_title": "Scoping an SPBE-aligned system, or inheriting one?",
-      "cta_body": "Tell us what the institution has to be able to run on its own. We will tell you what that costs to build properly."
+      "cta_title": "What does your institution need to be able to run on its own?",
+      "cta_body": "Tell us about the process, the people involved and any requirements that already apply to the project."
     },
     "education-research": {
-      "claim": "ScaleJade builds the data infrastructure underneath — and publishes the evaluation work, including the parts that did not flatter the model.",
-      "card_summary": "Student data infrastructure, and published benchmarks for the AI tools institutions are being asked to evaluate.",
-      "intro": "Universities hold some of the most sensitive personal data in the country on some of the oldest systems, and are now being asked to evaluate AI tools nobody has benchmarked for their languages or their teaching.",
+      "claim": "Systems that keep student, academic and research records consistent across departments.",
+      "card_summary": "Student and research records that agree across departments, with clear access rules.",
+      "intro": "Universities and research teams often run several systems that each hold part of the same record. The work is in making them agree while protecting the people described in them.",
       "pressures": [
         {
-          "title": "The most sensitive data on the oldest systems",
-          "desc": "Student records fall squarely under UU PDP, and they usually live in systems built before anyone had to think about consent or retention."
+          "title": "Each department has its own version",
+          "desc": "A name, a status or a grade is updated in one place and stays unchanged in another."
         },
         {
-          "title": "AI tools nobody has benchmarked for you",
-          "desc": "Institutions are asked to evaluate tutoring and assessment tools scored on English answer accuracy — which says almost nothing about whether they can teach in Bahasa Indonesia."
+          "title": "Personal data travels by spreadsheet",
+          "desc": "Files are exported to get a task done. Afterwards nobody knows who still has a copy."
         },
         {
-          "title": "Reporting that has to reconcile",
-          "desc": "PDDIKTI submissions have to agree with the systems of record, which is harder than it sounds once three departments each keep their own."
+          "title": "AI tools are hard to compare",
+          "desc": "A demonstration looks convincing, but the team has no set of its own questions and expected answers to test it with."
         }
       ],
       "systems": [
         {
-          "title": "Student data platforms under UU PDP",
-          "desc": "Consent, retention and access control designed into the data model rather than bolted onto the application."
+          "title": "Student and academic records",
+          "desc": "One agreed source for each field, with imports that report what they changed."
         },
         {
-          "title": "Language model evaluation for teaching",
-          "desc": "Benchmarks and rubrics that measure pedagogy rather than answer accuracy. TutorBench is ours, and it is published."
+          "title": "Access rules",
+          "desc": "Who can see and export which data, recorded and reviewable."
         },
         {
-          "title": "Southeast Asian language data practice",
-          "desc": "Human data collection and annotation for Bahasa Indonesia and regional languages — training and evaluation sets built by people who speak them."
+          "title": "Evaluation sets for AI tools",
+          "desc": "Questions, expected answers and scoring rules in the languages your students and staff use."
         },
         {
-          "title": "Reporting and records integration",
-          "desc": "PDDIKTI and internal reporting reconciled against one system of record instead of three."
+          "title": "Research data workflows",
+          "desc": "Collection, checking and export with the steps written down so they can be repeated."
         }
       ],
-      "cta_title": "Evaluating an AI tool, or modernising student records?",
-      "cta_body": "We publish our evaluation work. Read it first, then tell us what you are actually trying to measure."
+      "cta_title": "Which record do your departments disagree about?",
+      "cta_body": "A fictional student or project is enough to show us the problem."
     }
   },
   "Nav": {
     "services": "Services",
-    "sectors": "Sectors",
     "work": "Work",
-    "insights": "Insights",
+    "industries": "Industries",
+    "partners": "Partners",
     "about": "About",
-    "cta": "Talk to us",
+    "cta": "Discuss a project",
     "skip": "Skip to content",
     "main_label": "Main",
     "menu_open": "Open menu",
@@ -406,62 +268,335 @@
     "language": "Language"
   },
   "Home": {
+    "featured": {
+      "label": "Selected work",
+      "cta": "Read how it was built",
+      "more": "All work"
+    },
+    "example": {
+      "label": "Engineering example",
+      "notice": "Fictional campaign, for illustration",
+      "title": "Two dates. One campaign.",
+      "intro": "An approved offer ends on 31 January. The version customers see on Channel A ends on 15 January. The system puts both records side by side. A reviewer decides what the difference means.",
+      "approved": {
+        "label": "Approved copy",
+        "date": "31 January",
+        "source": "Offer file, version 2"
+      },
+      "published": {
+        "label": "Published copy",
+        "date": "15 January",
+        "source": "Channel A, dated capture"
+      },
+      "steps_title": "The review",
+      "steps": [
+        "Open the approved file and the dated capture.",
+        "Check whether the shorter period was intentional for this channel.",
+        "Record the decision, or the replacement copy and when it went live."
+      ],
+      "note": "A different date is a question, not a verdict. Channel A may have had its own promotional period."
+    },
+    "services": {
+      "label": "Services",
+      "title": "What you can hire us to deliver.",
+      "more": "See details",
+      "supporting": "Supporting capabilities"
+    },
     "problems": {
+      "label": "Problems we solve",
+      "title": "Where the work usually gets stuck.",
+      "before": "Today",
+      "after": "With a system built for it",
       "items": [
         {
-          "title": "Most core banking systems predate the regulations they now have to satisfy",
-          "body": "BI-FAST settlement, QRIS interoperability and tightening AML reporting all arrived after the systems that have to carry them. The usual fix — a vendor module bolted to the side — fails for a structural reason: it can't be tuned inside the settlement window, and the core can't be taken offline to find out what breaks. That gap between the regulation and the system is where ScaleJade works."
+          "title": "Tracing an agreement clause",
+          "before": "A finding says the notice period is too short. The reviewer searches the whole agreement to check it.",
+          "after": "The finding opens at the original clause. The reviewer confirms or rejects it, and the reason stays with that version of the document."
         },
         {
-          "title": "The firms that can do the engineering don't know the regulation",
-          "body": "Domain knowledge and delivery capability are usually held by different companies, which is why so much regulated work arrives as a subcontract two layers down from whoever signed the contract. Our engineers have run production systems under these rules. The person who scopes your engagement is the person who builds it."
+          "title": "Resolving records that disagree",
+          "before": "Two platforms hold different amounts for one transaction. The explanation is somewhere in an email.",
+          "after": "The difference is listed with both source values. One person owns it, and the correction and its reason stay on the record."
         },
         {
-          "title": "A model evaluated in English tells you nothing about how it performs in Bahasa Indonesia",
-          "body": "Benchmarks that decide procurement are almost entirely English-language, and the gap between benchmark performance and behaviour in Southeast Asian languages is not small. ScaleJade runs a dedicated human-data practice for training and evaluating models in Bahasa Indonesia and the region's languages, and publishes the benchmarks."
+          "title": "Handling a failed import",
+          "before": "An import stops halfway. Nobody knows which rows arrived, so the whole file is sent again.",
+          "after": "Every row reports its own result. Valid rows are created once. The rest come back with the row number and the field to fix."
         }
       ]
     },
-    "proof": {
-      "title": "Facing a system that can't be allowed to fail?",
-      "body": "Whether you're integrating a core banking platform, standing up screening that has to clear before settlement, or migrating under data residency rules — our team has delivered in environments like yours.",
-      "label": "Highlight case study",
-      "cta": "See more of our work"
+    "industries": {
+      "label": "Industries",
+      "title": "Financial services first, and teams with similar work.",
+      "cta": "All industries",
+      "more": "See examples",
+      "finance": {
+        "name": "Financial services",
+        "body": "Agreement review, campaign checks, reconciliation and the records behind an approval."
+      },
+      "public": {
+        "name": "Public sector",
+        "body": "Internal workflows and data exchange that an institution can run and document itself."
+      },
+      "education": {
+        "name": "Education",
+        "body": "Student and research records that agree across departments, with clear access rules."
+      },
+      "professional": {
+        "name": "Professional services",
+        "body": "Document intake, review and handover for teams that work case by case."
+      },
+      "technology": {
+        "name": "Technology partners",
+        "body": "One integration, migration or module inside a release your team is leading."
+      }
     },
-    "sectors": {
-      "label": "Where we work",
-      "title": "Three sectors we know deeply.",
-      "cta": "All sectors"
+    "process": {
+      "label": "How we work",
+      "title": "Start with one task or a whole platform.",
+      "shapes": [
+        {
+          "title": "A focused engineering task",
+          "body": "One integration, migration or review step with its own acceptance tests. A useful way to see how we work."
+        },
+        {
+          "title": "A scoped project",
+          "body": "A system delivered in agreed stages. Each stage gives your team something to use and check."
+        },
+        {
+          "title": "Ongoing development by agreement",
+          "body": "Continued work on a system in use, with the hours and responsibilities agreed in advance."
+        }
+      ],
+      "terms_title": "Agreed before development begins",
+      "terms": [
+        {
+          "title": "Scope",
+          "body": "What is included, what is not and what we need from you."
+        },
+        {
+          "title": "Acceptance tests",
+          "body": "Sample records and the result each one should produce."
+        },
+        {
+          "title": "Documentation",
+          "body": "What your team needs in order to run and change the system."
+        },
+        {
+          "title": "Handover",
+          "body": "Who receives the code and access, and what support follows."
+        }
+      ]
     },
-    "research": {
-      "label": "Research",
-      "title": "The benchmarks are published, not just claimed.",
-      "body": "ScaleJade publishes its evaluation work — including the parts that did not flatter the model.",
-      "cta": "Read the research"
+    "partners": {
+      "label": "Engineering partnerships",
+      "title": "Is one piece holding up your release?",
+      "body": "If you lead a delivery at an agency or integrator, we can take responsibility for a defined part of it. We work with your lead, agree on the tests and hand over the code and documentation.",
+      "cta": "Discuss a partnership",
+      "more": "How partnerships work"
     },
     "close": {
-      "title": "Tell us what you're building.",
-      "body": "We'll tell you honestly whether we're the right team for it.",
-      "cta": "Talk to an engineer"
+      "title": "What would you like to improve?",
+      "body": "Tell us how the process works today and what a successful result would look like. A fictional example is enough for a first conversation.",
+      "cta": "Discuss a project",
+      "email": "Or write to"
     }
   },
   "Footer": {
-    "tagline": "Software, AI and ledger infrastructure for regulated institutions in Singapore and Indonesia — built by the engineers who stay on to run it.",
-    "entity_sg": "Singapore",
-    "entity_id": "Indonesia",
-    "offices": "Offices",
+    "tagline": "An independent engineering firm based in Indonesia, available for projects in Indonesia and abroad.",
+    "services": "Services",
     "company": "Company",
+    "reading": "Reading",
     "contact": "Contact",
     "link_work": "Work",
+    "link_industries": "Industries",
+    "link_partners": "Partners",
     "link_about": "About",
     "link_insights": "Insights",
     "link_research": "Research",
-    "link_contact": "Contact",
+    "link_blog": "Blog",
+    "link_contact": "Discuss a project",
     "book_call": "Book a call",
-    "follow_x": "Follow us on X",
-    "follow_linkedin": "Follow us on LinkedIn",
+    "follow_x": "ScaleJade on X",
+    "follow_linkedin": "ScaleJade on LinkedIn",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use"
+  },
+  "ServicePages": {
+    "meta_title": "Services | ScaleJade",
+    "meta_description": "Enterprise systems, applied AI and automation, data and systems integration, and engineering partnerships from an independent engineering firm based in Indonesia.",
+    "label": "Services",
+    "title": "Four services, described by what you receive.",
+    "intro": "Choose one piece of work or combine them. Before development begins we agree on the scope, the acceptance tests and the handover.",
+    "supporting_title": "Supporting capabilities",
+    "supporting_body": "We use these where a project calls for them. They can also be discussed on their own.",
+    "view": "See what is included",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "problem": "The problem",
+    "example": "An example",
+    "example_note": "Illustration with fictional data. It does not describe a client project.",
+    "delivers": "What you receive",
+    "boundary": "Who decides",
+    "related": "Other services",
+    "close_title": "Not sure which one fits?",
+    "close_body": "Describe the process and the result you need. We will suggest where to start.",
+    "close_cta": "Discuss a project",
+    "close_line": "Tell us how it works today and what a successful result would look like."
+  },
+  "Partners": {
+    "meta_title": "Engineering Partnerships | ScaleJade",
+    "meta_description": "A defined deliverable within a larger project, for agencies and integrators. ScaleJade works with your delivery lead from Indonesia and hands over tested code and documentation.",
+    "label": "Engineering partnerships",
+    "title": "An engineering partner for your next delivery.",
+    "intro": "If a release depends on an integration, a migration or a review workflow, we can take responsibility for that part of the project. We work alongside your delivery lead, agree on acceptance tests and hand over the code and documentation your team needs.",
+    "cta": "Discuss a partnership",
+    "who_title": "Who we work with",
+    "who": [
+      {
+        "title": "Agencies and product teams abroad",
+        "body": "You lead the client relationship and the release. We take one defined part and work remotely from Indonesia, with meeting hours agreed around both time zones."
+      },
+      {
+        "title": "Integrators in Indonesia",
+        "body": "You hold the main contract. We deliver a module, a data migration or a review step inside it, in Indonesian or English."
+      }
+    ],
+    "start_title": "Ways to start",
+    "start": [
+      {
+        "title": "A focused first assignment",
+        "body": "One integration or component with its own tests. Both teams learn how the other works before committing to more."
+      },
+      {
+        "title": "A larger delivery",
+        "body": "Several modules in agreed stages, planned with your lead and confirmed one stage at a time."
+      }
+    ],
+    "sample": {
+      "label": "Illustration",
+      "title": "Agree on three records before writing any code.",
+      "intro": "A customer import, described by what should happen to each row. These cases become acceptance tests that both teams can run again after handover.",
+      "headers": {
+        "row": "Row",
+        "record": "Record",
+        "result": "Result"
+      },
+      "rows": [
+        {
+          "row": "1",
+          "record": "A new customer with every field present",
+          "status": "Created",
+          "result": "Created once. Sending the file again does not create a second record."
+        },
+        {
+          "row": "2",
+          "record": "A customer who already exists",
+          "status": "Flagged",
+          "result": "Flagged as a duplicate. The original record stays as it was."
+        },
+        {
+          "row": "3",
+          "record": "A customer without an email address",
+          "status": "Returned",
+          "result": "Returned with “row 3, field: email” so it can be corrected."
+        }
+      ],
+      "note": "Fictional data"
+    },
+    "terms_title": "What we settle at the start",
+    "terms": [
+      {
+        "title": "Your lead’s role",
+        "body": "Sets priorities, answers questions about the wider system and accepts the work. We name one engineer as the contact on our side."
+      },
+      {
+        "title": "End-client permission",
+        "body": "You confirm that subcontracting is allowed and what we may know about the end client. If it is not allowed, we do not take the work."
+      },
+      {
+        "title": "Access",
+        "body": "We ask only for the environments and data the task needs. Test data comes first. Access ends at handover."
+      },
+      {
+        "title": "Confidentiality",
+        "body": "Covered by a written agreement before you share anything sensitive. We do not contact your client or publish the work without permission."
+      },
+      {
+        "title": "Code ownership",
+        "body": "Stated in the agreement for each assignment, including any existing or open-source components."
+      },
+      {
+        "title": "After handover",
+        "body": "A period for questions and corrections, agreed in advance. Further support is a separate arrangement."
+      }
+    ],
+    "close_title": "Which part could your team put to use on its own?",
+    "close_body": "Send us the piece that is holding up the release, the date it is needed and what your team already has. Please leave out client names at this stage."
+  },
+  "Contact": {
+    "meta_title": "Discuss a project | ScaleJade",
+    "meta_description": "Tell ScaleJade how the process works today and what a successful result would look like. For projects and engineering partnerships, in Indonesia and abroad.",
+    "label": "Contact",
+    "title": "What would you like to improve?",
+    "title_partner": "Which part of the delivery do you need help with?",
+    "intro": "Tell us how the process works today and what a successful result would look like. A fictional example is enough for a first conversation.",
+    "intro_partner": "Tell us which part is holding up the release, when it is needed and what your team already has. Please leave out your client’s name for now.",
+    "email_label": "Email us directly",
+    "email_body": "Write to us in English or Indonesian. A few sentences about the process, the result you need and any key dates are enough.",
+    "call_title": "Book a call",
+    "call_body": "Choose a 30-minute slot. Scheduling is handled by Calendly.",
+    "call_link": "Open the calendar in a new tab",
+    "call_iframe": "Schedule a call with ScaleJade",
+    "form": {
+      "title": "Send an enquiry",
+      "required": "required",
+      "optional": "optional",
+      "intent": "What is this about?",
+      "intent_project": "A project for our organization",
+      "intent_partner": "An engineering partnership",
+      "service": "Which service fits best?",
+      "service_none": "Not sure, or something else",
+      "email": "Reply email",
+      "email_hint": "Work or personal, whichever you read.",
+      "name": "Your name",
+      "organization": "Organization",
+      "description": "What do you need?",
+      "description_hint": "The current process, the result you need and any deadline. Please leave out confidential information and personal data about other people.",
+      "budget": "Approximate budget",
+      "budget_hint": "Leave it empty if you do not know yet.",
+      "currency": "Currency",
+      "currency_none": "Not sure",
+      "timeline": "Timeline",
+      "timeline_hint": "For example, a release date or a preferred start.",
+      "submit": "Send enquiry",
+      "submit_new": "Send as a new enquiry",
+      "pending": "Sending…",
+      "privacy": "We use this information to reply to you and keep a record of the enquiry. See our <link>Privacy Policy</link>.",
+      "errors": {
+        "email_required": "Enter an email address so we can reply.",
+        "email_invalid": "Check the email address. It should look like name@example.com.",
+        "description_required": "Add a short description of what you need.",
+        "description_short": "Add a little more detail, at least 20 characters.",
+        "too_long": "This is too long. Please shorten it.",
+        "currency_required": "Choose a currency for the budget.",
+        "invalid": "Choose one of the options."
+      },
+      "invalid_title": "Please check the highlighted fields.",
+      "failed_title": "Your enquiry was not sent.",
+      "failed_body": "Your text is still here. Try again, or email it to us at {email}.",
+      "unavailable_title": "The form is not available right now.",
+      "unavailable_body": "Your enquiry was not accepted, and your text is still here. Please email it to us at {email}.",
+      "uncertain_title": "We could not confirm that your enquiry arrived.",
+      "uncertain_body": "Your text is still here. Send it again to check; it will not be recorded twice. You can also email us at {email}.",
+      "earlier_title": "We already have an earlier version of this enquiry.",
+      "earlier_body": "Your latest changes have not been sent. You can send this version as a new enquiry, or email the changes to {email}.",
+      "limited_title": "Too many attempts.",
+      "limited_body": "Please wait a few minutes, or email us at {email}.",
+      "success_title": "We have received your enquiry.",
+      "success_body": "We will reply to the email address you gave us. To add something, write to {email}.",
+      "another": "Send another enquiry"
+    }
   }
 }

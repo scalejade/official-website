@@ -16,8 +16,8 @@ export async function generateMetadata({
 
     const title = isId ? 'Riset & Publikasi | ScaleJade' : 'Research & Papers | ScaleJade';
     const description = isId
-        ? 'Publikasi riset terapan ScaleJade di bidang AI, blockchain, sistem terdistribusi, dan keamanan — mengubah penelitian mutakhir menjadi sistem andal untuk industri teregulasi.'
-        : 'Applied research papers from ScaleJade across AI, blockchain, distributed systems, and security — turning frontier work into reliable systems for regulated industries.';
+        ? 'Publikasi riset terapan ScaleJade di bidang AI, sistem terdistribusi, dan keamanan, lengkap dengan metode dan batasannya.'
+        : 'Applied research papers from ScaleJade on AI, distributed systems and security, with the method and limits of each result.';
 
     return {
         metadataBase: new URL(BASE),
@@ -66,8 +66,8 @@ export default async function ResearchPage({
     const badge = isId ? 'Riset' : 'Research';
     const heading = isId ? 'Riset & Publikasi' : 'Research & Papers';
     const intro = isId
-        ? 'Penelitian terapan dari tim ScaleJade. Kami meneliti secara terbuka, mengukur dengan jujur, dan merilis sistem yang tahan terhadap tuntutan dunia nyata.'
-        : 'Applied research from the ScaleJade team. ScaleJade works in the open, measures honestly, and publishes systems that hold up under real-world demands.';
+        ? 'Penelitian terapan dari tim ScaleJade. Setiap makalah menjelaskan metode dan batasan hasilnya.'
+        : 'Applied research from the ScaleJade team. Each paper describes its method and the limits of its results.';
     const allLabel = isId ? 'Semua' : 'All';
 
     return (
@@ -98,7 +98,7 @@ export default async function ResearchPage({
 
             {/* Header */}
             <section className="px-6 max-w-6xl mx-auto mb-16">
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
                     <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-scalejade-800/20 bg-surface px-3 py-1 text-sm font-medium text-scalejade-800">
                         {badge}
                     </span>

@@ -1,0 +1,196 @@
+{
+  "source": "Copied from the CRM's docs/contract-fixtures.json. Copy the intake cases again when that file changes.",
+  "cases": [
+    {
+      "id": "intake",
+      "description": "A website enquiry. The receipt is all the website learns.",
+      "request": {
+        "auth": "website",
+        "method": "POST",
+        "path": "/intake/website/",
+        "idempotency_key": "website:7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+        "body": {
+          "submission_id": "7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+          "email": "buyer@example.com",
+          "organization": "Example Agency",
+          "intent": "partner",
+          "service": "data_integration",
+          "locale": "en",
+          "origin_path": "/partners",
+          "description": "We need a partner to integrate two order APIs.",
+          "budget_text": "500–750",
+          "currency": "USD",
+          "timeline": "Next month"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "data": {
+            "id": "<uuid>"
+          },
+          "created": true
+        }
+      },
+      "save": {
+        "receipt_id": "data.id"
+      }
+    },
+    {
+      "id": "intake-replay",
+      "description": "The same submission again returns the same receipt.",
+      "request": {
+        "auth": "website",
+        "method": "POST",
+        "path": "/intake/website/",
+        "idempotency_key": "website:7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+        "body": {
+          "submission_id": "7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+          "email": "buyer@example.com",
+          "organization": "Example Agency",
+          "intent": "partner",
+          "service": "data_integration",
+          "locale": "en",
+          "origin_path": "/partners",
+          "description": "We need a partner to integrate two order APIs.",
+          "budget_text": "500–750",
+          "currency": "USD",
+          "timeline": "Next month"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "{{receipt_id}}"
+          },
+          "created": false
+        }
+      }
+    },
+    {
+      "id": "intake-conflict",
+      "description": "The same id with other content changes nothing.",
+      "request": {
+        "auth": "website",
+        "method": "POST",
+        "path": "/intake/website/",
+        "idempotency_key": "website:7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+        "body": {
+          "submission_id": "7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+          "email": "buyer@example.com",
+          "organization": "Example Agency",
+          "intent": "partner",
+          "service": "data_integration",
+          "locale": "en",
+          "origin_path": "/partners",
+          "description": "We need a partner to integrate two order APIs. Edited.",
+          "budget_text": "500–750",
+          "currency": "USD",
+          "timeline": "Next month"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "error": "This submission was already received with different content"
+        }
+      }
+    },
+    {
+      "id": "intake-unknown-field",
+      "description": "Privileged or unknown fields are refused.",
+      "request": {
+        "auth": "website",
+        "method": "POST",
+        "path": "/intake/website/",
+        "idempotency_key": "website:7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+        "body": {
+          "submission_id": "7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+          "email": "buyer@example.com",
+          "organization": "Example Agency",
+          "intent": "partner",
+          "service": "data_integration",
+          "locale": "en",
+          "origin_path": "/partners",
+          "description": "We need a partner to integrate two order APIs.",
+          "budget_text": "500–750",
+          "currency": "USD",
+          "timeline": "Next month",
+          "owner": "raka"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": "Invalid enquiry",
+          "details": {
+            "_": "unknown field"
+          }
+        }
+      }
+    },
+    {
+      "id": "intake-invalid",
+      "description": "Errors name the field, never its content.",
+      "request": {
+        "auth": "website",
+        "method": "POST",
+        "path": "/intake/website/",
+        "idempotency_key": "website:7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+        "body": {
+          "submission_id": "7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+          "email": "nobody",
+          "organization": "Example Agency",
+          "intent": "partner",
+          "service": "data_integration",
+          "locale": "en",
+          "origin_path": "/partners?ref=x",
+          "description": "We need a partner to integrate two order APIs.",
+          "budget_text": "500–750",
+          "currency": "USD",
+          "timeline": "Next month"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": "Invalid enquiry",
+          "details": {
+            "email": "invalid",
+            "origin_path": "invalid"
+          }
+        }
+      }
+    },
+    {
+      "id": "intake-agent-token",
+      "description": "The agent token does not open the intake.",
+      "request": {
+        "auth": "agent:raka",
+        "method": "POST",
+        "path": "/intake/website/",
+        "idempotency_key": "website:7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+        "body": {
+          "submission_id": "7a961cb7-2fa9-4808-83f6-5a68d8156baf",
+          "email": "buyer@example.com",
+          "organization": "Example Agency",
+          "intent": "partner",
+          "service": "data_integration",
+          "locale": "en",
+          "origin_path": "/partners",
+          "description": "We need a partner to integrate two order APIs.",
+          "budget_text": "500–750",
+          "currency": "USD",
+          "timeline": "Next month"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "Invalid token"
+        }
+      }
+    }
+  ]
+}
