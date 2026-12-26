@@ -25,7 +25,7 @@ const CLIENT_NAMESPACES = ['Nav'] as const;
 
 const DEFAULT_TITLE = 'ScaleJade | Enterprise Systems, Applied AI and Integration';
 const DESCRIPTION =
-  'ScaleJade is an independent engineering firm based in Indonesia. We build enterprise systems, apply AI to document review and connect data across platforms.';
+  'ScaleJade is an independent engineering firm based in Southeast Asia. We build enterprise systems, apply AI to document review and connect data across platforms.';
 
 export const viewport: Viewport = {
   themeColor: [

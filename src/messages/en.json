@@ -1,6 +1,6 @@
 {
   "Hero": {
-    "badge": "Independent engineering firm · Indonesia",
+    "badge": "Independent engineering firm · Southeast Asia",
     "title": "Engineering the systems behind critical business operations.",
     "subtitle": "We build enterprise systems, apply AI to document review and connect data across platforms. Our engineers work directly with institutions and technology partners, from a single integration to a complete platform.",
     "cta_primary": "Discuss a project",
@@ -43,9 +43,9 @@
   },
   "About": {
     "meta_title": "About | ScaleJade",
-    "meta_description": "ScaleJade is an independent engineering firm based in Indonesia. Clients work directly with the engineers responsible for delivery.",
+    "meta_description": "ScaleJade is an independent engineering firm based in Southeast Asia. Clients work directly with the engineers responsible for delivery.",
     "label": "About",
-    "title": "ScaleJade is an independent engineering firm based in Indonesia.",
+    "title": "ScaleJade is an independent engineering firm based in Southeast Asia.",
     "intro": "We build systems that give financial institutions and operations teams a clear record of how decisions are made. Our work combines enterprise engineering, applied AI and data integration.",
     "clarity_title": "What we design for",
     "clarity": [
@@ -72,7 +72,7 @@
       }
     ],
     "where_title": "Where we work",
-    "where_text": "We are based in Indonesia and work with clients and technology partners in Indonesia and abroad. Remote projects run on agreed meeting hours, in English or Indonesian.",
+    "where_text": "We are based in Southeast Asia and work with clients and technology partners across the region and beyond. Remote projects run on agreed meeting hours, in English or Indonesian.",
     "research_title": "Research",
     "research_text": "We publish some of our engineering research, with the method and the limits of each result.",
     "research_cta": "Read our research",
@@ -403,7 +403,7 @@
     }
   },
   "Footer": {
-    "tagline": "An independent engineering firm based in Indonesia, available for projects in Indonesia and abroad.",
+    "tagline": "An independent engineering firm based in Southeast Asia, available for projects across the region and beyond.",
     "services": "Services",
     "company": "Company",
     "reading": "Reading",
@@ -425,7 +425,7 @@
   },
   "ServicePages": {
     "meta_title": "Services | ScaleJade",
-    "meta_description": "Enterprise systems, applied AI and automation, data and systems integration, and engineering partnerships from an independent engineering firm based in Indonesia.",
+    "meta_description": "Enterprise systems, applied AI and automation, data and systems integration, and engineering partnerships from an independent engineering firm based in Southeast Asia.",
     "label": "Services",
     "title": "Four services, described by what you receive.",
     "intro": "Choose one piece of work or combine them. Before development begins we agree on the scope, the acceptance tests and the handover.",
@@ -447,7 +447,7 @@
   },
   "Partners": {
     "meta_title": "Engineering Partnerships | ScaleJade",
-    "meta_description": "A defined deliverable within a larger project, for agencies and integrators. ScaleJade works with your delivery lead from Indonesia and hands over tested code and documentation.",
+    "meta_description": "A defined deliverable within a larger project, for agencies and integrators. ScaleJade works with your delivery lead from Southeast Asia and hands over tested code and documentation.",
     "label": "Engineering partnerships",
     "title": "An engineering partner for your next delivery.",
     "intro": "If a release depends on an integration, a migration or a review workflow, we can take responsibility for that part of the project. We work alongside your delivery lead, agree on acceptance tests and hand over the code and documentation your team needs.",
@@ -456,7 +456,7 @@
     "who": [
       {
         "title": "Agencies and product teams abroad",
-        "body": "You lead the client relationship and the release. We take one defined part and work remotely from Indonesia, with meeting hours agreed around both time zones."
+        "body": "You lead the client relationship and the release. We take one defined part and work remotely from Southeast Asia, with meeting hours agreed around both time zones."
       },
       {
         "title": "Integrators in Indonesia",
@@ -537,7 +537,7 @@
   },
   "Contact": {
     "meta_title": "Discuss a project | ScaleJade",
-    "meta_description": "Tell ScaleJade how the process works today and what a successful result would look like. For projects and engineering partnerships, in Indonesia and abroad.",
+    "meta_description": "Tell ScaleJade how the process works today and what a successful result would look like. For projects and engineering partnerships, in Southeast Asia and beyond.",
     "label": "Contact",
     "title": "What would you like to improve?",
     "title_partner": "Which part of the delivery do you need help with?",

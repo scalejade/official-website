@@ -1,6 +1,6 @@
 {
   "Hero": {
-    "badge": "Firma rekayasa teknologi independen · Indonesia",
+    "badge": "Firma rekayasa teknologi independen · Asia Tenggara",
     "title": "Merancang dan membangun sistem untuk proses bisnis yang paling menentukan.",
     "subtitle": "Kami membangun sistem perusahaan, menerapkan AI untuk menelaah dokumen, dan menghubungkan data antarplatform. Tim kami bekerja langsung dengan institusi dan mitra teknologi, mulai dari satu integrasi hingga pengembangan platform secara menyeluruh.",
     "cta_primary": "Diskusikan proyek",
@@ -43,9 +43,9 @@
   },
   "About": {
     "meta_title": "Tentang kami | ScaleJade",
-    "meta_description": "ScaleJade adalah firma rekayasa teknologi independen yang berbasis di Indonesia. Klien bekerja langsung dengan tim teknis yang bertanggung jawab atas hasilnya.",
+    "meta_description": "ScaleJade adalah firma rekayasa teknologi independen yang berbasis di Asia Tenggara. Klien bekerja langsung dengan tim teknis yang bertanggung jawab atas hasilnya.",
     "label": "Tentang kami",
-    "title": "ScaleJade adalah firma rekayasa teknologi independen yang berbasis di Indonesia.",
+    "title": "ScaleJade adalah firma rekayasa teknologi independen yang berbasis di Asia Tenggara.",
     "intro": "Kami membangun sistem yang membantu institusi keuangan dan tim operasional menelusuri dasar setiap keputusan. Pekerjaan kami menggabungkan rekayasa sistem perusahaan, penerapan AI, dan integrasi data.",
     "clarity_title": "Dasar rancangan kami",
     "clarity": [
@@ -72,7 +72,7 @@
       }
     ],
     "where_title": "Tempat kami bekerja",
-    "where_text": "Kami berbasis di Indonesia dan bekerja dengan klien serta mitra teknologi di dalam dan luar negeri. Proyek jarak jauh berjalan dengan jam rapat yang disepakati, dalam bahasa Indonesia atau Inggris.",
+    "where_text": "Kami berbasis di Asia Tenggara dan bekerja dengan klien serta mitra teknologi di dalam dan luar kawasan ini. Proyek jarak jauh berjalan dengan jam rapat yang disepakati, dalam bahasa Indonesia atau Inggris.",
     "research_title": "Riset",
     "research_text": "Kami menerbitkan sebagian riset rekayasa kami, lengkap dengan metode dan batasan setiap hasilnya.",
     "research_cta": "Baca riset kami",
@@ -403,7 +403,7 @@
     }
   },
   "Footer": {
-    "tagline": "Firma rekayasa teknologi independen yang berbasis di Indonesia, terbuka untuk proyek di dalam dan luar negeri.",
+    "tagline": "Firma rekayasa teknologi independen yang berbasis di Asia Tenggara, terbuka untuk proyek di dalam dan luar kawasan ini.",
     "services": "Layanan",
     "company": "Perusahaan",
     "reading": "Bacaan",
@@ -425,7 +425,7 @@
   },
   "ServicePages": {
     "meta_title": "Layanan | ScaleJade",
-    "meta_description": "Sistem perusahaan, AI terapan dan otomasi, integrasi data dan sistem, serta kemitraan teknologi dari firma rekayasa teknologi independen yang berbasis di Indonesia.",
+    "meta_description": "Sistem perusahaan, AI terapan dan otomasi, integrasi data dan sistem, serta kemitraan teknologi dari firma rekayasa teknologi independen yang berbasis di Asia Tenggara.",
     "label": "Layanan",
     "title": "Empat layanan dengan hasil kerja yang jelas.",
     "intro": "Pilih satu pekerjaan atau gabungkan beberapa. Sebelum pengembangan dimulai, kami menyepakati lingkup, uji penerimaan, dan serah terima.",
@@ -460,7 +460,7 @@
       },
       {
         "title": "Agensi dan tim produk di luar negeri",
-        "body": "Anda memimpin hubungan dengan klien dan rilisnya. Kami menangani satu bagian secara jarak jauh dari Indonesia, dengan jam rapat yang disesuaikan untuk kedua zona waktu."
+        "body": "Anda memimpin hubungan dengan klien dan rilisnya. Kami menangani satu bagian secara jarak jauh dari Asia Tenggara, dengan jam rapat yang disesuaikan untuk kedua zona waktu."
       }
     ],
     "start_title": "Cara memulai",

@@ -39,9 +39,9 @@ export async function GET() {
 
 > ${TAGLINE.en}
 
-ScaleJade is an independent engineering firm based in Indonesia, operated by
+ScaleJade is an independent engineering firm based in Southeast Asia, operated by
 ${LEGAL_ENTITY}. It works with institutions and technology partners in
-Indonesia and abroad, from a single integration to a complete platform.
+Southeast Asia and beyond, from a single integration to a complete platform.
 Contact: ${CONTACT_EMAIL}
 
 ## Services

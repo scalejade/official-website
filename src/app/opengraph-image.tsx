@@ -39,7 +39,7 @@ export default async function Image() {
                     {TAGLINE.en}
                 </div>
                 <div style={{ display: 'flex', fontSize: 26, color: '#d1fae5' }}>
-                    Independent engineering firm · Indonesia
+                    Independent engineering firm · Southeast Asia
                 </div>
             </div>
         ),
