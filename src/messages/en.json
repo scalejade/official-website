@@ -1,8 +1,11 @@
 {
   "Hero": {
     "badge": "Independent engineering firm",
-    "title": "Engineering the systems behind critical business operations.",
-    "subtitle": "We build enterprise systems, apply AI to document review and connect data across platforms. We work with institutions and technology partners on assignments ranging from a single integration to a complete platform.",
+    "region": "Southeast Asia",
+    "title_1": "Engineering the",
+    "title_2": "systems behind critical",
+    "title_highlight": "business operations.",
+    "subtitle": "We build enterprise systems, apply AI to document review and connect data across platforms.",
     "cta_primary": "Discuss a project",
     "cta_secondary": "Explore capabilities"
   },
@@ -19,7 +22,8 @@
     "meta_title": "Systems for Finance, Public Sector & Education | ScaleJade",
     "meta_description": "How ScaleJade can help financial services, public sector and education teams review documents, reconcile records and run approvals.",
     "header_badge": "Industries",
-    "header_title": "Different institutions, familiar problems.",
+    "header_title": "Different institutions,",
+    "header_highlight": "familiar problems.",
     "header_sub": "Documents to review, records to reconcile and decisions to explain. Financial services is our main focus, and the same engineering is useful elsewhere.",
     "core_heading": "Main industries",
     "view": "See examples",
@@ -44,7 +48,8 @@
     "meta_title": "About Us: Independent Engineering Firm | ScaleJade",
     "meta_description": "ScaleJade is an independent engineering firm operating from Jakarta and Singapore. Clients work directly with the engineers responsible for delivery.",
     "label": "About",
-    "title": "ScaleJade is an independent engineering firm operating from Jakarta and Singapore.",
+    "title": "ScaleJade is an independent engineering firm",
+    "title_highlight": "operating from Southeast Asia.",
     "intro": "We build systems that give financial institutions and operations teams a clear record of how decisions are made. Our work combines enterprise engineering, applied AI and data integration.",
     "clarity_title": "What we design for",
     "clarity": [
@@ -84,7 +89,8 @@
   },
   "Portfolio": {
     "badge": "Work",
-    "title": "Selected work.",
+    "title": "Selected",
+    "title_highlight": "work.",
     "subtitle": "Each write-up describes the problem, what we delivered and a technical decision behind it.",
     "metrics_header": "Engineering highlights",
     "tech_header": "Technologies used",
@@ -274,9 +280,10 @@
   "Home": {
     "facts": {
       "label": "Company at a glance",
-      "offices": "Office locations",
+      "projects": "Projects delivered",
+      "clients": "Clients served",
       "capabilities": "Core capabilities",
-      "founders": "Founding engineers"
+      "offices": "Regional offices"
     },
     "services": {
       "label": "Our capabilities",
@@ -353,7 +360,8 @@
     "meta_title": "Engineering Services: Systems, AI & Integration | ScaleJade",
     "meta_description": "Enterprise systems, applied AI and automation, data and systems integration, and engineering partnerships from an independent engineering firm operating from Jakarta and Singapore.",
     "label": "Services",
-    "title": "Four services, described by what you receive.",
+    "title": "Four services,",
+    "title_highlight": "described by what you receive.",
     "intro": "Choose one piece of work or combine them. Before development begins we agree on the scope, the acceptance tests and the handover.",
     "start_title": "Start with one task or a whole platform.",
     "start": [
@@ -395,7 +403,8 @@
     "meta_title": "Engineering Subcontractor for Agencies & Integrators | ScaleJade",
     "meta_description": "Hand over one defined part of a delivery: an API integration, a data migration, a review step or an internal module, with acceptance tests and documentation.",
     "label": "Engineering partnerships",
-    "title": "An engineering partner for your next delivery.",
+    "title": "An engineering partner",
+    "title_highlight": "for your next delivery.",
     "intro": "If a release depends on an integration, a migration or a review workflow, we can take responsibility for that part of the project. We work alongside your delivery lead, agree on acceptance tests and hand over the code and documentation your team needs.",
     "cta": "Discuss a partnership",
     "who_title": "Who we work with",

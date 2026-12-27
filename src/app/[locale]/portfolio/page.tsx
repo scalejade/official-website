@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Metadata } from 'next';
 
 import { ButtonLink } from '@/components/ButtonLink';
+import { WorkArt } from '@/components/PageArt';
 import { contactHref } from '@/lib/contact-link';
 import { BOTH_LANGUAGES, ENGLISH_ONLY, SITE_URL as BASE, contentPath, localizedUrl, toLocale } from '@/lib/locale-url';
 import { listPath, pageMetadata } from '@/lib/metadata';
@@ -89,16 +90,18 @@ export default async function PortfolioPage({ params, searchParams }: Props) {
             />
 
             {/* 1. Header */}
-            <section className="border-b border-line bg-paper px-6 pb-16 pt-20 md:pb-24 md:pt-28" aria-labelledby="portfolio-heading">
-                <div className="mx-auto max-w-7xl">
-                <span className="text-sm font-medium text-scalejade-600 mb-5 block">
+            <section className="relative isolate overflow-hidden border-b border-line bg-paper px-6 pb-16 pt-20 md:pb-24 md:pt-28" aria-labelledby="portfolio-heading">
+                <WorkArt />
+                <div className="mx-auto max-w-7xl lg:pr-[min(36vw,30rem)]">
+                <span className="mb-5 flex items-center gap-3 text-sm font-medium text-scalejade-700">
+                    <span className="h-px w-7 bg-scalejade-600 max-md:hidden" aria-hidden="true" />
                     {t('badge')}
                 </span>
                 <h1
                     id="portfolio-heading"
                     className="text-4xl md:text-6xl font-semibold leading-[1.06] tracking-tight text-ink-950 mb-6"
                 >
-                    {t('title')}
+                    {t('title')} <span className="text-scalejade-800">{t('title_highlight')}</span>
                 </h1>
                 <p className="text-lg md:text-xl text-ink-700 leading-relaxed max-w-[58ch]">
                     {projects.length > 0 ? t('subtitle') : t('none')}

@@ -1,8 +1,11 @@
 {
   "Hero": {
     "badge": "Firma rekayasa teknologi independen",
-    "title": "Merancang dan membangun sistem untuk proses bisnis yang paling menentukan.",
-    "subtitle": "Kami membangun sistem perusahaan, menerapkan AI untuk menelaah dokumen, dan menghubungkan data antarplatform. Kami bekerja dengan institusi dan mitra teknologi, mulai dari satu integrasi hingga pengembangan platform secara menyeluruh.",
+    "region": "Asia Tenggara",
+    "title_1": "Merancang dan membangun",
+    "title_2": "sistem untuk proses bisnis",
+    "title_highlight": "yang paling menentukan.",
+    "subtitle": "Kami membangun sistem perusahaan, menerapkan AI untuk menelaah dokumen, dan menghubungkan data antarplatform.",
     "cta_primary": "Diskusikan proyek",
     "cta_secondary": "Jelajahi kapabilitas"
   },
@@ -19,7 +22,8 @@
     "meta_title": "Sistem untuk Keuangan, Sektor Publik & Pendidikan | ScaleJade",
     "meta_description": "Bagaimana ScaleJade dapat membantu tim jasa keuangan, sektor publik, dan pendidikan menelaah dokumen, mencocokkan data, dan menjalankan persetujuan.",
     "header_badge": "Industri",
-    "header_title": "Institusinya berbeda, masalahnya serupa.",
+    "header_title": "Institusinya berbeda,",
+    "header_highlight": "masalahnya serupa.",
     "header_sub": "Ada dokumen yang harus ditelaah, data yang harus dicocokkan, dan keputusan yang harus dijelaskan. Fokus utama kami adalah jasa keuangan, dan pendekatan yang sama berguna di bidang lain.",
     "core_heading": "Industri utama",
     "view": "Lihat contoh",
@@ -44,7 +48,8 @@
     "meta_title": "Tentang Kami: Firma Rekayasa Teknologi | ScaleJade",
     "meta_description": "ScaleJade adalah firma rekayasa teknologi independen yang beroperasi dari Jakarta dan Singapura. Klien bekerja langsung dengan tim teknis yang bertanggung jawab atas hasilnya.",
     "label": "Tentang kami",
-    "title": "ScaleJade adalah firma rekayasa teknologi independen yang beroperasi dari Jakarta dan Singapura.",
+    "title": "ScaleJade adalah firma rekayasa teknologi independen",
+    "title_highlight": "yang beroperasi dari Asia Tenggara.",
     "intro": "Kami membangun sistem yang membantu institusi keuangan dan tim operasional menelusuri dasar setiap keputusan. Pekerjaan kami menggabungkan rekayasa sistem perusahaan, penerapan AI, dan integrasi data.",
     "clarity_title": "Dasar rancangan kami",
     "clarity": [
@@ -84,7 +89,8 @@
   },
   "Portfolio": {
     "badge": "Portofolio",
-    "title": "Hasil kerja pilihan.",
+    "title": "Hasil kerja",
+    "title_highlight": "pilihan.",
     "subtitle": "Setiap tulisan menjelaskan masalahnya, apa yang kami serahkan, dan satu keputusan teknis di baliknya.",
     "metrics_header": "Sorotan rekayasa",
     "tech_header": "Teknologi yang Digunakan",
@@ -274,9 +280,10 @@
   "Home": {
     "facts": {
       "label": "Sekilas perusahaan",
-      "offices": "Lokasi kantor",
+      "projects": "Proyek diselesaikan",
+      "clients": "Klien dilayani",
       "capabilities": "Kapabilitas utama",
-      "founders": "Pendiri berlatar belakang teknik"
+      "offices": "Kantor regional"
     },
     "services": {
       "label": "Kapabilitas kami",
@@ -353,7 +360,8 @@
     "meta_title": "Layanan Teknologi: Sistem, AI & Integrasi | ScaleJade",
     "meta_description": "Sistem perusahaan, AI terapan dan otomasi, integrasi data dan sistem, serta kemitraan teknologi dari firma rekayasa teknologi independen yang beroperasi dari Jakarta dan Singapura.",
     "label": "Layanan",
-    "title": "Empat layanan dengan hasil kerja yang jelas.",
+    "title": "Empat layanan",
+    "title_highlight": "dengan hasil kerja yang jelas.",
     "intro": "Pilih satu pekerjaan atau gabungkan beberapa. Sebelum pengembangan dimulai, kami menyepakati lingkup, uji penerimaan, dan serah terima.",
     "start_title": "Mulai dari satu tugas atau satu platform.",
     "start": [
@@ -395,7 +403,8 @@
     "meta_title": "Subkontraktor Teknologi untuk Agensi & Integrator | ScaleJade",
     "meta_description": "Serahkan satu bagian proyek yang jelas: integrasi API, migrasi data, tahap pemeriksaan, atau modul internal, lengkap dengan uji penerimaan dan dokumentasi.",
     "label": "Kemitraan teknologi",
-    "title": "Mitra teknis untuk proyek Anda berikutnya.",
+    "title": "Mitra teknis",
+    "title_highlight": "untuk proyek Anda berikutnya.",
     "intro": "Bila peluncuran proyek bergantung pada integrasi, migrasi data, atau alur pemeriksaan, kami dapat menangani bagian tersebut bersama tim Anda. Kami menyepakati kriteria penerimaan sejak awal dan menyerahkan kode serta dokumentasi yang diperlukan tim Anda.",
     "cta": "Bahas kemitraan",
     "who_title": "Dengan siapa kami bekerja",

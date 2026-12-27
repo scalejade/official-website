@@ -55,14 +55,8 @@ export const OFFICES: Office[] = [
     },
 ];
 
-/** 'Jakarta & Singapore' */
-export const officeCities = (locale: Locale) => OFFICES.map((office) => office.city[locale]).join(' & ');
-
 /** Anchor of the office section on /contact. */
 export const OFFICES_ANCHOR = 'offices';
-
-/** Founders with an engineering background, confirmed by the founder. */
-export const FOUNDING_ENGINEERS = 3;
 
 export const CONTACT_EMAIL = 'teams@scalejade.com';
 

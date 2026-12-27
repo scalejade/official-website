@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import './page-hooks.mjs';
 
 import { getCompanyFacts } from '../src/data/company-facts.ts';
-import { DESCRIPTION, LEGAL_ENTITY, OFFICES } from '../src/lib/company.ts';
+import { DESCRIPTION, LEGAL_ENTITY, OFFICES, TAGLINE } from '../src/lib/company.ts';
 
 type Page = (props: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) => Promise<React.ReactNode>;
 
@@ -82,14 +82,45 @@ test('the homepage shows selected work only for a featured project', async () =>
     }
 });
 
-test('the homepage opens with both cities and three facts', async () => {
-    Object.assign(globalThis, { __projects: { data: [], error: null } });
-    for (const [locale, cities] of [['en', 'Jakarta & Singapore'], ['id', 'Jakarta & Singapura']] as const) {
-        assert.deepEqual(getCompanyFacts(locale).map((f) => f.value), [2, 4, 3]);
-        const html = await render(Home, locale);
-        assert.equal(html.match(/<h1/g)?.length, 1);
-        assert.ok(html.indexOf(cities) < html.indexOf('<h1'), 'cities above the heading');
-        for (const n of ['02', '04', '03']) assert.ok(html.includes(`>${n}</span>`), n);
+const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+test('the homepage opens with the promise, the region and four figures', async () => {
+    assert.deepEqual(getCompanyFacts().map((f) => [f.key, f.value, f.plus ?? false]), [
+        ['projects', '8', true], ['clients', '5', true], ['capabilities', '04', false], ['offices', '02', false],
+    ]);
+    const expected = {
+        en: {
+            eyebrow: 'Independent engineering firm Southeast Asia', highlight: 'business operations.', label: 'Company at a glance',
+            figures: ['8+ Projects delivered', '5+ Clients served', '04 Core capabilities', '02 Regional offices'],
+            actions: [['/contact?from=/', 'Discuss a project'], ['/services', 'Explore capabilities']],
+        },
+        id: {
+            eyebrow: 'Firma rekayasa teknologi independen Asia Tenggara', highlight: 'yang paling menentukan.', label: 'Sekilas perusahaan',
+            figures: ['8+ Proyek diselesaikan', '5+ Klien dilayani', '04 Kapabilitas utama', '02 Kantor regional'],
+            actions: [['/id/contact?from=/', 'Diskusikan proyek'], ['/id/services', 'Jelajahi kapabilitas']],
+        },
+    };
+    // With and without featured work, and with the database down.
+    for (const projects of [{ data: [], error: null }, { data: [{ ...row, is_featured: true }], error: null }, { offline: true }]) {
+        Object.assign(globalThis, { __projects: projects });
+        for (const locale of ['en', 'id'] as const) {
+            const want = expected[locale];
+            const html = await render(Home, locale);
+            const [hero, figures] = html.match(/<section[^]*?<\/section>/g)!;
+
+            const titles = [...html.matchAll(/<h1[^>]*>([^]*?)<\/h1>/g)];
+            assert.deepEqual(titles.map((m) => text(m[1])), [TAGLINE[locale]]);
+            assert.ok(titles[0][1].includes(`highlight">${want.highlight}</span>`));
+            assert.equal(text(/<p[^>]*>([^]*?)<\/p>/.exec(hero)![1]), want.eyebrow);
+            assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"[^>]*>([^]*?)<\/a>/g)].map((m) => [m[1], text(m[2])]), want.actions);
+
+            // The approved artwork: 152 rings, hidden from assistive technology.
+            assert.equal(hero.match(/<ellipse/g)?.length, 152);
+            for (const [svg] of (hero + figures).matchAll(/<svg[^>]*>/g)) assert.match(svg, /aria-hidden="true"/);
+
+            assert.ok(figures.startsWith('<section') && figures.includes(`aria-label="${want.label}"`));
+            assert.deepEqual([...figures.matchAll(/<li[^>]*>([^]*?)<\/li>/g)].map((m) => text(m[1])), want.figures);
+        }
     }
 });
 

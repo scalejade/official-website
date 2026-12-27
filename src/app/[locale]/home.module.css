@@ -1,0 +1,355 @@
+/* The homepage hero and the figures under it. They scale as one composition, so
+   sizes are in --u: 1% of the page width, held at its 1440px value on wider
+   screens. At 1200px, 1u is 12px. Phones start at 760px and below. */
+.section {
+  container-type: inline-size;
+}
+
+.hero,
+.figures {
+  --u: min(1cqw, 14.4px);
+  /* The site's 80rem content column, with wider margins below that width. */
+  --gutter: max(5.4cqw, (100cqw - 80rem) / 2);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(45.2 * var(--u));
+  padding: calc(5.9 * var(--u)) var(--gutter) calc(6.4 * var(--u));
+}
+
+.orbit {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: calc(var(--gutter) - 2.8 * var(--u));
+  width: calc(39.5 * var(--u));
+  transform: translateY(-50%);
+  color: #086048;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--u);
+  font-size: clamp(13px, 1.15 * var(--u), 18px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #3b5045;
+}
+
+.eyebrow::before {
+  content: '';
+  width: calc(2.35 * var(--u));
+  height: 1px;
+  background: var(--color-scalejade-600);
+}
+
+.dot {
+  width: 0.27em;
+  height: 0.27em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.region {
+  font-weight: 600;
+  color: var(--color-scalejade-800);
+}
+
+.title {
+  margin: calc(2 * var(--u)) 0 calc(1.78 * var(--u));
+  font-size: calc(5.08 * var(--u));
+  font-weight: 570;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+/* Indonesian runs longer. */
+.title:lang(id) {
+  font-size: calc(4.25 * var(--u));
+}
+
+.line {
+  display: block;
+}
+
+.highlight {
+  color: var(--color-scalejade-800);
+}
+
+.intro {
+  width: calc(43 * var(--u));
+  font-size: clamp(15px, 1.475 * var(--u), 22px);
+  font-weight: 410;
+  line-height: 1.54;
+  letter-spacing: -0.012em;
+  color: #444e46;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(2.1 * var(--u));
+  margin-top: calc(2.6 * var(--u));
+  font-size: clamp(14px, 1.25 * var(--u), 19px);
+  font-weight: 560;
+  line-height: 1.3;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--color-scalejade-600);
+  outline-offset: 3px;
+}
+
+.primary {
+  gap: calc(1.28 * var(--u));
+  padding: calc(1.2 * var(--u)) calc(1.7 * var(--u));
+  border-radius: 6px;
+  background: var(--color-jade-deep);
+  color: #fff;
+  transition: background-color 0.15s;
+}
+
+.primary:hover {
+  background: #075640;
+}
+
+.secondary {
+  gap: calc(0.65 * var(--u));
+  border-radius: 2px;
+  color: var(--color-scalejade-800);
+}
+
+.secondary:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: 1.13em;
+  height: 1.13em;
+}
+
+/* ------------------------------------------------------------- Figures */
+.curve {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+}
+
+.list {
+  display: grid;
+  grid-template: 1fr 1fr / 29% 29% 42%;
+  padding: calc(3.35 * var(--u)) var(--gutter);
+}
+
+.figure {
+  display: flex;
+}
+
+/* Projects and clients: large, one column each. */
+.figure:nth-child(-n + 2) {
+  grid-row: span 2;
+  flex-direction: column;
+  gap: calc(1.05 * var(--u));
+}
+
+.figure:nth-child(2) {
+  border-right: 1px solid #fafff832;
+}
+
+/* Capabilities and offices: two rows on the right. */
+.figure:nth-child(n + 3) {
+  align-items: center;
+  justify-content: space-between;
+  margin-left: calc(4.7 * var(--u));
+}
+
+.figure:nth-child(3) {
+  border-bottom: 1px solid #ffffff36;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.figure:nth-child(-n + 2) .value {
+  font-size: calc(7.35 * var(--u));
+  font-weight: 450;
+  letter-spacing: -0.065em;
+  color: var(--color-paper);
+}
+
+.figure:nth-child(n + 3) .value {
+  font-size: calc(2.95 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: #a9e5c6;
+}
+
+.plus {
+  position: relative;
+  top: 0.1em;
+  margin-left: 0.09em;
+  vertical-align: top;
+  font-size: 0.54em;
+  font-weight: 400;
+  line-height: inherit;
+  color: #8ce1b8;
+}
+
+.label {
+  font-size: clamp(15px, 1.55 * var(--u), 21px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: #e2efe5;
+}
+
+/* -------------------------------------------------------------- Phones */
+@container (max-width: 760px) {
+  .hero,
+  .figures {
+    --gutter: max(1.5rem, 6cqw);
+  }
+
+  .hero {
+    min-height: 0;
+    padding-block: 10cqw 11cqw;
+  }
+
+  /* A cropped, faded corner of the artwork, clear of the words. */
+  .orbit {
+    top: -7cqw;
+    right: -15cqw;
+    width: 47cqw;
+    transform: none;
+    opacity: 0.78;
+    mask-image: linear-gradient(225deg, #000 22%, transparent 70%);
+  }
+
+  .eyebrow {
+    display: block;
+    font-size: clamp(12px, 3.5cqw, 16px);
+    line-height: 1.48;
+  }
+
+  .eyebrow::before,
+  .dot {
+    display: none;
+  }
+
+  .region {
+    display: block;
+  }
+
+  .title {
+    margin: 5cqw 0 4.5cqw;
+    font-size: clamp(26px, 8.38cqw, 52px);
+    line-height: 1.06;
+    letter-spacing: -0.049em;
+    text-wrap: balance;
+  }
+
+  .title:lang(id) {
+    font-size: clamp(26px, 8.3cqw, 49px);
+  }
+
+  .line {
+    display: inline;
+  }
+
+  .intro {
+    width: 100%;
+    max-width: 55ch;
+    font-size: clamp(15px, 4.12cqw, 18px);
+  }
+
+  .actions {
+    gap: 4.1cqw;
+    margin-top: 6.5cqw;
+    font-size: clamp(13px, 3.65cqw, 16px);
+  }
+
+  .primary {
+    gap: 1.5cqw;
+    padding: 14px 3.6cqw;
+  }
+
+  .secondary {
+    gap: 1cqw;
+  }
+
+  .curve {
+    width: 100%;
+    opacity: 0.7;
+  }
+
+  .list {
+    grid-template: auto / 1fr 1fr;
+    padding-block: 12px;
+  }
+
+  .figure:nth-child(n) {
+    grid-row: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 22px 0;
+    border: 0;
+  }
+
+  .figure:nth-child(n + 3) {
+    border-top: 1px solid #ffffff36;
+  }
+
+  .figure:nth-child(even) {
+    padding-left: 3cqw;
+  }
+
+  .figure:nth-child(-n + 2) .value {
+    font-size: 12.4cqw;
+  }
+
+  .figure:nth-child(n + 3) .value {
+    font-size: 9.8cqw;
+  }
+
+  .label {
+    font-size: clamp(13px, 3.7cqw, 17px);
+    line-height: 1.2;
+  }
+}
+
+@container (max-width: 370px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -5,14 +5,17 @@ import { Metadata } from 'next';
 
 import { ArrowLink, ButtonLink } from '@/components/ButtonLink';
 import { LineMotif } from '@/components/LineMotif';
+import { OrbitArt } from '@/components/OrbitArt';
 import { getCompanyFacts } from '@/data/company-facts';
 import { getFeaturedProject, type PublicProject } from '@/data/projects';
 import { getServices, getSupportingCapabilities } from '@/data/services';
-import { CONTACT_EMAIL, DESCRIPTION, SCHEDULING_URL, officeCities } from '@/lib/company';
+import { CONTACT_EMAIL, DESCRIPTION, SCHEDULING_URL } from '@/lib/company';
 import { contactHref } from '@/lib/contact-link';
 import { contentPath, localePath, toLocale } from '@/lib/locale-url';
 import { EnglishLabel } from '@/components/EnglishOriginal';
 import { pageMetadata } from '@/lib/metadata';
+
+import styles from './home.module.css';
 
 // What people search for. The tagline is the visible heading.
 const PAGE_TITLE = {
@@ -37,7 +40,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     const h = await getTranslations({ locale, namespace: 'Home' });
 
     const featured = await getFeaturedProject(lang);
-    const facts = getCompanyFacts(lang);
+    const facts = getCompanyFacts();
     const services = getServices(lang);
     const supporting = getSupportingCapabilities(lang);
 
@@ -49,43 +52,49 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
     return (
         <div className="bg-canvas text-ink-950 selection:bg-scalejade-600 selection:text-white">
-            {/* Everything here is visible in the server HTML. The entrance is
-                CSS only, so the hero never waits for JavaScript. */}
-            <section className="relative overflow-hidden bg-paper px-6 pb-16 pt-16 md:pb-28 md:pt-28">
-                <LineMotif className="pointer-events-none absolute -right-24 top-0 hidden h-full w-auto lg:block" />
-                <div className="relative mx-auto max-w-7xl">
-                    <p className="reveal text-[0.9375rem] font-medium leading-normal text-ink-700 md:text-base">
-                        {t('badge')} <span className="max-sm:hidden" aria-hidden="true">·</span>{' '}
-                        <span className="whitespace-nowrap font-semibold text-scalejade-800 max-sm:block">{officeCities(lang)}</span>
-                    </p>
-                    <h1 className="reveal reveal-delay-1 mt-6 max-w-[19ch] text-[clamp(2.375rem,4.4vw+1rem,4.75rem)] font-semibold leading-[1.04] tracking-[-0.028em] text-ink-950 text-balance md:mt-8">
-                        {t('title')}
-                    </h1>
-                    <p className="reveal reveal-delay-2 mt-6 max-w-[56ch] text-[clamp(1.0625rem,0.6vw+0.9rem,1.25rem)] leading-[1.6] text-ink-700 md:mt-8">
-                        {t('subtitle')}
-                    </p>
-                    <div className="reveal reveal-delay-3 mt-9 flex flex-col gap-3 sm:flex-row md:mt-11">
-                        <ButtonLink href={contactHref(locale, { from: '/' })}>{t('cta_primary')}</ButtonLink>
-                        <ButtonLink href={to('/services')} tone="outline" arrow={false}>{t('cta_secondary')}</ButtonLink>
+            {/* Everything here is in the server HTML and visible at first paint. */}
+            <section className={`${styles.section} bg-paper`}>
+                <div className={styles.hero}>
+                    <OrbitArt className={styles.orbit} />
+                    <div>
+                        <p className={styles.eyebrow}>
+                            <span>{t('badge')}</span>{' '}
+                            <span className={styles.dot} aria-hidden="true" />{' '}
+                            <span className={styles.region}>{t('region')}</span>
+                        </p>
+                        <h1 className={styles.title}>
+                            <span className={styles.line}>{t('title_1')}</span>{' '}
+                            <span className={styles.line}>{t('title_2')}</span>{' '}
+                            <span className={`${styles.line} ${styles.highlight}`}>{t('title_highlight')}</span>
+                        </h1>
+                        <p className={styles.intro}>{t('subtitle')}</p>
+                        <div className={styles.actions}>
+                            <Link href={contactHref(locale, { from: '/' })} className={styles.primary}>
+                                {t('cta_primary')}
+                                <HeroArrow d="M4 16L16 4M4 4H16V16" />
+                            </Link>
+                            <Link href={to('/services')} className={styles.secondary}>
+                                {t('cta_secondary')}
+                                <HeroArrow d="M2 10H17M10 3L17 10L10 17" />
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* Company at a glance: rows on a phone, three columns from md up. */}
-            <section className="bg-paper px-6" aria-label={h('facts.label')}>
-                <ul className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-ink-950/15 border-t border-ink-950/15 md:grid-cols-3 md:divide-x md:divide-y-0">
-                    {facts.map(({ key, value, detail }) => (
-                        <li key={key} className="flex items-center gap-6 py-5 md:gap-4 md:py-8 md:pl-6 md:pr-4 md:first:pl-0 lg:gap-6 lg:py-10 lg:pl-10">
-                            <span className="w-[4.25rem] shrink-0 text-5xl font-semibold leading-none tracking-[-0.04em] text-scalejade-800 tabular-nums md:w-auto lg:text-6xl">
-                                {String(value).padStart(2, '0')}
-                            </span>
-                            <span className="leading-snug">
-                                <span className="block text-lg font-medium md:text-base lg:text-lg">{h(`facts.${key}`)}</span>
-                                {detail && <span className="mt-1 block text-ink-700">{detail}</span>}
-                            </span>
-                        </li>
-                    ))}
-                </ul>
+            {/* Company at a glance: three columns, or two by two on a phone. */}
+            <section className={`${styles.section} bg-jade-deep`} aria-label={h('facts.label')}>
+                <div className={styles.figures}>
+                    <LineMotif className={styles.curve} />
+                    <ul className={styles.list}>
+                        {facts.map(({ key, value, plus }) => (
+                            <li key={key} className={styles.figure}>
+                                <span className={styles.value}>{value}{plus && <sup className={styles.plus}>+</sup>}</span>{' '}
+                                <span className={styles.label}>{h(`facts.${key}`)}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </section>
 
             {/* Capabilities: an index of four offers, one line each. */}
@@ -193,6 +202,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </div>
             </section>
         </div>
+    );
+}
+
+function HeroArrow({ d }: { d: string }) {
+    return (
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" className={styles.arrow} aria-hidden="true" focusable="false">
+            <path d={d} />
+        </svg>
     );
 }
 

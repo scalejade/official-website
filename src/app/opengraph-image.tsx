@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-import { TAGLINE, officeCities } from '@/lib/company';
+import { TAGLINE } from '@/lib/company';
+import en from '@/messages/en.json';
 
 export const alt = `ScaleJade. ${TAGLINE.en}`;
 export const size = { width: 1200, height: 630 };
@@ -39,7 +40,8 @@ export default async function Image() {
                     {TAGLINE.en}
                 </div>
                 <div style={{ display: 'flex', fontSize: 26, color: '#d1fae5' }}>
-                    {`Independent engineering firm · ${officeCities('en')}`}
+                    {/* The same line as the homepage hero. */}
+                    {`${en.Hero.badge} · ${en.Hero.region}`}
                 </div>
             </div>
         ),

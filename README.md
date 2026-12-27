@@ -17,7 +17,7 @@ Checks: `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build`.
 | To change | Edit |
 |---|---|
 | Company name, office addresses, contact email, tagline, short description | `src/lib/company.ts` |
-| The three facts under the homepage hero | `src/data/company-facts.ts`, with labels in the message catalogs |
+| The four figures under the homepage hero | `src/data/company-facts.ts`, with labels under `Home.facts` in the message catalogs. Projects and clients are founder-confirmed minimums, shown with a plus sign; capabilities and offices are counted from their lists |
 | Service names, links and page copy, both languages | `src/data/services.ts` |
 | All other page copy | `src/messages/en.json` and `src/messages/id.json` (same keys in both) |
 | Privacy policy and terms | `src/data/legal.ts` |

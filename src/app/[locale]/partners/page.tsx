@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 
 import { ButtonLink } from '@/components/ButtonLink';
+import { PartnersArt } from '@/components/PageArt';
 import { ScopeLists } from '@/components/ScopeLists';
 import { contactHref } from '@/lib/contact-link';
 import { SITE_URL as BASE, localizedUrl } from '@/lib/locale-url';
@@ -42,10 +43,16 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
                 }}
             />
 
-            <section className="bg-paper px-6 pb-16 pt-20 md:pb-24 md:pt-28">
-                <div className="mx-auto max-w-7xl">
-                    <p className="text-sm font-medium text-scalejade-700">{t('label')}</p>
-                    <h1 className="mt-5 max-w-[20ch] text-4xl font-semibold leading-[1.06] tracking-tight text-balance md:text-6xl">{t('title')}</h1>
+            <section className="relative isolate overflow-hidden bg-paper px-6 pb-16 pt-20 md:pb-24 md:pt-28">
+                <PartnersArt />
+                <div className="mx-auto max-w-7xl lg:pr-[min(36vw,30rem)]">
+                    <p className="flex items-center gap-3 text-sm font-medium text-scalejade-700">
+                        <span className="h-px w-7 bg-scalejade-600 max-md:hidden" aria-hidden="true" />
+                        {t('label')}
+                    </p>
+                    <h1 className="mt-5 max-w-[20ch] text-4xl font-semibold leading-[1.06] tracking-tight text-balance md:text-6xl">
+                        {t('title')} <span className="text-scalejade-800">{t('title_highlight')}</span>
+                    </h1>
                     <p className="mb-9 mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-700 md:text-xl">{t('intro')}</p>
                     <ButtonLink href={contact}>{t('cta')}</ButtonLink>
                 </div>

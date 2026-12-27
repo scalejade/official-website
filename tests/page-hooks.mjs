@@ -72,6 +72,8 @@ registerHooks({
         if (url.startsWith('file:') && url.endsWith('.json') && !url.includes('/node_modules/')) {
             return js(`export default ${readFileSync(fileURLToPath(url), 'utf8')}`);
         }
+        // CSS modules: every class name stands for itself.
+        if (url.endsWith('.module.css')) return js('export default new Proxy({}, { get: (_, name) => name });');
         if (url.endsWith('.tsx')) {
             return js(ts.transpileModule(readFileSync(fileURLToPath(url), 'utf8'), {
                 compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },

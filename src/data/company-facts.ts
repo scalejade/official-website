@@ -1,16 +1,31 @@
-// The "company at a glance" strip under the homepage hero: three verified facts.
+// The four figures under the homepage hero.
 //
-// Counts come from the data they describe, so adding an office or a service
-// updates the strip. To replace a fact, change its entry here and its copy under
-// `Home.facts` in both catalogs. Publish only numbers someone can check.
-import { FOUNDING_ENGINEERS, OFFICES, officeCities } from '../lib/company.ts';
-import type { Locale } from '../lib/locale-url.ts';
+// Projects and clients are lower bounds confirmed by the founder, so they carry a
+// plus sign. Raise them only when the founder confirms a higher number. Never
+// count them from the public portfolio, and never use them as permission to name
+// a client: that is decided per client in `clients.json` and the project review.
+//
+// The other two are counted from the lists they describe, so adding an office or
+// a service updates them. Labels are under `Home.facts` in both catalogs.
+import { OFFICES } from '../lib/company.ts';
 import { getServices } from './services.ts';
 
-export type CompanyFact = { key: 'offices' | 'capabilities' | 'founders'; value: number; detail?: string };
+export type CompanyFact = {
+    key: 'projects' | 'clients' | 'capabilities' | 'offices';
+    /** The figure as shown, without the plus sign. */
+    value: string;
+    /** True for a lower bound: "8+". */
+    plus?: boolean;
+};
 
-export const getCompanyFacts = (locale: Locale): CompanyFact[] => [
-    { key: 'offices', value: OFFICES.length, detail: officeCities(locale) },
-    { key: 'capabilities', value: getServices(locale).length },
-    { key: 'founders', value: FOUNDING_ENGINEERS },
+const PROJECTS_DELIVERED = 8;
+const CLIENTS_SERVED = 5;
+
+const count = (list: unknown[]) => String(list.length).padStart(2, '0');
+
+export const getCompanyFacts = (): CompanyFact[] => [
+    { key: 'projects', value: String(PROJECTS_DELIVERED), plus: true },
+    { key: 'clients', value: String(CLIENTS_SERVED), plus: true },
+    { key: 'capabilities', value: count(getServices('en')) },
+    { key: 'offices', value: count(OFFICES) },
 ];

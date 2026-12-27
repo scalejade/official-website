@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 
 import { ArrowLink, ButtonLink } from '@/components/ButtonLink';
+import { ConvergeArt } from '@/components/ConvergeArt';
 import { CORE_SECTORS } from '@/data/sectors';
 import { getAllProjects } from '@/data/projects';
 import { contactHref } from '@/lib/contact-link';
@@ -45,11 +46,18 @@ export default async function SectorsPage({ params }: { params: Promise<{ locale
                 }}
             />
 
-            <section className="bg-paper px-6 pb-16 pt-20 md:pb-24 md:pt-28">
+            {/* The artwork fills the right side from lg up; below that, it is a small faded corner. */}
+            <section className="relative isolate overflow-hidden bg-paper px-6 pb-16 pt-20 md:pb-24 md:pt-28">
+                <ConvergeArt className="pointer-events-none absolute right-0 top-0 -z-10 h-28 w-56 opacity-80 mask-[linear-gradient(to_bottom_left,#000_35%,transparent_72%)] md:h-36 md:w-80 lg:h-full lg:w-1/2 lg:max-w-[56rem] lg:opacity-100 lg:mask-none xl:w-[62.5%]" />
                 <div className="mx-auto max-w-7xl">
-                    <p className="text-sm font-medium text-scalejade-700">{t('header_badge')}</p>
-                    <h1 className="mt-5 max-w-[20ch] text-4xl font-semibold leading-[1.06] tracking-tight text-balance md:text-6xl">{t('header_title')}</h1>
-                    <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-ink-700 md:text-xl">{t('header_sub')}</p>
+                    <p className="flex items-center gap-3 text-sm font-medium text-scalejade-700">
+                        <span className="h-px w-7 bg-scalejade-600 max-md:hidden" aria-hidden="true" />
+                        {t('header_badge')}
+                    </p>
+                    <h1 className="mt-5 max-w-[20ch] text-4xl font-semibold leading-[1.06] tracking-tight text-balance md:text-6xl">
+                        {t('header_title')} <span className="text-scalejade-800">{t('header_highlight')}</span>
+                    </h1>
+                    <p className="mt-6 max-w-[58ch] text-pretty lg:max-w-[44ch] text-lg leading-relaxed text-ink-700 md:text-xl">{t('header_sub')}</p>
                 </div>
             </section>
 
