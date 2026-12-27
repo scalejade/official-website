@@ -1,6 +1,6 @@
-// One line drawing per main page, each about that page's headline. The homepage
-// has OrbitArt and the industries page ConvergeArt. All are decorative, static
-// and drawn on the server.
+// Line drawings for the services, partners and about pages, each about that page's
+// headline. The homepage has OrbitArt, the work page WaveArt and the industries
+// page ConvergeArt. All are decorative and drawn on the server.
 import type { ReactNode } from 'react';
 
 const PAPER = 'var(--color-paper)';
@@ -46,28 +46,6 @@ export function ServicesArt() {
                     <path d={LAYERS[layer]} clipPath={`url(#service-layer-${layer})`} strokeOpacity=".6" strokeWidth=".9" />
                 </g>
             ))}
-        </Art>
-    );
-}
-
-/* Work: a file of sheets with one lifted out. */
-const SHEETS = 24;
-const SELECTED = 9;
-const WRITING = [150, 178, 165, 120, 184, 172, 184, 140, 178, 160, 90].map((end, i) => `M20 ${26 + i * 6}H${end}`).join('');
-
-export function WorkArt() {
-    return (
-        <Art>
-            {times(SHEETS, (n) => {
-                const i = SHEETS - 1 - n; // back to front
-                const selected = i === SELECTED;
-                return (
-                    <g key={i} transform={`matrix(.86 .46 0 1 ${r1(i * 10.5 - 209)} ${r1(-28 - i * 5.6 - (selected ? 92 : 0))})`} stroke={selected ? STRONG : `hsl(${156 + i},70%,${r1(28 + i * 0.7)}%)`}>
-                        <rect width="205" height="190" rx="9" fill={PAPER} strokeWidth={selected ? 2.6 : 1} strokeOpacity={selected ? 1 : 0.75} />
-                        {(selected || i === 0) && <path d={WRITING} strokeOpacity={selected ? 0.7 : 0.35} />}
-                    </g>
-                );
-            })}
         </Art>
     );
 }

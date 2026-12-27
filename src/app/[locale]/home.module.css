@@ -29,9 +29,30 @@
   top: 50%;
   right: calc(var(--gutter) - 2.8 * var(--u));
   width: calc(39.5 * var(--u));
+  aspect-ratio: 1;
   transform: translateY(-50%);
   color: #086048;
   pointer-events: none;
+}
+
+/* A slow turn on desktop, one every two minutes. The rings are drawn once and the
+   graphics card turns the finished picture. Scrolled out of view, content-visibility
+   keeps it from being drawn at all. Phones and visitors who prefer reduced motion see the still drawing. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .orbit {
+    content-visibility: auto;
+  }
+
+  .orbitRings {
+    animation: orbit-turn 120s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .eyebrow {

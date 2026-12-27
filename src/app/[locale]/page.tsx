@@ -55,7 +55,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {/* Everything here is in the server HTML and visible at first paint. */}
             <section className={`${styles.section} bg-paper`}>
                 <div className={styles.hero}>
-                    <OrbitArt className={styles.orbit} />
+                    <OrbitArt className={styles.orbit} ringsClassName={styles.orbitRings} />
                     <div>
                         <p className={styles.eyebrow}>
                             <span>{t('badge')}</span>{' '}

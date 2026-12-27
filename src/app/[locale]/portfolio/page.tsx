@@ -4,7 +4,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Metadata } from 'next';
 
 import { ButtonLink } from '@/components/ButtonLink';
-import { WorkArt } from '@/components/PageArt';
+import { WaveArt } from '@/components/WaveArt';
 import { contactHref } from '@/lib/contact-link';
 import { BOTH_LANGUAGES, ENGLISH_ONLY, SITE_URL as BASE, contentPath, localizedUrl, toLocale } from '@/lib/locale-url';
 import { listPath, pageMetadata } from '@/lib/metadata';
@@ -91,7 +91,7 @@ export default async function PortfolioPage({ params, searchParams }: Props) {
 
             {/* 1. Header */}
             <section className="relative isolate overflow-hidden border-b border-line bg-paper px-6 pb-16 pt-20 md:pb-24 md:pt-28" aria-labelledby="portfolio-heading">
-                <WorkArt />
+                <WaveArt className="pointer-events-none absolute right-0 top-0 -z-10 h-28 w-56 opacity-80 mask-[linear-gradient(to_bottom_left,#000_35%,transparent_72%)] md:h-36 md:w-80 lg:h-full lg:w-[42%] lg:max-w-[52rem] lg:opacity-100 lg:mask-[linear-gradient(to_left,#000_60%,transparent)] xl:w-1/2" />
                 <div className="mx-auto max-w-7xl lg:pr-[min(36vw,30rem)]">
                 <span className="mb-5 flex items-center gap-3 text-sm font-medium text-scalejade-700">
                     <span className="h-px w-7 bg-scalejade-600 max-md:hidden" aria-hidden="true" />
@@ -103,7 +103,7 @@ export default async function PortfolioPage({ params, searchParams }: Props) {
                 >
                     {t('title')} <span className="text-scalejade-800">{t('title_highlight')}</span>
                 </h1>
-                <p className="text-lg md:text-xl text-ink-700 leading-relaxed max-w-[58ch]">
+                <p className="text-lg md:text-xl text-ink-700 leading-relaxed text-pretty max-w-[58ch] lg:max-w-[44ch]">
                     {projects.length > 0 ? t('subtitle') : t('none')}
                 </p>
                 {projects.length === 0 && (
