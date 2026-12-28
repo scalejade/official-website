@@ -14,11 +14,11 @@ export type CompanyFact = {
     key: 'projects' | 'clients' | 'capabilities' | 'offices';
     /** The figure as shown, without the plus sign. */
     value: string;
-    /** True for a lower bound: "8+". */
+    /** True for a lower bound: "10+". */
     plus?: boolean;
 };
 
-const PROJECTS_DELIVERED = 8;
+const PROJECTS_DELIVERED = 10;
 const CLIENTS_SERVED = 5;
 
 const count = (list: unknown[]) => String(list.length).padStart(2, '0');

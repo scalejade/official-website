@@ -81,7 +81,7 @@ Keep Insights, Research, Blog, LinkedIn, privacy and terms accessible from the f
 
 Use this exact order. It replaces every earlier sequence.
 
-1. **Hero.** Use the approved copy beside the Orbit line artwork ([OrbitArt](src/components/OrbitArt.tsx)), which turns slowly on desktop while in view and is still for reduced motion. It is cropped and faded into the corner on phones. The eyebrow names the region, visible on every screen size. The office cities stay on Contact and in the footer. The primary action goes to contact with project intent. The secondary action always goes to the services index, whatever the state of the portfolio.
+1. **Hero.** Use the approved copy beside the layers artwork ([LayersArt](src/components/LayersArt.tsx)): a reviewed document, the system that processes it and the data underneath. It is static, and sits below the actions on phones. The eyebrow names the region, visible on every screen size. The office cities stay on Contact and in the footer. The primary action goes to contact with project intent. The secondary action always goes to the services index, whatever the state of the portfolio.
 2. **Company at a glance.** Implement Design A, the deep jade band with four figures specified below.
 3. **Our capabilities.** The four offers from section 4, one deliverable each, linked to their pages. Cloud and distributed ledger stay as supporting links.
 4. **Industries.** Lead with financial services, followed by public institutions, technology partners and enterprise operations. Keep a route to education and research. Name one operational need per audience, without implying prior engagements. Link only to implemented destinations.
@@ -97,16 +97,16 @@ How an engagement starts is explained on the services index. How we work is expl
 
 | Display | English | Bahasa Indonesia |
 |---|---|---|
-| 8+ | Projects delivered | Proyek diselesaikan |
+| 10+ | Projects delivered | Proyek diselesaikan |
 | 5+ | Clients served | Klien dilayani |
 | 04 | Core capabilities | Kapabilitas utama |
 | 02 | Regional offices | Kantor regional |
 
-- **Desktop.** Align the content with the hero grid. Use three columns in roughly 29/29/42 proportions. Lead with 8+ and 5+ in separate columns, labels underneath. Add a fine vertical rule before a two-row list on the right. Each row has a mint number on the left and a right-aligned label, with a hairline between rows. At a 1,200 px band width use roughly 88 px primary numbers, 35 px secondary numbers, 18 px labels and 40 px vertical padding. Scale fluidly.
+- **Desktop.** Align the content with the hero grid. Use three columns in roughly 29/29/42 proportions. Lead with 10+ and 5+ in separate columns, labels underneath. Add a fine vertical rule before a two-row list on the right. Each row has a mint number on the left and a right-aligned label, with a hairline between rows. At a 1,200 px band width use roughly 88 px primary numbers, 35 px secondary numbers, 18 px labels and 40 px vertical padding. Scale fluidly.
 - **Visual treatment.** Use DM Sans with tabular numerals, a deep jade background (#17332a), warm white primary numbers (#faf9f5), raised mint plus signs (#8ce1b8), secondary numbers (#a9e5c6) and pale labels (#e2efe5). Use a subtle, static, aria-hidden SVG curve behind the left half. No cards, icons, shadows, counters, animation or comparison controls.
 - **Mobile.** At a content width around 760 px or less, switch to a two-by-two grid in reading order. Place every number over its left-aligned label. Separate the two rows with a thin rule. Retain the larger top-row figures. Let labels wrap without clipping in both languages.
-- **Data.** Update `src/data/company-facts.ts` in the website repository. Store 8 and 5 as founder-confirmed numeric lower bounds with an explicit plus suffix. Keep offices and capabilities derived from their existing lists. Pad only the last two numbers. Replace the founding engineers item in this strip. Never derive delivery totals from the public portfolio or reveal individual clients based on aggregate permission.
-- **Checks.** Update the homepage component, both `Home.facts` catalogs, the README and the old three-fact assertions in `tests/pages.test.ts`. Check the values [8, 5, 4, 2], exact displayed suffixes, localized labels and the region in the hero. Verify the band with and without featured work at 320, 390, 768 and 1440 px. Provide desktop and mobile screenshots. Preserve the rest of the homepage and the existing enquiry flow.
+- **Data.** Update `src/data/company-facts.ts` in the website repository. Store 10 and 5 as founder-confirmed numeric lower bounds with an explicit plus suffix. Keep offices and capabilities derived from their existing lists. Pad only the last two numbers. Replace the founding engineers item in this strip. Never derive delivery totals from the public portfolio or reveal individual clients based on aggregate permission.
+- **Checks.** Update the homepage component, both `Home.facts` catalogs, the README and the old three-fact assertions in `tests/pages.test.ts`. Check the values [10, 5, 4, 2], exact displayed suffixes, localized labels and the region in the hero. Verify the band with and without featured work at 320, 390, 768 and 1440 px. Provide desktop and mobile screenshots. Preserve the rest of the homepage and the existing enquiry flow.
 
 Match the [approved desktop reference](../output/ScaleJade-Deep-Jade.png) and use [Design A in the interactive mockup](../output/ScaleJade-Stats-Designs.html) for responsive behavior. Do not import preview files at runtime.
 

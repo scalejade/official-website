@@ -23,36 +23,15 @@
   padding: calc(5.9 * var(--u)) var(--gutter) calc(6.4 * var(--u));
 }
 
-.orbit {
+.art {
   position: absolute;
   z-index: -1;
   top: 50%;
-  right: calc(var(--gutter) - 2.8 * var(--u));
-  width: calc(39.5 * var(--u));
-  aspect-ratio: 1;
+  right: calc(var(--gutter) + 0.6 * var(--u));
+  width: calc(31.5 * var(--u));
+  height: auto;
   transform: translateY(-50%);
-  color: #086048;
   pointer-events: none;
-}
-
-/* A slow turn on desktop, one every two minutes. The rings are drawn once and the
-   graphics card turns the finished picture. Scrolled out of view, content-visibility
-   keeps it from being drawn at all. Phones and visitors who prefer reduced motion see the still drawing. */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .orbit {
-    content-visibility: auto;
-  }
-
-  .orbitRings {
-    animation: orbit-turn 120s linear infinite;
-    will-change: transform;
-  }
-}
-
-@keyframes orbit-turn {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .eyebrow {
@@ -63,13 +42,6 @@
   font-weight: 500;
   line-height: 1.45;
   color: #3b5045;
-}
-
-.eyebrow::before {
-  content: '';
-  width: calc(2.35 * var(--u));
-  height: 1px;
-  background: var(--color-scalejade-600);
 }
 
 .dot {
@@ -259,18 +231,19 @@
   }
 
   .hero {
+    flex-direction: column-reverse;
+    align-items: stretch;
     min-height: 0;
     padding-block: 10cqw 11cqw;
   }
 
-  /* A cropped, faded corner of the artwork, clear of the words. */
-  .orbit {
-    top: -7cqw;
-    right: -15cqw;
-    width: 47cqw;
+  /* Below the words, whole. */
+  .art {
+    position: static;
+    align-self: center;
+    width: min(74cqw, 340px);
+    margin-top: 10cqw;
     transform: none;
-    opacity: 0.78;
-    mask-image: linear-gradient(225deg, #000 22%, transparent 70%);
   }
 
   .eyebrow {
@@ -279,7 +252,6 @@
     line-height: 1.48;
   }
 
-  .eyebrow::before,
   .dot {
     display: none;
   }

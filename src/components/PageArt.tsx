@@ -1,5 +1,5 @@
 // Line drawings for the services, partners and about pages, each about that page's
-// headline. The homepage has OrbitArt, the work page WaveArt and the industries
+// headline. The homepage has LayersArt, the work page WaveArt and the industries
 // page ConvergeArt. All are decorative and drawn on the server.
 import type { ReactNode } from 'react';
 

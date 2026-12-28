@@ -86,17 +86,17 @@ const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
 
 test('the homepage opens with the promise, the region and four figures', async () => {
     assert.deepEqual(getCompanyFacts().map((f) => [f.key, f.value, f.plus ?? false]), [
-        ['projects', '8', true], ['clients', '5', true], ['capabilities', '04', false], ['offices', '02', false],
+        ['projects', '10', true], ['clients', '5', true], ['capabilities', '04', false], ['offices', '02', false],
     ]);
     const expected = {
         en: {
             eyebrow: 'Independent engineering firm Southeast Asia', highlight: 'business operations.', label: 'Company at a glance',
-            figures: ['8+ Projects delivered', '5+ Clients served', '04 Core capabilities', '02 Regional offices'],
+            figures: ['10+ Projects delivered', '5+ Clients served', '04 Core capabilities', '02 Regional offices'],
             actions: [['/contact?from=/', 'Discuss a project'], ['/services', 'Explore capabilities']],
         },
         id: {
             eyebrow: 'Firma rekayasa teknologi independen Asia Tenggara', highlight: 'yang paling menentukan.', label: 'Sekilas perusahaan',
-            figures: ['8+ Proyek diselesaikan', '5+ Klien dilayani', '04 Kapabilitas utama', '02 Kantor regional'],
+            figures: ['10+ Proyek diselesaikan', '5+ Klien dilayani', '04 Kapabilitas utama', '02 Kantor regional'],
             actions: [['/id/contact?from=/', 'Diskusikan proyek'], ['/id/services', 'Jelajahi kapabilitas']],
         },
     };
@@ -114,8 +114,8 @@ test('the homepage opens with the promise, the region and four figures', async (
             assert.equal(text(/<p[^>]*>([^]*?)<\/p>/.exec(hero)![1]), want.eyebrow);
             assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"[^>]*>([^]*?)<\/a>/g)].map((m) => [m[1], text(m[2])]), want.actions);
 
-            // The approved artwork: 152 rings, hidden from assistive technology.
-            assert.equal(hero.match(/<ellipse/g)?.length, 152);
+            // The artwork: three layers, hidden from assistive technology.
+            assert.equal(hero.match(/<rect[^>]*width="230"/g)?.length, 6); // Two faces each.
             for (const [svg] of (hero + figures).matchAll(/<svg[^>]*>/g)) assert.match(svg, /aria-hidden="true"/);
 
             assert.ok(figures.startsWith('<section') && figures.includes(`aria-label="${want.label}"`));

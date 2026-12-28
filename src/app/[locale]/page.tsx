@@ -4,8 +4,8 @@ import { ArrowRight } from 'lucide-react';
 import { Metadata } from 'next';
 
 import { ArrowLink, ButtonLink } from '@/components/ButtonLink';
+import { LayersArt } from '@/components/LayersArt';
 import { LineMotif } from '@/components/LineMotif';
-import { OrbitArt } from '@/components/OrbitArt';
 import { getCompanyFacts } from '@/data/company-facts';
 import { getFeaturedProject, type PublicProject } from '@/data/projects';
 import { getServices, getSupportingCapabilities } from '@/data/services';
@@ -55,7 +55,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {/* Everything here is in the server HTML and visible at first paint. */}
             <section className={`${styles.section} bg-paper`}>
                 <div className={styles.hero}>
-                    <OrbitArt className={styles.orbit} ringsClassName={styles.orbitRings} />
+                    <LayersArt className={styles.art} />
                     <div>
                         <p className={styles.eyebrow}>
                             <span>{t('badge')}</span>{' '}
